@@ -1,5 +1,5 @@
 - ✅ Install & Configure Route
 - ✅ Install & Configure husky
-- Install & Configure commit link
-- Install & Configure ES-Lint
+- ✅ Install & Configure commit link
+- ✅ Install & Configure ES-Lint
 - Install & Prettier
