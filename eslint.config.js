@@ -1,7 +1,7 @@
 import globals from "globals";
 import pluginJs from "@eslint/js";
-import tseslint from "typescript-eslint";
 import pluginReact from "eslint-plugin-react";
+import tseslint from "typescript-eslint";
 
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -23,14 +23,14 @@ export default [
           ignoreDeclarationSort: false,
           ignoreMemberSort: false,
           memberSyntaxSortOrder: [
-             "all", "multiple", "single","none",
+            "all", "multiple", "single", "none",
           ],
         },
       ],
       "sort-keys": [
         "error",
         "asc",
-        { caseSensitive: true, minKeys: 2, natural: false },
+        {caseSensitive: true, minKeys: 2, natural: false},
       ],
     },
   }
