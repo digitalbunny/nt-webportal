@@ -9,12 +9,12 @@ export default function Index() {
     return (
         <section
             className={
-                "center h-screen flex-col space-y-2 bg-gradient-to-b from-blue-500 to-blue-700"
+                "center from-primary to-primary-700 h-screen flex-col space-y-2 bg-linear-to-b"
             }
         >
             <h1 className={"text-4xl text-blue-100"}>React Router V7</h1>
 
-            <small className={"font-medium italic text-blue-200"}>
+            <small className={"font-medium text-blue-200 italic"}>
                 Core Stater Pack!
             </small>
         </section>
