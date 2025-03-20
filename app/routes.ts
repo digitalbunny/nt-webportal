@@ -1,8 +1,8 @@
-import { remixConfigRoutes } from "@react-router/remix-config-routes-adapter";
 import { flatRoutes } from "remix-flat-routes";
+import { remixConfigRoutes } from "@react-router/remix-config-routes-adapter";
 
- const routes = remixConfigRoutes((defineRoutes) => {
+const routes = remixConfigRoutes((defineRoutes) => {
     return flatRoutes("routes", defineRoutes);
 });
 
- export default routes
+export default routes;

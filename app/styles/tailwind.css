@@ -1,23 +1,43 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
+@theme {
+  /*region Font Config*/
+  --font-jetbrains-mono:
+    JetBrains Mono, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  /*endregion */
+
+  /*region Color config */
+  --color-primary: #1F79E4;
+  --color-primary-50:  #F2FAFC;
+  --color-primary-100: #E6F6FC;
+  --color-primary-200: #C3E5F7;
+  --color-primary-300: #A2D5F5;
+  --color-primary-400: #5EA9EB;
+  --color-primary-500: #1F79E4;
+  --color-primary-600: #1B67CC;
+  --color-primary-700: #114FAB;
+  --color-primary-800: #0B3887;
+  --color-primary-900: #062666;
+  --color-primary-950: #031542;
+  /*endregion */
+
+}
+
+
+@utility center {
+  @apply flex justify-center items-center;
+}
+
+@utility items-between {
+  @apply flex justify-between items-center;
+}
 
 @layer base {
   body {
     @apply font-jetbrains-mono;
   }
 }
-
-@layer components {
-  .center {
-    @apply flex justify-center items-center
-  }
-
-  .items-between {
-    @apply flex justify-between items-center
-  }
-}
-

@@ -1,14 +1,20 @@
+import { CacheClient, CacheProvider } from "@bonny-kato/r3-utils/cache";
 import {
+    data,
     isRouteErrorResponse,
     Links,
+    type LoaderFunctionArgs,
     Meta,
     Outlet,
     Scripts,
     ScrollRestoration,
 } from "react-router";
+import type { Route } from "./+types/root";
 import stylesheet from "~/styles/tailwind.css?url";
 
-import type { Route } from "./+types/root";
+import { getToast } from "remix-toast";
+import Notify from "~/components/notify";
+import type { ReactNode } from "react";
 
 export const links: Route.LinksFunction = () => [
     { href: "https://fonts.googleapis.com", rel: "preconnect" },
@@ -24,7 +30,7 @@ export const links: Route.LinksFunction = () => [
     { href: stylesheet, rel: "stylesheet" },
 ];
 
-export function Layout({ children }: { children: React.ReactNode }) {
+export function Layout({ children }: { children: ReactNode }) {
     return (
         <html lang="en">
             <head>
@@ -45,8 +51,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
     );
 }
 
-export default function App() {
-    return <Outlet />;
+export const loader = async ({ request }: LoaderFunctionArgs) => {
+    const { toast, headers } = await getToast(request);
+    return data(
+        {
+            toast,
+        },
+        { headers }
+    );
+};
+
+const cacheClient = new CacheClient();
+export default function App({ loaderData }: Route.ComponentProps) {
+    const { toast } = loaderData;
+    return (
+        <CacheProvider cacheClient={cacheClient}>
+            <Outlet />
+            {toast && <Notify toast={toast} />}
+        </CacheProvider>
+    );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
