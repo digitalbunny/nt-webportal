@@ -1,5 +1,3 @@
-import { env } from "~/utils/env.server";
-
 export const meta = () => [
     { title: "Remix stater Pack" },
     { content: "This is a Remix starter pack", name: "description" },
@@ -19,8 +17,3 @@ const Index = () => (
     </section>
 );
 export default Index;
-
-export const loader = () => {
-    console.log("[env]", env.SESSION_SECRET);
-    return null;
-};
