@@ -2,6 +2,7 @@
   "name": "remix-starter-pack",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.5.2",
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
@@ -11,9 +12,11 @@
     "lint-staged": "npx lint-staged"
   },
   "dependencies": {
+    "@bonny-kato/r3-utils": "file:~/Documents/dev/iPFSoftwares/frontier/packages/r3-utils",
     "@commitlint/cli": "^19.4.1",
     "@commitlint/config-conventional": "^19.4.1",
     "@commitlint/types": "^19.5.0",
+    "@epic-web/remember": "^1.1.0",
     "@react-router/node": "^7.1.1",
     "@react-router/serve": "^7.1.1",
     "@tailwindcss/vite": "^4.0.14",
@@ -21,7 +24,9 @@
     "isbot": "^5.1.17",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router": "^7.1.1"
+    "react-router": "^7.1.1",
+    "remix-toast": "^2.0.0",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",

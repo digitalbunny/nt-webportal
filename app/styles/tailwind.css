@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap')
-layer(base);
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
 @import 'tailwindcss';
 
@@ -12,7 +11,7 @@ layer(base);
   /*endregion */
 
   /*region Color config */
-  --color-primary: #1F79E4;,
+  --color-primary: #1F79E4;
   --color-primary-50:  #F2FAFC;
   --color-primary-100: #E6F6FC;
   --color-primary-200: #C3E5F7;
