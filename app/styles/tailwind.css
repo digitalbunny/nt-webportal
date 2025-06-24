@@ -1,28 +1,45 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
 @import 'tailwindcss';
 
+@plugin "tailwindcss-animate";
+
+@plugin "@tailwindcss/forms";
+
 @theme {
   /*region Font Config*/
-  --font-jetbrains-mono:
-    JetBrains Mono, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+  --font-plus-jakarta-sans:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   /*endregion */
 
   /*region Color config */
-  --color-primary: #1F79E4;
-  --color-primary-50:  #F2FAFC;
-  --color-primary-100: #E6F6FC;
-  --color-primary-200: #C3E5F7;
-  --color-primary-300: #A2D5F5;
-  --color-primary-400: #5EA9EB;
-  --color-primary-500: #1F79E4;
-  --color-primary-600: #1B67CC;
-  --color-primary-700: #114FAB;
-  --color-primary-800: #0B3887;
-  --color-primary-900: #062666;
-  --color-primary-950: #031542;
+  --color-primary-50: #f3f6f8;
+  --color-primary-100: #e1e9ec;
+  --color-primary-200: #c6d6db;
+  --color-primary-300: #9fb8c1;
+  --color-primary-400: #7093a0;
+  --color-primary-500: #557785;
+  --color-primary-600: #496371;
+  --color-primary-700: #40545e;
+  --color-primary-800: #3a4850;
+  --color-primary-900: #343f45;
+  --color-primary-950: #1f272d;
+  /*endregion */
+
+  /*region Color config */
+  --color-secondary-50: #f0fdf0;
+  --color-secondary-100: #dbfddd;
+  --color-secondary-200: #b9f9bd;
+  --color-secondary-300: #82f38b;
+  --color-secondary-400: #44e451;
+  --color-secondary-500: #1ccb2a;
+  --color-secondary-600: #12b620;
+  --color-secondary-700: #11841b;
+  --color-secondary-800: #13681b;
+  --color-secondary-900: #12551a;
+  --color-secondary-950: #033009;
   /*endregion */
 
 }
@@ -38,6 +55,26 @@
 
 @layer base {
   body {
-    @apply font-jetbrains-mono;
+    @apply font-plus-jakarta-sans;
   }
+
+  input[type="checkbox"]  {
+    @apply rounded-md
+  }
+
+  input[type="radio"], input[type="checkbox"] {
+    @apply border-gray-300 ring-transparent outline-none focus:ring-secondary-500 size-5
+  }
+
+  input[type="radio"]:checked, input[type="checkbox"]:checked {
+    @apply border-secondary-600 bg-secondary-500 hover:bg-secondary-500 focus:bg-secondary-500 focus:ring-secondary-500
+  }
+}
+
+.tiptap {
+  outline: none;
+}
+
+.tiptap {
+  transition: height 100ms ease;
 }

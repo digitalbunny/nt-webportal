@@ -1,10 +1,6 @@
-import {
-    isDevMode,
-    removeNullish,
-    throwError,
-} from "@bonny-kato/r3-utils/utils";
+import { checkIsDevMode, removeNullish, throwError } from "r3-utils/utils";
 import { ZodError, ZodSchema } from "zod";
-import { HTTP_NOT_ACCEPTABLE } from "@bonny-kato/r3-utils/constants";
+import { HTTP_NOT_ACCEPTABLE } from "r3-utils/constants";
 
 type FormDataError<T> = Partial<Record<keyof T, string>>;
 type ValidateData<T> = {
@@ -51,7 +47,7 @@ export const validateApiResponse = <TData = unknown>(
         schema
     );
 
-    if (isDevMode) {
+    if (checkIsDevMode()) {
         console.log(
             "[///////////////////////////////////////////////////////////////]"
         );
@@ -61,7 +57,7 @@ export const validateApiResponse = <TData = unknown>(
 
     if (errors) {
         const validationError = {
-            message: isDevMode
+            message: checkIsDevMode()
                 ? JSON.stringify(errors)
                 : "The returned data does not align with the provided schema. Please contact the developers for more information and support.",
             status: HTTP_NOT_ACCEPTABLE,

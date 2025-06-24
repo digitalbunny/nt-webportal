@@ -1,0 +1,29 @@
+import {
+    RemoveUploadedFile,
+    UploadingFileLoading,
+} from "~/components/form-controls/avatar-input/card-text";
+import Avatar from "~/components/avatar";
+import { useAvatarProfileInput } from "~/components/form-controls/avatar-input/avatar-input";
+
+export const ImagePreview = () => {
+    const { imageUrl, isUploading, selectedFile, setSelectedFile } =
+        useAvatarProfileInput();
+
+    return (
+        <div>
+            <Avatar
+                className={""}
+                url={imageUrl}
+                name={"profile image"}
+                size={80}
+            ></Avatar>
+
+            {isUploading && <UploadingFileLoading />}
+            {selectedFile && !isUploading && (
+                <RemoveUploadedFile
+                    onClick={() => setSelectedFile(undefined)}
+                />
+            )}
+        </div>
+    );
+};

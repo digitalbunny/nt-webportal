@@ -1,4 +1,4 @@
-import { CacheClient, CacheProvider } from "@bonny-kato/r3-utils/cache";
+import { CacheClient, CacheProvider } from "r3-utils/cache";
 import {
     data,
     isRouteErrorResponse,
@@ -9,12 +9,13 @@ import {
     Scripts,
     ScrollRestoration,
 } from "react-router";
-import type { Route } from "./+types/root";
-import stylesheet from "~/styles/tailwind.css?url";
-
 import { getToast } from "remix-toast";
-import Notify from "~/components/notify";
 import type { ReactNode } from "react";
+import type { Route } from "./+types/root";
+
+import AlertProvider from "~/providers/alerts";
+import Notify from "~/components/notify";
+import stylesheet from "~/styles/tailwind.css?url";
 
 export const links: Route.LinksFunction = () => [
     { href: "https://fonts.googleapis.com", rel: "preconnect" },
@@ -66,8 +67,10 @@ export default function App({ loaderData }: Route.ComponentProps) {
     const { toast } = loaderData;
     return (
         <CacheProvider cacheClient={cacheClient}>
-            <Outlet />
-            {toast && <Notify toast={toast} />}
+            <AlertProvider>
+                <Outlet />
+                {toast && <Notify toast={toast} />}
+            </AlertProvider>
         </CacheProvider>
     );
 }

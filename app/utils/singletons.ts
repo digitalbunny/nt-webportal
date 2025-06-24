@@ -1,7 +1,8 @@
-import { Auth } from "@bonny-kato/r3-utils/auth";
+import { Auth } from "r3-utils/auth";
 import { env } from "~/utils/env.server";
-import { HttpClient } from "@bonny-kato/r3-utils/http-client";
+import { HttpClient } from "r3-utils/http-client";
 import { remember } from "@epic-web/remember";
+import { type UserType } from "~/api/auth/schemas";
 
 /**
  * Represents an instance of the `Auth` class configured for application authentication.
@@ -15,11 +16,14 @@ import { remember } from "@epic-web/remember";
 export const auth = remember(
     "auth",
     () =>
-        new Auth({
+        new Auth<UserType>({
             cookie: {
-                name: "frontend-space",
+                httpOnly: true,
+                name: "notify-africa",
                 secrets: [env.SESSION_SECRET],
             },
+            loginPageUrl: "/auth/login",
+            logoutPageUrl: "/auth/logout",
         })
 );
 
@@ -32,5 +36,8 @@ export const auth = remember(
  */
 export const httpClient = remember(
     "httpClient",
-    () => new HttpClient(env.API_BASE_URL)
+    () =>
+        new HttpClient({
+            baseUrl: env.API_BASE_URL,
+        })
 );

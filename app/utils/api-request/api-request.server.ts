@@ -1,10 +1,10 @@
 import {
     actionError,
     fakeNetwork,
-    getRequestFormData,
+    parseRequestData,
     serializeQueryParams,
     throwError,
-} from "@bonny-kato/r3-utils/utils";
+} from "r3-utils/utils";
 import { auth, httpClient } from "~/utils/singletons";
 import {
     type GenerateMockData,
@@ -12,6 +12,7 @@ import {
     mockApiData,
 } from "~/utils/api-request/mock.server";
 import { redirectWithError, redirectWithSuccess } from "remix-toast";
+import type { ErrorType } from "~/types";
 import type { ParsedSearchParams } from "~/utils/url-search-params";
 import { validateApiResponse } from "~/utils/api-request/data-validator.server";
 import { ZodSchema } from "zod";
@@ -48,6 +49,10 @@ interface PostOptions<TData = unknown> {
      * A schema to validate the server response data.
      */
     responseValidationSchema?: ZodSchema;
+    /**
+     * A schema to validate the server response data.
+     */
+    isFormData?: boolean;
 }
 
 /**
@@ -276,11 +281,16 @@ export class ApiRequest {
     async remove(
         url: string,
         options: Required<
-            Omit<PostOptions, "transformerFunc" | "responseValidationSchema">
+            Omit<
+                PostOptions,
+                "transformerFunc" | "responseValidationSchema" | "isFormData"
+            >
         >
     ) {
         const { onSuccessRedirectUrl, successMessage } = options;
-        const [error] = await httpClient.delete(url, this.#token);
+        const [error] = await httpClient.delete<unknown, ErrorType>(url, {
+            token: this.#token,
+        });
 
         if (error) return actionError(error);
 
@@ -365,23 +375,40 @@ export class ApiRequest {
             onSuccessRedirectUrl,
             onErrorRedirectUrl,
             responseValidationSchema,
+            isFormData,
         } = options;
 
-        const formData = await getRequestFormData<TData>(this.#request);
-        const transformedFormData = transformerFunc
-            ? transformerFunc(formData)
-            : formData;
+        const formData = isFormData
+            ? await this.#request.formData()
+            : await parseRequestData<TData>(this.#request);
+
+        const transformedFormData = () => {
+            if (!isFormData && transformerFunc) {
+                return transformerFunc(formData as TData);
+            }
+            return formData;
+        };
 
         const [error, response] =
             method === "post"
-                ? await httpClient.post(url, transformedFormData, this.#token)
+                ? await httpClient.post<TResponse>(url, transformedFormData(), {
+                      token: this.#token,
+                  })
                 : method === "patch"
-                  ? await httpClient.patch(
+                  ? await httpClient.patch<TResponse>(
                         url,
-                        transformedFormData,
-                        this.#token
+                        transformedFormData(),
+                        {
+                            token: this.#token,
+                        }
                     )
-                  : await httpClient.put(url, transformedFormData, this.#token);
+                  : await httpClient.put<TResponse>(
+                        url,
+                        transformedFormData(),
+                        {
+                            token: this.#token,
+                        }
+                    );
 
         if (error) {
             if (onErrorRedirectUrl) {
@@ -390,7 +417,7 @@ export class ApiRequest {
                     error.message
                 )) as TResponse;
             }
-            return (await actionError(error)) as TResponse;
+            return (await actionError(error, error)) as TResponse;
         }
 
         if (onSuccessRedirectUrl && successMessage) {
@@ -446,7 +473,7 @@ export class ApiRequest {
     ): Promise<TData> {
         const [error, data] = await httpClient.get(
             `${url}?${urlSearchParams}`,
-            this.#token
+            { token: this.#token }
         );
         if (error) throwError(error);
 

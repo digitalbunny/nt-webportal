@@ -1,4 +1,4 @@
-import { createEnvSchema, validateEnv } from "@bonny-kato/r3-utils/utils";
+import { createEnvSchema, validateEnv } from "r3-utils/utils";
 
 const envSchema = createEnvSchema({
     API_BASE_URL: {

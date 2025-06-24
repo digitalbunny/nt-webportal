@@ -1,4 +1,4 @@
-import type { PaginationType } from "@bonny-kato/r3-utils/zod-common";
+import type { PaginationType } from "r3-utils/zod-common";
 
 export interface GenerateMockData<TData> {
     data: TData[];

@@ -1,19 +1,45 @@
+import { ArrowRightIcon } from "~/components/icons";
+
+import LinkButton from "~/components/buttons/link-button";
+
 export const meta = () => [
-    { title: "Remix stater Pack" },
-    { content: "This is a Remix starter pack", name: "description" },
+    { title: "Notify Africa CMS" },
+    { content: "this is Notify Africa CMS", name: "description" },
 ];
 
 const Index = () => (
     <section
         className={
-            "center from-primary to-primary-700 h-screen flex-col space-y-2 bg-linear-to-b"
+            "center from-primary-900 to-primary-950 h-screen flex-col space-y-2 bg-linear-to-b"
         }
     >
-        <h1 className={"text-4xl text-blue-100"}>React Router V7</h1>
+        <h1 className={"text-primary-500 mb-8 text-4xl font-bold"}>
+            Notify Africa CMS
+        </h1>
 
-        <small className={"font-medium text-blue-200 italic"}>
-            Core Stater Pack!
-        </small>
+        <div className="text-secondary-600 flex gap-4">
+            <LinkButton
+                intent="secondary"
+                href={"/auth/login"}
+                rightIcon={<ArrowRightIcon className="size-4" />}
+            >
+                Login Page
+            </LinkButton>
+            <LinkButton
+                intent="secondary"
+                href={"/dashboard"}
+                rightIcon={<ArrowRightIcon className="size-4" />}
+            >
+                Dashboard
+            </LinkButton>
+            <LinkButton
+                intent="ghost"
+                href={"/examples"}
+                rightIcon={<ArrowRightIcon className="size-4" />}
+            >
+                Examples
+            </LinkButton>
+        </div>
     </section>
 );
 export default Index;

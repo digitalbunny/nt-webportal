@@ -1,0 +1,129 @@
+import {
+    type ActionFunctionArgs,
+    Link,
+    type LoaderFunctionArgs,
+    type MetaFunction,
+    redirect,
+} from "react-router";
+import {
+    ApiRequest,
+    TokenRequirement,
+} from "~/utils/api-request/api-request.server";
+import useManageVerifyAccountForm, {
+    type TypeVerifyAccountForm,
+} from "~/routes/auth/verify/manage-verify-account-form";
+import { useNavigationState, useSubmitData } from "r3-utils/hooks";
+import { auth } from "~/utils/singletons";
+import BasicButton from "~/components/buttons/basic-button";
+import { Fragment } from "react";
+import { GeneralErrorBoundary } from "~/components/error-boundary";
+import { ModalFormError } from "~/components/modal/modal-form-error";
+import renderFormField from "~/utils/render-form-field";
+
+export const action = async ({ request }: ActionFunctionArgs) => {
+    const apiRequest = await ApiRequest.init(
+        request,
+        TokenRequirement.NOT_REQUIRED
+    );
+
+    return await apiRequest.patch("/verify-acc", {
+        onSuccessRedirectUrl: "/auth/login",
+        successMessage: "Successfully verified your account",
+    });
+};
+
+export const loader = async ({ request }: LoaderFunctionArgs) => {
+    const user = await auth.getUserIdOrNull(request);
+    if (user) return redirect("/dashboard");
+    return null;
+};
+
+export const meta: MetaFunction = () => {
+    return [
+        { title: "Notify Africa CMS - Verify Account" },
+        {
+            content: "Notify Africa CMS",
+            name: "description",
+        },
+    ];
+};
+
+const VerifyAccount = () => {
+    const { handleSubmit, fields } = useManageVerifyAccountForm();
+    const submit = useSubmitData();
+    const { isSubmitting } = useNavigationState();
+
+    const onSubmit = (data: TypeVerifyAccountForm) => {
+        return submit({ ...data, phone: Number(data.phone) });
+    };
+
+    return (
+        <div className="mx-auto max-w-md space-y-8 px-8 py-16 lg:py-0 xl:max-w-lg">
+            <div className="text-center">
+                <h1 className="mb-4 text-center text-xl font-semibold md:text-2xl xl:text-3xl">
+                    Verify Account
+                </h1>
+                <p className="mb-1.5 font-medium">
+                    We have sent you a verification code
+                </p>
+                <p className="text-xs text-gray-500">
+                    To verify your account, please enter the 6-digit code sent
+                    to your phone number.
+                </p>
+            </div>
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className={"w-full space-y-8"}
+            >
+                <div className={"space-y-4"}>
+                    {fields.map((field) => (
+                        <Fragment key={field.name}>
+                            {renderFormField(field)}
+                        </Fragment>
+                    ))}
+                </div>
+                <ModalFormError />
+                <BasicButton
+                    intent="secondary"
+                    loading={isSubmitting}
+                    className={
+                        "bg-secondary-400 border-secondary-400 w-full py-3 text-base font-medium"
+                    }
+                >
+                    Confirm
+                </BasicButton>
+            </form>
+
+            <div className="space-y-2 pt-12 text-center text-xs text-gray-600 md:text-sm">
+                <div className="center gap-2">
+                    <p>{"Have an account?"}</p>
+                    <Link
+                        to={"/auth/login"}
+                        className={"text-secondary-600 underline"}
+                    >
+                        Login
+                    </Link>
+                </div>
+                <p>
+                    This page is protected by Google reCAPTCHA to ensure
+                    you&rsquo;re not a bot. &nbsp;
+                    <Link to={""} className={"text-gray-800 underline"}>
+                        Learn more.
+                    </Link>
+                </p>
+            </div>
+        </div>
+    );
+};
+
+export default VerifyAccount;
+
+export const ErrorBoundary = () => {
+    return (
+        <div>
+            <GeneralErrorBoundary
+                className={"h-auto w-full rounded-lg bg-gray-50 px-10 py-4"}
+            />
+        </div>
+    );
+};
