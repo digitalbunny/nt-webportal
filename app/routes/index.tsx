@@ -1,6 +1,14 @@
 import { ArrowRightIcon } from "~/components/icons";
-
 import LinkButton from "~/components/buttons/link-button";
+import { redirect } from "react-router";
+
+export const loader = () => {
+    if (process.env.NODE_ENV !== "development") {
+        return redirect("/auth/login");
+    }
+
+    return null;
+};
 
 export const meta = () => [
     { title: "Notify Africa CMS" },

@@ -21,10 +21,6 @@ const useManageLoginForm = () => {
         register,
         formState: { errors },
     } = useForm<LoginFormType>({
-        defaultValues: {
-            password: "gr0wN0w0Rnvr.",
-            user_id: "nelson@ipfsoftwares.com",
-        },
         resolver: zodResolver(LoginFormSchema),
     });
 
