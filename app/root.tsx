@@ -8,13 +8,15 @@ import {
     Outlet,
     Scripts,
     ScrollRestoration,
+    useLocation,
 } from "react-router";
+import AlertProvider from "~/providers/alerts";
 import { getToast } from "remix-toast";
+import Notify from "~/components/notify";
+import ProgressModal from "~/components/progress-modal";
+import { ProgressModalProvider } from "~/providers/progress-modal-provider";
 import type { ReactNode } from "react";
 import type { Route } from "./+types/root";
-
-import AlertProvider from "~/providers/alerts";
-import Notify from "~/components/notify";
 import stylesheet from "~/styles/tailwind.css?url";
 
 export const links: Route.LinksFunction = () => [
@@ -45,6 +47,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </head>
             <body>
                 {children}
+                <div id="progress-modal-portal" />
                 <ScrollRestoration />
                 <Scripts />
             </body>
@@ -65,12 +68,20 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 const cacheClient = new CacheClient();
 export default function App({ loaderData }: Route.ComponentProps) {
     const { toast } = loaderData;
+
+    const location = useLocation();
+    const EXCLUDED_PATH = "/dashboard/ai-chatbot/new/awaiting-training";
+    const shouldRenderProgressModal = location.pathname !== EXCLUDED_PATH;
+
     return (
         <CacheProvider cacheClient={cacheClient}>
-            <AlertProvider>
-                <Outlet />
-                {toast && <Notify toast={toast} />}
-            </AlertProvider>
+            <ProgressModalProvider>
+                <AlertProvider>
+                    <Outlet />
+                    {toast && <Notify toast={toast} />}
+                    {shouldRenderProgressModal && <ProgressModal />}
+                </AlertProvider>
+            </ProgressModalProvider>
         </CacheProvider>
     );
 }

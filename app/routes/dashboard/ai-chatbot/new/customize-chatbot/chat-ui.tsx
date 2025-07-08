@@ -1,0 +1,225 @@
+import {
+    ArrowPathIcon,
+    ChevronDownIcon,
+    FaceSmileIcon,
+    MinusIcon,
+} from "@heroicons/react/24/outline";
+import { getContrastingTextColor, hexToRgba } from "~/utils/color-util";
+import { ImageIcon, SendMessageIcon } from "~/components/icons";
+import type { CustomizeChatbotFormType } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
+import MessageCard from "~/components/cards/message-card";
+import React from "react";
+import { useFormContext } from "react-hook-form";
+
+const ChatUi = () => {
+    const { watch } = useFormContext<CustomizeChatbotFormType>();
+
+    const [
+        brandColor,
+        botMessageBackground,
+        userMessageBackground,
+        defaultQuestions,
+        welcomeMessage,
+        logoUrl,
+    ] = watch([
+        "brandColor",
+        "botMessageBackground",
+        "userMessageBackground",
+        "defaultQuestions",
+        "welcomeMessage",
+        "logoUrl",
+    ]);
+
+    const defaultBrandColor = "#52DD69";
+    const defaultBotMessageBackground = "#44e45166";
+    const defaultUserMessageBackground = "#121212";
+    const defaultWelcomeMessage = "Hello👋, How can I assist you today";
+    const defaultMessages = [
+        "Learn About Notify Africa",
+        "Subscribe to our services",
+        "Check pricing",
+        "Get technical support",
+    ];
+    const defaultLogoUrl = "/images/notify-message.png";
+
+    const actualBotMessageBackgroundColor =
+        botMessageBackground || defaultBotMessageBackground;
+    const actualUserMessageBackgroundColor =
+        userMessageBackground || defaultUserMessageBackground;
+
+    const actualBrandColor = brandColor || defaultBrandColor;
+
+    const botMessageTextColor = getContrastingTextColor(
+        actualBotMessageBackgroundColor
+    );
+    const defaultMessageTextColor = getContrastingTextColor(actualBrandColor);
+    const actualDefaultQuestions = defaultQuestions || defaultMessages;
+
+    const gradientFromColor = hexToRgba(actualBrandColor, 0.4);
+    const gradientViaColor = hexToRgba(actualBrandColor, 0.7);
+    const gradientToColor = hexToRgba(actualBrandColor, 1.0);
+
+    const gradientStyle = {
+        backgroundImage: `linear-gradient(to right, ${gradientFromColor}, ${gradientViaColor}, ${gradientToColor})`,
+        color: defaultMessageTextColor,
+    };
+
+    const actualWelcomeMessage = welcomeMessage || defaultWelcomeMessage;
+    const actualLogoUrl = logoUrl || defaultLogoUrl;
+    return (
+        <div className={"rounded-2xl bg-gray-200 px-4 pt-8 pb-4"}>
+            <div className={"rounded-2xl px-1 pt-4 pb-1"} style={gradientStyle}>
+                <div className={"flex items-center justify-between px-4 pb-4"}>
+                    <div className={"flex items-center gap-2"}>
+                        <div className={"rounded-full bg-white p-3"}>
+                            <img
+                                src={actualLogoUrl}
+                                alt={"notify-logo"}
+                                width={30}
+                            />
+                        </div>
+                        <div className={"flex flex-col"}>
+                            <h1 className={"font-semibold"}>Elina the Bot</h1>
+                            <p className={"flex items-center gap-2 text-xs"}>
+                                <span>
+                                    <div
+                                        className={
+                                            "bg-secondary-600 size-2 rounded-full"
+                                        }
+                                    />
+                                </span>{" "}
+                                Online
+                            </p>
+                        </div>
+                    </div>
+                    <div className={"flex items-center gap-2"}>
+                        <div className={"rounded-full bg-white/30 p-2"}>
+                            <ArrowPathIcon className={"size-5"} />
+                        </div>
+                        <div className={"rounded-full bg-white/30 p-2"}>
+                            <MinusIcon className={"size-5"} />
+                        </div>
+                    </div>
+                </div>
+                <div
+                    className={
+                        "flex h-[60vh] flex-col items-center justify-end rounded-2xl bg-white px-2 pb-4"
+                    }
+                >
+                    <div className={"mb-4 flex w-full justify-start"}>
+                        <MessageCard
+                            name={"Elina The Bot"}
+                            url="/images/ai-image-1.png"
+                            text={"Hello"}
+                            textClassName={`text-xs border bg-transparent `}
+                            style={{
+                                borderColor: actualUserMessageBackgroundColor,
+                                color: botMessageTextColor,
+                                opacity: 0.8,
+                            }}
+                        >
+                            <div className="flex items-center justify-start gap-2">
+                                <span className={"text-xs"}>09:28 AM</span>
+                                <div className="h-0.5 w-0.5 bg-gray-800" />
+                                <span className={"text-xs"}>John Doe</span>
+                            </div>
+                        </MessageCard>
+                    </div>
+                    <div className={"mb-4 flex w-full justify-end"}>
+                        <MessageCard
+                            name={"Elina The Bot"}
+                            url={actualLogoUrl}
+                            text={actualWelcomeMessage}
+                            textClassName={`text-xs border-none`}
+                            style={{
+                                backgroundColor:
+                                    actualBotMessageBackgroundColor,
+                                color: botMessageTextColor,
+                                opacity: 0.8,
+                            }}
+                            reverse
+                        >
+                            <div className="flex items-center justify-end gap-2">
+                                <span className={"text-xs"}>09:28 AM</span>
+                                <div className="h-0.5 w-0.5 bg-gray-800" />
+                                <span className={"text-xs"}>Elina The Bot</span>
+                            </div>
+                        </MessageCard>
+                    </div>
+                    <div
+                        className={"mb-4 flex w-full flex-col items-end gap-2"}
+                    >
+                        {actualDefaultQuestions.map((message, index) => (
+                            <div
+                                key={index}
+                                className={"rounded-xl border p-2 text-xs"}
+                                style={{
+                                    borderColor: actualBrandColor,
+                                    color: actualBrandColor,
+                                }}
+                            >
+                                {message}
+                            </div>
+                        ))}
+                    </div>
+                    <div
+                        className={
+                            "mb-4 w-full rounded-xl border border-gray-200 p-2"
+                        }
+                    >
+                        <div
+                            className={"mb-4 flex items-center justify-between"}
+                        >
+                            <div className={"flex items-center"}>
+                                <div className={"h-4 w-[1px] bg-black"} />
+                                <p className={"text-xs text-zinc-300"}>
+                                    Chat with our virtual assistant...
+                                </p>
+                            </div>
+                            <div className={"bg-primary-200 rounded-full p-2"}>
+                                <SendMessageIcon className={"text-white"} />
+                            </div>
+                        </div>
+                        <div className={"flex items-center gap-2"}>
+                            <div
+                                className={
+                                    "rounded-lg border border-gray-200 p-1"
+                                }
+                            >
+                                <FaceSmileIcon
+                                    className={"size-3 text-gray-500"}
+                                />
+                            </div>
+                            <div
+                                className={
+                                    "rounded-lg border border-gray-200 p-1"
+                                }
+                            >
+                                <ImageIcon className={"size-3 text-gray-500"} />
+                            </div>
+                        </div>
+                    </div>
+                    <div className={"flex items-center gap-2"}>
+                        <div className={"text-sm text-zinc-400"}>
+                            Powered By
+                        </div>
+                        <img src={"/images/notify-logo-0.svg"} width={50} />
+                    </div>
+                </div>
+            </div>
+            <div className={"mt-2 flex w-full justify-end"}>
+                <div
+                    className={`rounded-full p-2`}
+                    style={{
+                        backgroundColor: actualBrandColor,
+                        color: defaultMessageTextColor,
+                    }}
+                >
+                    <ChevronDownIcon className={"size-5"} />
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ChatUi;

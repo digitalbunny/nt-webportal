@@ -11,9 +11,9 @@ export const FileCardMap: Record<
     FileCardOptions,
     ComponentType<FileCardProps>
 > = {
+    avatar: AvatarFileCard,
     large: LargeFileCard,
     tile: TileFileCard,
-    avatar: AvatarFileCard,
 };
 
 export function renderFileCard({

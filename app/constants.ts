@@ -199,3 +199,9 @@ export const globalColors = {
     surfaceContainer: "#e1e9ec",
     warning: "#e5ba23",
 };
+
+export enum ConversationStatus {
+    INBOX = "INBOX",
+    RESOLVED = "RESOLVED",
+    HUMAN = "HUMAN",
+}

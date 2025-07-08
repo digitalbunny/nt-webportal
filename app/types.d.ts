@@ -73,3 +73,11 @@ export type MediaUploadResponse = {
     folder: string;
     filename: string;
 };
+
+/**
+ * Union type of LabelWithNumberValue and LabelWithStringValue.
+ */
+export interface LabelWithValue {
+    label: string;
+    value: number | string | boolean;
+}

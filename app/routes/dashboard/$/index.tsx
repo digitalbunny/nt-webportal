@@ -8,7 +8,7 @@ const NotFoundPage = () => {
                 ctaLabel={"Go back!"}
                 ctaLink={"/dashboard"}
                 description={`Sorry, we couldn’t find the page you’re looking for`}
-                illustration={<SearchingIcon className="size-16" />}
+                Illustrations={SearchingIcon}
                 title={"Page not found"}
             />
         </section>

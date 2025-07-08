@@ -1,0 +1,44 @@
+import { DownloadIcon, RetrainIcon, TrashIcon } from "~/components/icons";
+import React, { type FC } from "react";
+import { TableCell, TableRow } from "~/components/table-v2";
+import Badge from "~/components/badge";
+import type { DocumentType } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/resources";
+import IconButton from "~/components/buttons/icon-button";
+
+import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/delete";
+
+const DocumentListItem: FC<DocumentType> = (document) => {
+    const { handleDelete } = useDeleteTrainingData();
+
+    return (
+        <TableRow rowId={document.id}>
+            <TableCell>{document.fileName}</TableCell>
+            <TableCell className="text-neutral-500">
+                {document.createdOn}
+            </TableCell>
+            <TableCell>{document.lastUpdate}</TableCell>
+            <TableCell className="text-neutral-500">
+                <Badge intent={"success"}>{document.status}</Badge>
+            </TableCell>
+            <TableCell>
+                <div className={"flex gap-2"}>
+                    <IconButton
+                        className={"bg-secondary-50 p-1 text-red-500"}
+                        onClick={() => handleDelete(document.id)}
+                        icon={<TrashIcon className={"size-5"} />}
+                    />
+                    <IconButton
+                        className={"bg-secondary-50 p-1"}
+                        icon={<DownloadIcon className={"size-5"} />}
+                    />
+                    <IconButton
+                        className={"bg-secondary-50 p-1"}
+                        icon={<RetrainIcon className={"size-5"} />}
+                    />
+                </div>
+            </TableCell>
+        </TableRow>
+    );
+};
+
+export default DocumentListItem;

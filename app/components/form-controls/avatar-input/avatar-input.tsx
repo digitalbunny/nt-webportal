@@ -100,7 +100,7 @@ const AvatarInput: FC<AvatarInputProps> = ({
                     />
                     <Card
                         className={cn(
-                            "relative flex cursor-pointer items-center gap-3 space-y-1 rounded-xl border-none bg-white p-2 font-light text-gray-600 hover:bg-gray-50",
+                            "hover:border-secondary-500 relative flex cursor-pointer items-center gap-3 space-y-1 rounded-xl p-2 font-light text-gray-600",
                             innerWrapperClassName,
                             { "bg-gray-100": isUploading },
                             { "border-red-500": hasError }

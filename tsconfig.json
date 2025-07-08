@@ -4,7 +4,9 @@
     "**/.server/**/*",
     "**/.client/**/*",
     ".react-router/types/**/*"
-, "app/routes/dashboard/layouts/menu/nav-menu.tsx"  ],
+,
+    "app/routes/dashboard/bulk-sms/layouts/menu/nav-menu.tsx"
+  ],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "types": ["node", "vite/client"],

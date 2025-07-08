@@ -22,8 +22,8 @@ const BasicButton = ({
     ...props
 }: BasicButtonProps) => {
     const buttonClass = () => {
-        const defaultClass = `relative inline-flex justify-center items-center 
-        rounded-3xl transition-all duration-300 ease-linear border px-4 py-2.5 text-xs font-medium`;
+        const defaultClass = `relative inline-flex justify-center items-center cursor-pointer
+        rounded-3xl transition-all duration-300 ease-linear border border-gray-200 px-4 py-2.5 text-xs font-medium`;
 
         const config = {
             variants: {
@@ -34,7 +34,7 @@ const BasicButton = ({
                         "text-white bg-primary-950 hover:bg-primary-900 border-primary-950",
 
                     secondary:
-                        "text-white bg-secondary-700 hover:bg-secondary-700/90 border-secondary-700",
+                        "text-black bg-secondary-500 hover:bg-secondary-600 border-none",
                 },
             },
         };

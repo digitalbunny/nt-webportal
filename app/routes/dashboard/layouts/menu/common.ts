@@ -2,18 +2,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 
 export const MenuVariants = cva(
-    "flex w-full items-center gap-4 px-4 py-2 text-xs xl:text-sm rounded-l-3xl font-medium transition-colors",
+    "flex w-full items-center gap-4 p-2 rounded-lg transition-colors",
     {
         compoundVariants: [
             // Primary intent variants
             {
                 active: true,
-                className: "bg-secondary-400 text-gray-800",
+                className: "bg-primary-700 text-white",
                 intent: "primary",
             },
             {
                 active: false,
-                className: "text-white",
+                className: "text-zinc-500",
                 intent: "primary",
             },
             // Secondary intent variants
@@ -57,22 +57,8 @@ export const MenuVariants = cva(
     }
 );
 
-export const ActiveMenuVariants = cva("w-1 h-full rounded", {
-    defaultVariants: {
-        intent: "primary",
-    },
-    variants: {
-        intent: {
-            ghost: "bg-gray-800",
-            primary: "bg-primary-900",
-            secondary: "bg-secondary-900",
-        },
-    },
-});
-
 export type MenuLink = {
-    icon?: ReactNode;
-    name: string;
+    icon: ReactNode;
     link: string;
     pattern: RegExp;
     intent?: VariantProps<typeof MenuVariants>["intent"];

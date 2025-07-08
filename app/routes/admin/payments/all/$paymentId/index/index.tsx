@@ -9,7 +9,7 @@ import Card from "~/components/card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { SlideOver } from "~/components/slider-over/slide-over";
-import { useGetPaymentDetails } from "~/routes/dashboard/payments/$paymentId/resources";
+import { useGetPaymentDetails } from "~/routes/dashboard/bulk-sms/payments/$paymentId/resources";
 
 const PaymentDetails = () => {
     const { payment, isLoading } = useGetPaymentDetails();

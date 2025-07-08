@@ -1,4 +1,4 @@
-import type { Menu } from "~/routes/dashboard/layouts/menu/common";
+import type { Menu } from "~/routes/dashboard/bulk-sms/layouts/menu/common";
 
 export const userMenu: Menu[] = [
     {

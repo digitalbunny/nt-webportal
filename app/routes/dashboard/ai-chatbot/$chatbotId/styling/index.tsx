@@ -1,0 +1,150 @@
+import { type ActionFunctionArgs, useSubmit } from "react-router";
+import {
+    type CustomizeChatbotFormType,
+    useManageCustomizeChatBotForm,
+} from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
+import { FormProvider, type SubmitHandler } from "react-hook-form";
+import { Accordion } from "~/components/accordion";
+import { ApiRequest } from "~/utils/api-request/api-request.server";
+import BasicButton from "~/components/buttons/basic-button";
+import ChatBehaviour from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-behaviour";
+import ChatUi from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-ui";
+import ColoursTheme from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/colours-theme";
+import DefaultQuestions from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/default-questions";
+import { Fragment } from "react";
+import { GeneralErrorBoundary } from "~/components/error-boundary";
+import LinkButton from "~/components/buttons/link-button";
+import PageHeader from "~/components/page-header";
+import renderFormField from "~/utils/render-form-field";
+import WelcomeMessage from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/welcome-message";
+
+export const action = async ({ request, params }: ActionFunctionArgs) => {
+    const apiRequest = await ApiRequest.init(request);
+    const chatbotId = params.chatbotId;
+
+    return await apiRequest.put(`/chatbot/customization/${chatbotId}`, {
+        isFormData: false,
+        onErrorRedirectUrl: `/chatbot/customization/${chatbotId}/styling`,
+        onSuccessRedirectUrl: `/chatbot/customization/${chatbotId}/styling`,
+        successMessage: "Successfully customized chat widget!",
+    });
+};
+
+const CustomizeChatbotForm = () => {
+    const { fields, getValues, formMethods, chatbotStyle } =
+        useManageCustomizeChatBotForm();
+    const submit = useSubmit();
+
+    console.log(["======getValues"], getValues());
+
+    const onSubmit: SubmitHandler<CustomizeChatbotFormType> = async (
+        values
+    ) => {
+        console.log(["=======form data to be submitted"], values);
+
+        const transformedData = {
+            chatbotName: "Beatha",
+            chatbotSetup: {
+                creativity: values.temperature,
+                customPrompt: values.customPrompt,
+                personality: values.personality,
+            },
+            coloursThemes: {
+                botMessageBackground: values.botMessageBackground,
+                brandColor: values.brandColor,
+                userMessageBackground: values.userMessageBackground,
+            },
+            defaultQuestions: values.defaultQuestions,
+            logoUrl: values.logoUrl,
+            welcomeMessage: values.welcomeMessage,
+        };
+
+        console.log(
+            ["=======Transformed data for submission"],
+            transformedData
+        );
+
+        submit(JSON.stringify(transformedData), {
+            encType: "application/json",
+            method: "put",
+        });
+    };
+
+    return (
+        <FormProvider {...formMethods}>
+            <>
+                <PageHeader
+                    title={"Styling"}
+                    description={""}
+                    className={"px-8 pt-4 pb-2"}
+                    titleClassName={""}
+                />
+                <form
+                    className="flex h-full gap-4 px-8"
+                    onSubmit={formMethods.handleSubmit(onSubmit)}
+                >
+                    <div className="flex flex-col space-y-8 overflow-y-scroll">
+                        <div className="space-y-1">
+                            <h1 className="text-xl font-semibold">
+                                Chat Styling
+                            </h1>
+                            <p className="text-sm font-light text-zinc-500">
+                                Customize the look and feel of your chatbot to
+                                match your brand&apos;s identity.
+                            </p>
+                        </div>
+                        <div
+                            className={
+                                "no-scrollbar space-y-8 overflow-y-scroll"
+                            }
+                        >
+                            <div className="space-y-4">
+                                {fields.slice(0, 1).map((field, i) => (
+                                    <Fragment key={i}>
+                                        {renderFormField(field)}
+                                    </Fragment>
+                                ))}
+                            </div>
+                            <div className="flex-1">
+                                <Accordion
+                                    type="multiple"
+                                    className="h-full space-y-1"
+                                >
+                                    <ChatBehaviour
+                                        chatbotStyle={chatbotStyle}
+                                        fields={fields}
+                                    />
+                                    <ColoursTheme />
+                                    <WelcomeMessage fields={fields} />
+                                    <DefaultQuestions />
+                                </Accordion>
+                            </div>
+                        </div>
+                        <div className="flex justify-end gap-2">
+                            <LinkButton
+                                intent="ghost"
+                                href="/dashboard/ai-chatbot"
+                                className="border-none text-sm font-semibold shadow-sm"
+                            >
+                                Cancel
+                            </LinkButton>
+                            <BasicButton
+                                intent="secondary"
+                                className="bg-secondary-400 border-none text-sm font-semibold text-black"
+                                type="submit"
+                            >
+                                Save Changes
+                            </BasicButton>
+                        </div>
+                    </div>
+                    <div className="w-1/2">
+                        <ChatUi />
+                    </div>
+                </form>
+            </>
+        </FormProvider>
+    );
+};
+
+export default CustomizeChatbotForm;
+export const ErrorBoundary = () => <GeneralErrorBoundary />;

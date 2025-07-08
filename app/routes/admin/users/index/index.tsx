@@ -40,8 +40,8 @@ const Users = () => {
     const totalRecords = users?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no users at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no users at the moment.
         This area will populate once users starts to register.`,
         noDataTitle: "No Users Available!",
         shouldShow: users?.data.length == 0 && !isLoading,

@@ -2,7 +2,7 @@ import { type ColumnHeader, createTable } from "~/components/table-v2";
 import {
     type TypeCampaign,
     useGetCampaigns,
-} from "~/routes/dashboard/campaigns/resources";
+} from "~/routes/dashboard/bulk-sms/campaigns/resources";
 import CampaignListItem from "~/routes/admin/campaigns/all/campaign-list-item";
 import CampaignLoader from "~/routes/admin/campaigns/all/loader";
 import Card from "~/components/card";
@@ -36,8 +36,8 @@ const AllCampaigns = () => {
     const totalRecords = campaigns?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no messages at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no messages at the moment.
         This section will populate after sending messages.`,
         noDataTitle: "No Messages Available!",
         shouldShow: campaigns?.data.length == 0 && !isLoading,

@@ -54,6 +54,12 @@
 }
 
 @layer base {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+
   body {
     @apply font-plus-jakarta-sans;
   }

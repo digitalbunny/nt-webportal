@@ -19,7 +19,7 @@ const AvatarCard = (props: AvatarCardProps) => {
                 props.className
             )}
         >
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
                 {props.avatar}
 
                 <div className="flex-1 space-y-0.5">

@@ -53,16 +53,16 @@ const DragAndDropCard: FC<DragAndDropCardProps> = ({
             />
 
             {renderFileCard({
-                type: fileCardOption,
                 props: {
-                    fileSize: MAX_SIZE_IN_MB,
-                    placeholder: placeholder,
                     className:
                         fileCardOption == "large" ? className : undefined,
+                    fileSize: MAX_SIZE_IN_MB,
+                    hasError: hasError,
                     isDragActive: isDragActive,
                     loading: loading,
-                    hasError: hasError,
+                    placeholder: placeholder,
                 },
+                type: fileCardOption,
             })}
         </label>
     );

@@ -1,7 +1,7 @@
 import { TableCell, TableRow } from "~/components/table-v2";
 import Highlight from "~/components/highlight";
 import LinkButton from "~/components/buttons/link-button";
-import type { TypeCampaign } from "~/routes/dashboard/campaigns/resources";
+import type { TypeCampaign } from "~/routes/dashboard/bulk-sms/campaigns/resources";
 
 export type CampaignListItemProps = {
     campaign: TypeCampaign;

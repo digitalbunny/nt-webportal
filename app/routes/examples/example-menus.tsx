@@ -9,13 +9,13 @@ import Avatar from "~/components/avatar";
 const ExampleMenus = () => {
     const actionMenus: IDropdownMenu[] = [
         {
-            name: "Edit",
             icon: <PencilEditIcon />,
+            name: "Edit",
             onClick: () => {},
         },
         {
-            name: "Delete",
             icon: <TrashIcon />,
+            name: "Delete",
             onClick: () => {},
         },
     ];

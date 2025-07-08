@@ -2,13 +2,13 @@ import DataList, { type DataListItemProps } from "~/components/data-list";
 import {
     PaymentBreakDownLoader,
     PaymentDetailLoader,
-} from "~/routes/dashboard/payments/$paymentId/index/loading-elements";
+} from "~/routes/dashboard/bulk-sms/payments/$paymentId/index/loading-elements";
 import Card from "~/components/card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import Highlight from "~/components/highlight";
 import InsureData from "~/components/insure-data";
 import { SlideOver } from "~/components/slider-over/slide-over";
-import { useGetCampaignsDetail } from "~/routes/dashboard/campaigns/all/$campaignId/resources";
+import { useGetCampaignsDetail } from "~/routes/dashboard/bulk-sms/campaigns/all/$campaignId/resources";
 import { useParams } from "react-router";
 
 const CampaignDetails = () => {

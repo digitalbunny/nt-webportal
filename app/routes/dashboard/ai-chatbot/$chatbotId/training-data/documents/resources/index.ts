@@ -1,0 +1,61 @@
+import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
+import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
+import { type LoaderFunctionArgs, useParams } from "react-router";
+import { ApiRequest } from "~/utils/api-request/api-request.server";
+import { DateTimeSchema } from "~/utils/zod-common";
+import type { QueryOptions } from "~/types";
+import { serializeQueryParams } from "r3-utils/utils";
+import { z } from "zod";
+
+export const DocumentSchema = z.object({
+    createdOn: DateTimeSchema("createdOn"),
+    fileName: NoneEmptyStringSchema("fileName"),
+    id: NoneEmptyStringSchema("id"),
+    lastUpdate: DateTimeSchema("updatedOn"),
+    status: NoneEmptyStringSchema("status"),
+});
+
+export type DocumentType = z.infer<typeof DocumentSchema>;
+
+export const DocumentListSchema = ApiListSchema(DocumentSchema);
+export type DocumentListType = z.infer<typeof DocumentListSchema>;
+
+export const loader = async ({ request, params }: LoaderFunctionArgs) => {
+    const apiRequest = await ApiRequest.init(request);
+    const chatbotId = params.chatbotId;
+
+    console.log(["=======chatbotId"], chatbotId);
+
+    return await apiRequest.get<DocumentListType>(
+        `/knowledge/documents/chatbot/${chatbotId}`,
+        DocumentListSchema
+    );
+};
+
+export type DocumentOptions = {
+    status?: string;
+};
+
+export const useGetDocumentList = (
+    options?: DocumentOptions & QueryOptions & FetchOptionsWithoutResource
+) => {
+    const { q, page, page_size, status, ...fetchOptions } = options ?? {};
+
+    const { chatbotId } = useParams();
+
+    const params = serializeQueryParams({
+        page,
+        page_size,
+        q,
+        status,
+    });
+
+    const { data, isLoading } = useFetch<typeof loader>({
+        ...fetchOptions,
+        resource: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents/resources?${params}`,
+    });
+
+    console.log(["=======documentssss"], data);
+
+    return { documentList: data, isLoadingDocuments: isLoading };
+};

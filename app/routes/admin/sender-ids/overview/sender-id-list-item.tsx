@@ -1,6 +1,6 @@
 import { TableCell, TableRow } from "~/components/table-v2";
 import BasicButton from "~/components/buttons/basic-button";
-import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
+import type { TypeSenderId } from "~/routes/dashboard/bulk-sms/sender-ids/resources";
 import { useNavigate } from "react-router";
 
 export type SenderIdListItemProps = {

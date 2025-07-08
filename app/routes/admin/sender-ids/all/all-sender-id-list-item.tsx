@@ -1,7 +1,7 @@
 import { TableCell, TableRow } from "~/components/table-v2";
 import Badge from "~/components/badge";
 import LinkButton from "~/components/buttons/link-button";
-import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
+import type { TypeSenderId } from "~/routes/dashboard/bulk-sms/sender-ids/resources";
 
 export type AllSenderIdListItemProps = {
     senderId: TypeSenderId;

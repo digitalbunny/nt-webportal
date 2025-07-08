@@ -4,8 +4,8 @@ import {
     toolsMenu,
 } from "~/routes/admin/layouts/side-menu-list";
 import { cn } from "~/utils";
-import MenuBlock from "~/routes/dashboard/layouts/menu/menu-block";
-import NavMenu from "~/routes/dashboard/layouts/menu/nav-menu";
+import MenuBlock from "~/routes/dashboard/bulk-sms/layouts/menu/menu-block";
+import NavMenu from "~/routes/dashboard/bulk-sms/layouts/menu/nav-menu";
 
 const Sidebar = () => {
     return (
