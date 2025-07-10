@@ -1,10 +1,10 @@
+import { Link, Outlet } from "react-router";
 import { CheckCircleIcon } from "~/components/icons";
-import { Outlet } from "react-router";
 
 const benefits: string[] = [
-    "Unlimited Contracts",
-    "Free delivery reports",
-    "Secure and private",
+    "Unlimited Contacts",
+    "Free Delivery Reports",
+    "Secure and Private",
 ];
 
 const LoginLayout = () => {
@@ -56,10 +56,13 @@ const LoginLayout = () => {
                     </div>
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 p-8">
-                    <p className="text-center text-xs text-white">
+                <div className="absolute right-1/3 bottom-0 w-56 p-8">
+                    <Link
+                        to={"https://www.ipfsoftwares.com/"}
+                        className="text-center text-xs text-white hover:underline"
+                    >
                         Solution By iPF Softwares
-                    </p>
+                    </Link>
                 </div>
             </section>
         </div>

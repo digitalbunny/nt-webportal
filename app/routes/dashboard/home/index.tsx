@@ -32,57 +32,60 @@ const DashboardHome = () => {
     ];
 
     return (
-        <div className="space-y-8 p-8">
+        <>
             <Outlet />
+            <div className="space-y-8 p-8">
+                <Card className="bg-secondary-200 relative space-y-5 overflow-hidden rounded-2xl border-none p-8">
+                    <div className="w-3/5 space-y-1">
+                        <img
+                            src="/images/compound-circles.png"
+                            alt="circles"
+                            className="absolute inset-y-0 right-0 h-full w-auto"
+                        />
+                        <h1 className="text-primary-900 text-xl font-semibold">
+                            Welcome to Notify Africa
+                        </h1>
+                        <p className="text-sm">
+                            We`re excited to have you! Start your first campaign
+                            today and boost engagement &nbsp; 🚀
+                        </p>
+                    </div>
+                    <LinkButton
+                        href="/dashboard/campaigns/new"
+                        intent="primary"
+                        leftIcon={<MegaphoneIcon className="size-4" />}
+                    >
+                        Create Campaign Now
+                    </LinkButton>
+                </Card>
 
-            <Card className="bg-secondary-200 relative space-y-5 overflow-hidden rounded-2xl border-none p-8">
-                <div className="w-3/5 space-y-1">
-                    <img
-                        src="/images/compound-circles.png"
-                        alt="circles"
-                        className="absolute inset-y-0 right-0 h-full w-auto"
-                    />
-                    <h1 className="text-primary-900 text-xl font-semibold">
-                        Welcome to Notify Africa
-                    </h1>
-                    <p className="text-sm">
-                        We`re excited to have you! Start your first campaign
-                        today and boost engagement &nbsp; 🚀
-                    </p>
-                </div>
-                <LinkButton
-                    href="/dashboard/campaigns/new"
-                    intent="primary"
-                    leftIcon={<MegaphoneIcon className="size-4" />}
-                >
-                    Create Campaign Now
-                </LinkButton>
-            </Card>
+                <Overview />
 
-            <Overview />
-
-            <section className="space-y-4">
-                <h5 className="text-primary-900 font-medium">Quick Actions</h5>
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-                    {quickActions.map((el, index) => (
-                        <ActionCard
-                            title={el.title}
-                            description={el.description}
-                            icon={el.icon}
-                            key={index}
-                        >
-                            <LinkButton
-                                href={el.href}
-                                intent="ghost"
-                                className="border-0 p-0 font-medium text-gray-500 hover:bg-transparent"
+                <section className="space-y-4">
+                    <h5 className="text-primary-900 font-medium">
+                        Quick Actions
+                    </h5>
+                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+                        {quickActions.map((el, index) => (
+                            <ActionCard
+                                title={el.title}
+                                description={el.description}
+                                icon={el.icon}
+                                key={index}
                             >
-                                {el.label}
-                            </LinkButton>
-                        </ActionCard>
-                    ))}
-                </div>
-            </section>
-        </div>
+                                <LinkButton
+                                    href={el.href}
+                                    intent="ghost"
+                                    className="border-0 p-0 font-medium text-gray-500 hover:bg-transparent"
+                                >
+                                    {el.label}
+                                </LinkButton>
+                            </ActionCard>
+                        ))}
+                    </div>
+                </section>
+            </div>
+        </>
     );
 };
 

@@ -4,8 +4,7 @@ import {
     TableCellWithCheckbox,
     TableRow,
 } from "~/components/table-v2";
-import { ActionDropdownMenu } from "~/components/dropdown-menus";
-import type { IDropdownMenu } from "~/components/dropdown-menus/common";
+import IconButton from "~/components/buttons/icon-button";
 import type { TypeContact } from "~/routes/dashboard/contacts/all/resources";
 import { useDeleteContact } from "~/routes/dashboard/contacts/all/delete";
 import { useNavigate } from "react-router";
@@ -19,22 +18,6 @@ const ContactColumnItem = ({ contact }: ContactColumnItemProps) => {
 
     const { handleDelete } = useDeleteContact();
 
-    const actionMenus: IDropdownMenu[] = [
-        {
-            icon: <PencilEditIcon />,
-            name: "Edit",
-            onClick: () =>
-                navigate(`${contact.id}/edit`, {
-                    state: contact,
-                }),
-        },
-        {
-            icon: <TrashIcon />,
-            name: "Delete",
-            onClick: async () => await handleDelete([Number(contact.id)]),
-        },
-    ];
-
     return (
         <TableRow rowId={String(contact.id)}>
             <TableCellWithCheckbox item={contact}></TableCellWithCheckbox>
@@ -43,7 +26,20 @@ const ContactColumnItem = ({ contact }: ContactColumnItemProps) => {
             <TableCell>{contact.number}</TableCell>
             <TableCell>{new Date(contact.created_at).toDateString()}</TableCell>
             <TableCell>
-                <ActionDropdownMenu menuItems={actionMenus} />
+                <div className={"flex gap-2"}>
+                    <IconButton
+                        icon={<TrashIcon className={"size-4"} />}
+                        onClick={() => handleDelete([Number(contact.id)])}
+                    />
+                    <IconButton
+                        icon={<PencilEditIcon className={"size-4"} />}
+                        onClick={() =>
+                            navigate(`${contact.id}/edit`, {
+                                state: contact,
+                            })
+                        }
+                    />
+                </div>
             </TableCell>
         </TableRow>
     );

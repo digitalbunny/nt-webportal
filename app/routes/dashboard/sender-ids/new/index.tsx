@@ -2,7 +2,8 @@ import useManageSenderIdForm, {
     type TypeSenderIdForm,
 } from "~/routes/dashboard/sender-ids/new/manage-sender-id-form";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
-import type { ActionFunctionArgs } from "react-router";
+import { AccessControl } from "r3-utils/access-control";
+import { type ActionFunctionArgs } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import MessageBox from "~/components/message-box";
@@ -38,11 +39,12 @@ const NewSenderId = () => {
                 size="xl"
                 as="form"
                 onSubmit={handleSubmit(onSubmit)}
+                className={"h-[95vh] overflow-y-scroll"}
             >
                 <SlideOver.Header className="mb-8">
                     <h2 className="font-semibold">Request Sender ID</h2>
                 </SlideOver.Header>
-                <SlideOver.Content className="space-y-6">
+                <SlideOver.Content className="h-[75vh] space-y-6">
                     <MessageBox intent={"info"}>
                         <MessageBox.Header
                             leading={"🚨"}
@@ -57,7 +59,19 @@ const NewSenderId = () => {
                         </MessageBox.Content>
                     </MessageBox>
                     <ModalFormError />
-                    {fields.map((field, index) => (
+                    {fields.slice(0, 2).map((field, index) => (
+                        <div key={index}>{renderFormField(field)}</div>
+                    ))}
+                    <AccessControl
+                        attributes={{
+                            role_id: 1,
+                        }}
+                    >
+                        {fields.slice(2, 3).map((field, index) => (
+                            <div key={index}>{renderFormField(field)}</div>
+                        ))}
+                    </AccessControl>
+                    {fields.slice(3, 4).map((field, index) => (
                         <div key={index}>{renderFormField(field)}</div>
                     ))}
                 </SlideOver.Content>

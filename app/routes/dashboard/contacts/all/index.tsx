@@ -58,9 +58,8 @@ const Contacts = () => {
     };
 
     return (
-        <div className="space-y-8 py-8">
+        <div className="space-y-8">
             <Outlet />
-
             <PageHeader
                 title="All Contacts"
                 description="Manage created contacts and view them"

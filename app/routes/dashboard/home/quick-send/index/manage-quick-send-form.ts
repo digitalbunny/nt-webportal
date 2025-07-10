@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { type FormField } from "~/utils/render-form-field";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
@@ -35,6 +36,8 @@ export default function useManageQuickSendForm({ senderIds }: Props) {
         control,
         setError,
         watch,
+        setValue,
+        getValues,
         formState: { errors },
     } = useForm<TypeQuickSendForm>({
         defaultValues: {
@@ -46,6 +49,29 @@ export default function useManageQuickSendForm({ senderIds }: Props) {
     const recipients = watch("recipients", undefined);
     const message = watch("sms", "");
     const inputMessageCount = Math.ceil(message?.length / 160);
+    const senderId = watch("sender_id");
+
+    const TAARIFA_MESSAGE = `Habari,
+
+This is a test message from Notify Africa, bulk SMS solution.
+
+To learn more contact us through +255759818157 or visit https://notify.africa`;
+
+    const [isSmsReadOnly, setIsSmsReadOnly] = useState(false);
+
+    useEffect(() => {
+        const numericSenderId = Number(senderId);
+        const selectedSender = senderIds.find((s) => s.id === numericSenderId);
+        if (selectedSender && selectedSender.name === "TAARIFA") {
+            setValue("sms", TAARIFA_MESSAGE);
+            setIsSmsReadOnly(true);
+        } else {
+            setIsSmsReadOnly(false);
+            if (getValues("sms") === TAARIFA_MESSAGE) {
+                setValue("sms", "");
+            }
+        }
+    }, [senderId, senderIds, setValue, getValues]);
 
     const senderIdOptions = senderIds.map((el) => ({
         label: el.name,
@@ -89,6 +115,7 @@ export default function useManageQuickSendForm({ senderIds }: Props) {
             label: "Message",
             name: "sms",
             placeholder: "Write your message here",
+            readOnly: isSmsReadOnly,
             register,
             rows: 6,
         },

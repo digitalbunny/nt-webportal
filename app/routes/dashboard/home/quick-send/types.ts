@@ -14,6 +14,6 @@ export type TypeMessage = {
 export type QuickSendActionResponse = {
     balance: number;
     smses: TypeMessage[];
-    total_cost: number;
+    credits_spent: number;
     schedule: string;
 };

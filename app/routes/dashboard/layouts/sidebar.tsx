@@ -1,4 +1,4 @@
-import { AiUserIcon, PencilEditIcon } from "~/components/icons";
+import { AiUserIcon, NotifyLogoIcon, PencilEditIcon } from "~/components/icons";
 import { helpMenu, userMenu } from "~/routes/dashboard/layouts/side-menu-list";
 import { AccessControl } from "r3-utils/access-control";
 import { Link } from "react-router";
@@ -8,15 +8,11 @@ import NavMenu from "~/routes/dashboard/layouts/menu/nav-menu";
 
 const Sidebar = () => {
     return (
-        <aside className="bg-primary-950 flex h-screen flex-col justify-between overflow-y-scroll py-8 md:w-1/5 xl:w-72">
+        <aside className="bg-primary-950 flex h-screen flex-col justify-between overflow-y-scroll pb-8 md:w-1/5 xl:w-72">
             <div className="space-y-12">
                 <section className="space-y-8 px-6">
-                    <header className="flex items-center justify-between gap-4">
-                        <img
-                            src="/images/notify-logo-1.svg"
-                            alt="notify-africa"
-                            className="h-8 w-auto"
-                        />
+                    <header className="flex w-full items-start justify-between gap-4">
+                        <NotifyLogoIcon className={"h-12 w-fit"} />
                     </header>
 
                     <LinkButton

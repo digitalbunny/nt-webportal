@@ -35,13 +35,13 @@ const QuickSendConfirmCard = ({ data }: QuickSendConfirmCardProps) => {
             label: "Schedule",
             value: (
                 <Highlight className="bg-secondary-500/20 border-secondary-900/20 rounded-xl py-1 text-[10px] capitalize">
-                    {data.schedule}
+                    immediately
                 </Highlight>
             ),
         },
         {
             label: "Total Credits",
-            value: `${data.total_cost}`,
+            value: `${data.credits_spent}`,
         },
     ];
 

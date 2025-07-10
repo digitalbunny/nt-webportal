@@ -11,6 +11,7 @@ import {
 } from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
+import Disclaimer from "~/routes/dashboard/home/buy-messages/index/disclaimer";
 import InputWithOptions from "~/routes/dashboard/home/buy-messages/index/input-with-options";
 import { parseSearchParams } from "r3-utils/utils";
 import PaymentMethod from "~/routes/dashboard/home/buy-messages/index/payment-method";
@@ -126,10 +127,12 @@ const BuyMessages = () => {
                         />
 
                         <PaymentMethod />
+
+                        <Disclaimer />
                     </div>
                 </SlideOver.Content>
 
-                <SlideOver.Footer className="flex justify-end space-x-3 px-4 py-3">
+                <SlideOver.Footer className="flex justify-end space-x-3 px-4">
                     <BasicButton
                         type="button"
                         intent="ghost"

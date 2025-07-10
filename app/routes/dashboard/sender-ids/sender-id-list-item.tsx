@@ -1,10 +1,10 @@
 import { PencilEditIcon, TrashIcon } from "~/components/icons";
 import { TableCell, TableRow } from "~/components/table-v2";
-import { ActionDropdownMenu } from "~/components/dropdown-menus";
 import Badge from "~/components/badge";
-import type { IDropdownMenu } from "~/components/dropdown-menus/common";
+import IconButton from "~/components/buttons/icon-button";
 import { SystemStatusEnum } from "~/constants";
 import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
+import { useAppContext } from "~/providers/app-provider";
 import { useDeleteSenderId } from "~/routes/dashboard/sender-ids/$senderId/delete";
 import { useNavigate } from "react-router";
 
@@ -14,7 +14,7 @@ export type SenderIdListItemProps = {
 
 const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
     const navigate = useNavigate();
-
+    const { authUser } = useAppContext();
     const { handleDelete } = useDeleteSenderId();
 
     const getComment = () => {
@@ -27,27 +27,9 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
         return "Sender ID approved";
     };
 
-    const getActionMenus = () => {
-        const actionMenus: IDropdownMenu[] = [
-            {
-                icon: <TrashIcon />,
-                name: "Delete",
-                onClick: () => handleDelete(Number(senderId.id)),
-            },
-        ];
-
-        if (senderId.status_id.value == SystemStatusEnum.PENDING) {
-            actionMenus.unshift({
-                icon: <PencilEditIcon />,
-                name: "Edit",
-                onClick: () =>
-                    navigate(`${senderId.id}/edit`, {
-                        state: senderId,
-                    }),
-            });
-        }
-        return actionMenus;
-    };
+    const canShowActionDropdown =
+        (senderId.access === "public" && authUser?.role_id === 1) ||
+        senderId.access === "private";
 
     return (
         <TableRow rowId={String(senderId.id)}>
@@ -68,7 +50,25 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
                 </Badge>
             </TableCell>
             <TableCell>
-                <ActionDropdownMenu menuItems={getActionMenus()} />
+                {canShowActionDropdown && (
+                    <div className={"flex gap-2"}>
+                        <IconButton
+                            icon={<TrashIcon className={"size-4"} />}
+                            onClick={() => handleDelete(Number(senderId.id))}
+                        />
+                        {senderId.status_id.value ==
+                            SystemStatusEnum.PENDING && (
+                            <IconButton
+                                icon={<PencilEditIcon className={"size-4"} />}
+                                onClick={() =>
+                                    navigate(`${senderId.id}/edit`, {
+                                        state: senderId,
+                                    })
+                                }
+                            />
+                        )}
+                    </div>
+                )}
             </TableCell>
         </TableRow>
     );

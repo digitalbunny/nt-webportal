@@ -1,4 +1,8 @@
-import { type ActionFunctionArgs, useActionData } from "react-router";
+import {
+    type ActionFunctionArgs,
+    useActionData,
+    useOutletContext,
+} from "react-router";
 import { cn, getFileSize } from "~/utils";
 import useManageQuickSendForm, {
     type TypeQuickSendForm,
@@ -36,7 +40,7 @@ const QuickSend = () => {
     const submit = useSubmitData();
     const actionData = useActionData<{ data: QuickSendActionResponse }>();
 
-    const { isSubmitting } = useNavigationState();
+    const { isSubmitting, isLoading } = useNavigationState();
     const { senderIds } = useGetSenderIdList();
     const { balance } = useGetBalance();
 
@@ -54,6 +58,8 @@ const QuickSend = () => {
     } = useManageQuickSendForm({
         senderIds: senderIds?.data ?? [],
     });
+
+    const { onClose } = useOutletContext<{ onClose: () => void }>();
 
     const handleFileChange = (file: File) => {
         const [unit, size] = getFileSize(file);
@@ -144,6 +150,8 @@ const QuickSend = () => {
                             type="reset"
                             intent="ghost"
                             className="w-1/3"
+                            onClick={onClose}
+                            loading={isLoading}
                         >
                             Cancel
                         </BasicButton>

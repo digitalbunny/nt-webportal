@@ -2,6 +2,7 @@ import { LogoutIcon, UserIcon } from "~/components/icons";
 import { NotificationIcon, StackedCoinsIcon } from "~/components/icons";
 import { ActionDropdownMenu } from "~/components/dropdown-menus";
 import Avatar from "~/components/avatar";
+import Hide from "~/components/hide";
 import LinkButton from "~/components/buttons/link-button";
 import { useNavigate } from "react-router";
 import type { UserType } from "~/api/auth/schemas";
@@ -43,10 +44,15 @@ const Navbar = ({ user }: Props) => {
                 >
                     Buy more messages
                 </LinkButton>
-
-                <LinkButton href="" intent={"ghost"} className="border-0 p-1">
-                    <NotificationIcon className="size-5" />
-                </LinkButton>
+                <Hide>
+                    <LinkButton
+                        href=""
+                        intent={"ghost"}
+                        className="border-0 p-1"
+                    >
+                        <NotificationIcon className="size-5" />
+                    </LinkButton>
+                </Hide>
 
                 <div className="h-5 w-px bg-gray-300" />
 
@@ -55,7 +61,7 @@ const Navbar = ({ user }: Props) => {
                     trigger={
                         <Avatar
                             name={`${user.first_name} ${user.last_name}`}
-                            url={`${user.avatar_url}`}
+                            url={user.avatar_url}
                             size={32}
                             className="rounded-full"
                         />

@@ -95,24 +95,16 @@ const Register = () => {
                     Next
                 </BasicButton>
             </form>
-
-            <div className="space-y-2 pt-12 text-center text-xs text-gray-600 md:text-sm">
+            <div className="text-center text-xs text-gray-600 md:text-sm">
                 <div className="center gap-2">
                     <p>{"Have an account?"}</p>
                     <Link
                         to={"/auth/login"}
-                        className={"text-secondary-600 underline"}
+                        className={"text-secondary-600 font-bold underline"}
                     >
                         Login
                     </Link>
                 </div>
-                <p>
-                    This page is protected by Google reCAPTCHA to ensure
-                    you&rsquo;re not a bot. &nbsp;
-                    <Link to={""} className={"text-gray-800 underline"}>
-                        Learn more.
-                    </Link>
-                </p>
             </div>
         </div>
     );

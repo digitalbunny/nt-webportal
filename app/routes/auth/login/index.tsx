@@ -47,7 +47,7 @@ const Login = () => {
     };
 
     return (
-        <div className="mx-auto max-w-md space-y-8 px-8 py-16 lg:py-0 xl:max-w-lg">
+        <div className="mx-auto w-full max-w-md space-y-8 px-8 py-16 lg:py-0 xl:max-w-lg">
             <h1 className="text-center text-xl font-semibold md:text-2xl xl:text-3xl">
                 Sign In
             </h1>
@@ -72,38 +72,18 @@ const Login = () => {
                 >
                     Sign In
                 </BasicButton>
-                <div className={"items-between text-sm"}>
-                    <Link to={""} className={"text-primary"}>
-                        Need Help?
-                    </Link>
+                <div className={"items-center text-sm"}>
+                    <div className="center gap-2">
+                        <p>{"Don't have an account?"}</p>
+                        <Link
+                            to={"/auth/register"}
+                            className={"text-secondary-600 font-bold underline"}
+                        >
+                            Sign up
+                        </Link>
+                    </div>
                 </div>
             </form>
-
-            <div className="space-y-2 pt-12 text-center text-xs text-gray-600 md:text-sm">
-                <div className="center gap-2">
-                    <p>{"Don't have an account?"}</p>
-                    <Link
-                        to={"/auth/register"}
-                        className={"text-secondary-600 underline"}
-                    >
-                        Sign up
-                    </Link>
-                </div>
-                <p>
-                    This page is protected by Google reCAPTCHA to ensure
-                    you&rsquo;re not a bot. &nbsp;
-                    <Link to={""} className={"text-gray-800 underline"}>
-                        Learn more.
-                    </Link>{" "}
-                    &nbsp; For unverified account please click here &nbsp;
-                    <Link
-                        to={"/auth/verify"}
-                        className={"text-secondary-600 underline"}
-                    >
-                        Verify Account
-                    </Link>
-                </p>
-            </div>
         </div>
     );
 };

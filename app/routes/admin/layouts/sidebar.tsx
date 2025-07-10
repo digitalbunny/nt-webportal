@@ -3,7 +3,9 @@ import {
     operationMenu,
     toolsMenu,
 } from "~/routes/admin/layouts/side-menu-list";
+import { ArrowLeftIcon } from "~/components/icons";
 import { cn } from "~/utils";
+import { Link } from "react-router";
 import MenuBlock from "~/routes/dashboard/layouts/menu/menu-block";
 import NavMenu from "~/routes/dashboard/layouts/menu/nav-menu";
 
@@ -58,6 +60,15 @@ const Sidebar = () => {
                             ))}
                         </div>
                     </MenuBlock>
+                </section>
+                <section className="px-8">
+                    <Link
+                        to="/dashboard"
+                        className="bg-primary-950 flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs text-white"
+                    >
+                        <ArrowLeftIcon />
+                        <span>Web Portal</span>
+                    </Link>
                 </section>
             </div>
 

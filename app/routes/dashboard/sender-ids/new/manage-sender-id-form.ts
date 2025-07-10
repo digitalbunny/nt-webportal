@@ -23,13 +23,14 @@ export default function useManageSenderIdForm() {
     const activeSenderId = useLocationState<TypeSenderId>();
 
     const {
+        control,
         handleSubmit,
         register,
         formState: { errors },
     } = useForm<TypeSenderIdForm>({
         defaultValues: activeSenderId
             ? {
-                  access: "private",
+                  access: activeSenderId.access,
                   name: activeSenderId.name,
                   purpose: activeSenderId.purpose,
                   sample: activeSenderId.sample,
@@ -57,18 +58,23 @@ export default function useManageSenderIdForm() {
             register,
         },
         {
+            control,
+            hasError: !!errors.access?.message,
+            inputType: "select",
+            label: "Access",
+            name: "access",
+            options: [
+                { label: "Public", value: "public" },
+                { label: "Private", value: "private" },
+            ],
+            placeholder: "Select sender id access type",
+        },
+        {
             hasError: !!errors.sample?.message,
             inputType: "textarea",
             label: "Sample Text",
             name: "sample",
             register,
-        },
-        {
-            hasError: !!errors.access?.message,
-            hidden: true,
-            name: "access",
-            register,
-            type: "text",
         },
     ];
 

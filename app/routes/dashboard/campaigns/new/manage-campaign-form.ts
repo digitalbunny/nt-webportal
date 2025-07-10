@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useLocationState, useSearchParamsState } from "r3-utils/hooks";
 import dayjs from "dayjs";
 import { type FormField } from "~/utils/render-form-field";
@@ -6,7 +7,6 @@ import type { QueryTabOption } from "~/components/tabs/query-tabs";
 import type { TypeContactGroup } from "~/routes/dashboard/contacts/groups/resources";
 import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
 import type { TypeTemplate } from "~/routes/dashboard/templates/resources";
-import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -70,6 +70,7 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
         handleSubmit,
         register,
         control,
+        getValues,
         setValue,
         watch,
         formState: { errors },
@@ -86,6 +87,7 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
     const frequency = watch("schedule", undefined);
     const group_ids = watch("group_ids", undefined);
     const sms = watch("template", "");
+    const senderId = watch("sender_id");
 
     const getContactCount = () => {
         const ids = group_ids?.map((option) => option.value) ?? [];
@@ -98,8 +100,33 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
         );
     };
 
+    const [isTemplateReadOnly, setIsTemplateReadOnly] = useState(false);
+
     const inputMessageCount = Math.ceil(sms.length / 160);
     const totalMessages = getContactCount() * inputMessageCount;
+
+    const TAARIFA_MESSAGE = `Habari,
+
+This is a test message from Notify Africa, bulk SMS solution.
+
+To learn more contact us through +255759818157 or visit https://notify.africa`;
+
+    useEffect(() => {
+        const numericSenderId = Number(senderId);
+        const selectedSenderId = senderIds.find(
+            (s) => s.id === numericSenderId
+        );
+
+        if (selectedSenderId && selectedSenderId.name === "TAARIFA") {
+            setValue("template", TAARIFA_MESSAGE);
+            setIsTemplateReadOnly(true);
+        } else {
+            setIsTemplateReadOnly(false);
+            if (getValues("template") === TAARIFA_MESSAGE) {
+                setValue("template", "");
+            }
+        }
+    }, [senderId, senderIds, setValue, getValues]);
 
     const senderIdOptions = senderIds.map((el) => ({
         label: el.name,
@@ -160,6 +187,7 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
             name: "template",
             placeholder:
                 "Type your message here, to insert tag use {name-of-tag}",
+            readOnly: isTemplateReadOnly,
             register,
             rows: 6,
         },
