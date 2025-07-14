@@ -15,24 +15,26 @@ export type ContactColumnItemProps = {
 
 const ContactColumnItem = ({ contact }: ContactColumnItemProps) => {
     const navigate = useNavigate();
-
     const { handleDelete } = useDeleteContact();
 
     return (
-        <TableRow rowId={String(contact.id)}>
-            <TableCellWithCheckbox item={contact}></TableCellWithCheckbox>
+        <TableRow
+            rowId={String(contact.id)}
+            className="group hover:bg-secondary-100/10 transition-colors duration-200"
+        >
+            <TableCellWithCheckbox item={contact} />
             <TableCell>{contact.names}</TableCell>
             <TableCell>{contact.email}</TableCell>
             <TableCell>{contact.number}</TableCell>
             <TableCell>{new Date(contact.created_at).toDateString()}</TableCell>
             <TableCell>
-                <div className={"flex gap-2"}>
+                <div className="flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <IconButton
-                        icon={<TrashIcon className={"size-4"} />}
+                        icon={<TrashIcon className="size-4" />}
                         onClick={() => handleDelete([Number(contact.id)])}
                     />
                     <IconButton
-                        icon={<PencilEditIcon className={"size-4"} />}
+                        icon={<PencilEditIcon className="size-4" />}
                         onClick={() =>
                             navigate(`${contact.id}/edit`, {
                                 state: contact,

@@ -19,6 +19,7 @@ export const UserSchema = z.object(
         phone_verified_at: z.string().optional().nullable(),
         role_id: z.coerce.number(),
         status_id: SystemStatusSchema,
+        token: NoneEmptyStringSchema("token").optional(),
         updated_at: NoneEmptyStringSchema("updated_at"),
     },
     { message: "User is required" }

@@ -37,7 +37,6 @@ export const handleLogin = async (request: Request) => {
         return auth.loginAndRedirect(
             {
                 ...validatedResponse.user,
-                // @ts-expect-error  handles types difference between r3 auth user and backend auth user
                 token: response.data.token,
             },
             redirectTo

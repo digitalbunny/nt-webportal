@@ -83,8 +83,6 @@ const BuyMessages = () => {
         }
     }, [amount]);
 
-    console.log("AL", plan);
-
     return (
         <SlideOver open={open} onClose={closeModal}>
             <SlideOver.Panel className="overflow-y-scroll">

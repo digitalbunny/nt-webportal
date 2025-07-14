@@ -19,12 +19,11 @@ const DashboardLayout = () => {
 
     return (
         <AuthLayout authUser={user}>
-            <InfoBanner />
             <AlertContainer />
             <section className={"relative flex h-screen"}>
                 <Sidebar />
-
                 <section className="flex h-auto flex-1 flex-col overflow-hidden">
+                    <InfoBanner />
                     <Navbar user={user} />
                     <section className="h-full overflow-y-scroll">
                         <Outlet />

@@ -1,5 +1,9 @@
 import { AiUserIcon, NotifyLogoIcon, PencilEditIcon } from "~/components/icons";
-import { helpMenu, userMenu } from "~/routes/dashboard/layouts/side-menu-list";
+import {
+    developerMenu,
+    helpMenu,
+    userMenu,
+} from "~/routes/dashboard/layouts/side-menu-list";
 import { AccessControl } from "r3-utils/access-control";
 import { Link } from "react-router";
 import LinkButton from "~/components/buttons/link-button";
@@ -10,11 +14,10 @@ const Sidebar = () => {
     return (
         <aside className="bg-primary-950 flex h-screen flex-col justify-between overflow-y-scroll pb-8 md:w-1/5 xl:w-72">
             <div className="space-y-12">
-                <section className="space-y-8 px-6">
+                <section className="space-y-8 px-6 pt-6">
                     <header className="flex w-full items-start justify-between gap-4">
                         <NotifyLogoIcon className={"h-12 w-fit"} />
                     </header>
-
                     <LinkButton
                         href="/dashboard/home/quick-send"
                         intent={"ghost"}
@@ -36,6 +39,15 @@ const Sidebar = () => {
                                     key={index}
                                     intent={"primary"}
                                 />
+                            ))}
+                        </div>
+                    </MenuBlock>
+
+                    <MenuBlock>
+                        <MenuBlock.Header text="Developer" />
+                        <div className="space-y-2 pl-6">
+                            {developerMenu.slice(0, 1).map((menu, index) => (
+                                <NavMenu {...menu} key={index} />
                             ))}
                         </div>
                     </MenuBlock>
