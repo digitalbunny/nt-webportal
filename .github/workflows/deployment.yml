@@ -1,0 +1,86 @@
+name: Staging Deployment Workflow
+
+on:
+  push:
+    branches: ["develop"]
+  pull_request:
+    branches: ["develop"]
+
+
+env:
+  PROJECT_PATH: ${{ vars.PROJECT_PATH }}
+  PROCESS_NAME: ${{ vars.PROCESS_NAME }}
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+
+
+  deploy-to-staging:
+    needs: lint-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Deploy to staging
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIV_KEY }}
+          script: |
+            set -euo pipefail
+            echo "Starting deployment..."
+            cd ${{ env.PROJECT_PATH }}
+            echo "Fetching latest code..."
+            git fetch --all
+            git checkout develop
+            git reset --hard origin/develop
+            git pull --rebase --autostash
+            echo "Installing dependencies..."
+            pnpm install --frozen-lockfile
+            echo "Building project..."
+            pnpm run build
+            echo "Restarting application..."
+            if pm2 reload ${{ env.PROCESS_NAME }} --update-env
+              echo "Deployment completed successfully"
+            else
+              echo "Deployment failed"
+              exit1
+            fi
