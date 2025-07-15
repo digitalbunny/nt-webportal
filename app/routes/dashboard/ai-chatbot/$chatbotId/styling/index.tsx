@@ -16,6 +16,7 @@ import { GeneralErrorBoundary } from "~/components/error-boundary";
 import LinkButton from "~/components/buttons/link-button";
 import PageHeader from "~/components/page-header";
 import renderFormField from "~/utils/render-form-field";
+import { useNavigationState } from "r3-utils/hooks";
 import WelcomeMessage from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/welcome-message";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
@@ -24,8 +25,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 
     return await apiRequest.put(`/chatbot/customization/${chatbotId}`, {
         isFormData: false,
-        onErrorRedirectUrl: `/chatbot/customization/${chatbotId}/styling`,
-        onSuccessRedirectUrl: `/chatbot/customization/${chatbotId}/styling`,
+        onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/styling`,
+        onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/styling`,
         successMessage: "Successfully customized chat widget!",
     });
 };
@@ -34,6 +35,7 @@ const CustomizeChatbotForm = () => {
     const { fields, getValues, formMethods, chatbotStyle } =
         useManageCustomizeChatBotForm();
     const submit = useSubmit();
+    const { isSubmitting } = useNavigationState();
 
     console.log(["======getValues"], getValues());
 
@@ -132,6 +134,7 @@ const CustomizeChatbotForm = () => {
                                 intent="secondary"
                                 className="bg-secondary-400 border-none text-sm font-semibold text-black"
                                 type="submit"
+                                loading={isSubmitting}
                             >
                                 Save Changes
                             </BasicButton>

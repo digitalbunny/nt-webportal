@@ -1,8 +1,8 @@
-import { type ActionFunctionArgs, useParams } from "react-router";
 import useManageLinkForm, {
     type LinkFormType,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/new/manage-new-url-form";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
+import { type ActionFunctionArgs } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { Fragment } from "react";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
@@ -14,7 +14,7 @@ import useRouteModal from "~/hooks/useRouteModal";
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const chatbotId = params.chatbotId;
-    return await apiRequest.post("/knowledge/websites/", {
+    return await apiRequest.post(`/knowledge/websites/${chatbotId}`, {
         onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links/new`,
         onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links`,
         successMessage: "Successfully added website url",
@@ -23,25 +23,19 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 
 const ContactGroupForm = () => {
     const submit = useSubmitData();
-    const { chatbotId } = useParams();
     const { open, closeModal } = useRouteModal();
     const { isSubmitting } = useNavigationState();
     const { handleSubmit, fields } = useManageLinkForm();
 
     const onSubmit = (values: LinkFormType) => {
         const jsonData = {
-            chatbot_name: values.urls,
-            created_by: chatbotId,
             urls: [values.urls],
         };
 
-        console.log(["=======dataToSend"], jsonData);
         submit(JSON.stringify(jsonData), {
             encType: "application/json",
             method: "POST",
         });
-
-        submit(values);
     };
 
     return (

@@ -1,8 +1,4 @@
-import {
-    type ActionFunctionArgs,
-    useSearchParams,
-    useSubmit,
-} from "react-router";
+import { type ActionFunctionArgs, useSubmit } from "react-router";
 import {
     ArrowTurnUpRightIcon,
     DocumentIcon,
@@ -16,12 +12,12 @@ import React, { Fragment } from "react";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import { Controller } from "react-hook-form";
-import { DragAndDropFileInput } from "~/components/form-controls/file-input/drag-&-drop-file-input-field";
 import Hide from "~/components/hide";
 import LinkButton from "~/components/buttons/link-button";
 import { RadioInput } from "~/routes/dashboard/ai-chatbot/new/new-chatbot/radio-input";
 import renderFormField from "~/utils/render-form-field";
 import { useNavigationState } from "r3-utils/hooks";
+
 //import { useProgressModal } from "~/providers/progress-modal-provider";
 
 export enum TRAINING_METHOD {
@@ -38,19 +34,10 @@ const trainingMethods = [
     },
 ];
 
-export const action = async ({ params, request }: ActionFunctionArgs) => {
+export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
-    const type = params.type;
-
-    const apiUrl =
-        TRAINING_METHOD.URL === type
-            ? "/knowledge/websites/"
-            : "/knowledge/documents/";
-
-    const isJson = TRAINING_METHOD.URL === type;
-
-    return await apiRequest.post(apiUrl, {
-        isFormData: !isJson,
+    return await apiRequest.post("/knowledge/", {
+        isFormData: false,
         onErrorRedirectUrl: "/dashboard/ai-chatbot/new",
         onSuccessRedirectUrl: "/dashboard/ai-chatbot",
         successMessage: "Successfully started training",
@@ -60,20 +47,10 @@ export const action = async ({ params, request }: ActionFunctionArgs) => {
 const NewChatbotForm = () => {
     const { fields, handleSubmit, control, watch } = useManageNewChatBotForm();
     const submit = useSubmit();
-    const [searchParams, setSearchParams] = useSearchParams();
     const { isSubmitting } = useNavigationState();
     // const { openModal, updateProgress } = useProgressModal();
     // const [isTrainingStarted, setIsTrainingStarted] = useState(false);
     const selectedRadio = watch("type");
-
-    const handleSetSearchParams = (selectedType: string | number) => {
-        const params = new URLSearchParams();
-        console.log(searchParams);
-        params.set("type", String(selectedType));
-        setSearchParams(params, {
-            preventScrollReset: true,
-        });
-    };
 
     //Commented out till when task progress endpoint is working
     //   const startTraining = async () => {
@@ -97,46 +74,17 @@ const NewChatbotForm = () => {
     // };
 
     const onsubmit = (formData: NewChatbotFormType) => {
-        console.log(["======formData"], formData);
-
-        if (selectedRadio === TRAINING_METHOD.URL) {
-            const jsonData = {
-                chatbot_name: formData.chatbot_name,
-                created_by: formData.created_by,
-                urls: [formData.urls],
-            };
-
-            console.log(["=======dataToSend"], jsonData);
-            submit(JSON.stringify(jsonData), {
-                encType: "application/json",
-                method: "POST",
-            });
-        } else if (selectedRadio === TRAINING_METHOD.DOCUMENT) {
-            const dataToSend = new FormData();
-            dataToSend.append("chatbot_name", formData.chatbot_name);
-            dataToSend.append("created_by", formData.created_by);
-
-            if (formData.files) {
-                if (Array.isArray(formData.files)) {
-                    formData.files.forEach((file) => {
-                        dataToSend.append("files", file);
-                    });
-                } else {
-                    dataToSend.append("files", formData.files);
-                }
-            }
-
-            console.log("======= Contents of dataToSend =======");
-            for (const [key, value] of dataToSend.entries()) {
-                console.log(`${key}:`, value);
-            }
-            console.log("======================================");
-
-            submit(dataToSend, { method: "POST" });
-        }
+        const jsonData = {
+            chatbot_name: formData.chatbot_name,
+            created_by: formData.created_by,
+            knowledge_type: formData.type,
+            urls: [formData.urls],
+        };
+        submit(JSON.stringify(jsonData), {
+            encType: "application/json",
+            method: "POST",
+        });
     };
-
-    console.log(["=======type"], selectedRadio);
 
     return (
         <form
@@ -173,7 +121,6 @@ const NewChatbotForm = () => {
                                             value={field.value}
                                             onChange={(value) => {
                                                 field.onChange(value);
-                                                handleSetSearchParams(value);
                                             }}
                                             options={trainingMethods}
                                         />
@@ -212,19 +159,11 @@ const NewChatbotForm = () => {
                                 }
                             >
                                 <div className="">
-                                    <Controller
-                                        name="files"
-                                        control={control}
-                                        render={({ field: { onChange } }) => (
-                                            <DragAndDropFileInput
-                                                onChange={(file) => {
-                                                    onChange(file);
-                                                }}
-                                                accept=".pdf,.doc,.docx,.txt"
-                                                placeholder="Upload document (PDF, DOC, DOCX, TXT)"
-                                            />
-                                        )}
-                                    />
+                                    {fields.slice(3, 4).map((field, i) => (
+                                        <Fragment key={i}>
+                                            {renderFormField(field)}
+                                        </Fragment>
+                                    ))}
                                 </div>
                             </Hide>
                         </div>

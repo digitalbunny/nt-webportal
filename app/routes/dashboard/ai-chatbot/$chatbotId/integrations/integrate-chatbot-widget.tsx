@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { type FC, useState } from "react";
 import BasicButton from "~/components/buttons/basic-button";
 import CodeBlock from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/code-block";
+import type { IntegrationsType } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
 
-const IntegrateChatbotWidget = () => {
+const IntegrateChatbotWidget: FC<IntegrationsType> = (integration) => {
     const [method, setMethod] = useState<"chatbubble" | "direct">("chatbubble");
 
     return (
@@ -41,18 +42,14 @@ const IntegrateChatbotWidget = () => {
                 {method === "chatbubble" && (
                     <CodeBlock
                         language="typescript"
-                        code={`function greet(name: string): string {
-  return \`Hellooooooooo, \${name}\`;
-}`}
+                        code={integration.chatBubble}
                     />
                 )}
 
                 {method === "direct" && (
                     <CodeBlock
                         language="typescript"
-                        code={`function greet(name: string): string {
-  return \`Hello, \${name}\`;
-}`}
+                        code={integration.directLink}
                     />
                 )}
             </div>

@@ -8,10 +8,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 export const NewChatbotFormSchema = z.object({
     chatbot_name: NoneEmptyStringSchema("name"),
     created_by: NoneEmptyStringSchema("created_by"),
-    files: z
-        .custom<File>()
-        .refine((file) => file instanceof File, "File is required")
-        .optional(),
     type: NoneEmptyStringSchema("type").optional(),
     urls: z.string().optional(),
 });
@@ -34,6 +30,8 @@ export const useManageNewChatBotForm = () => {
     });
 
     console.log(["=====errors"], errors);
+
+    console.log(["========getValues"], getValues());
 
     const fields: FormField<NewChatbotFormType>[] = [
         {
@@ -59,6 +57,15 @@ export const useManageNewChatBotForm = () => {
             name: "urls",
             placeholder: "Enter a valid url",
             register,
+        },
+        {
+            control,
+            errorMessage: errors.urls?.message,
+            hasError: !!errors.urls?.message,
+            inputType: "file-draggable",
+            label: "Upload Document",
+            name: "urls",
+            placeholder: "Upload document for training",
         },
     ];
 

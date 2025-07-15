@@ -1,4 +1,5 @@
 import Avatar, { type AvatarProps } from "~/components/avatar";
+import Markdown from "react-markdown";
 import type { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -43,7 +44,7 @@ const MessageCard = (props: MessageCardProps) => {
                 <div className={bubbleClass} style={style}>
                     {" "}
                     {/* Apply the style prop here */}
-                    {text}
+                    <Markdown>{text}</Markdown>
                 </div>
                 {children}
             </div>

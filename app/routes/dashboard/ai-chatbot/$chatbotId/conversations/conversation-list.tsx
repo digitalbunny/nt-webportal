@@ -58,7 +58,7 @@ const ConversationList = ({
                             {conversationList.map((conversation) => (
                                 <NavLink
                                     key={conversation.id}
-                                    to={String(conversation.id)}
+                                    to={conversation.sessionId}
                                     className={({ isActive }) =>
                                         cn(
                                             "hover:bg-secondary-50 flex flex-shrink-0 cursor-pointer items-start gap-2 p-4",

@@ -1,14 +1,31 @@
+import { useEffect, useRef } from "react";
 import Avatar from "~/components/avatar";
 import Card from "~/components/card";
 import LinkButton from "~/components/buttons/link-button";
 import MessageCard from "~/components/cards/message-card";
 import { SendMessageIcon } from "~/components/icons";
-import { useGetConversationDetails } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/resources";
+import { twMerge } from "tailwind-merge";
+import { useGetMessageList } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/resources";
+import { useParams } from "react-router";
 
 const ChatPage = () => {
-    const { conversationDetails } = useGetConversationDetails();
+    const { conversationId } = useParams();
+    const { messageList } = useGetMessageList({
+        conversationId: conversationId,
+    });
 
-    console.log(["messages in session"], conversationDetails?.data.Messages);
+    const messagesContainerRef = useRef<HTMLDivElement>(null);
+
+    const scrollToBottom = () => {
+        if (messagesContainerRef.current) {
+            messagesContainerRef.current.scrollTop =
+                messagesContainerRef.current.scrollHeight;
+        }
+    };
+
+    useEffect(() => {
+        scrollToBottom();
+    }, [messageList?.data]);
 
     return (
         <div className={"col-span-2 flex h-full w-full flex-col"}>
@@ -24,37 +41,60 @@ const ChatPage = () => {
             </div>
             <div
                 className={
-                    "bg-primary-50 relative flex h-full flex-1 flex-col justify-end overflow-y-scroll px-4 pb-20"
+                    "bg-primary-50 relative flex h-full flex-col px-4 pb-16"
                 }
             >
                 <div
+                    ref={messagesContainerRef}
                     className={
-                        "flex flex-1 flex-col justify-end space-y-4 overflow-y-scroll"
+                        "no-scrollbar flex h-[69vh] w-full flex-col gap-6 overflow-y-auto p-4"
                     }
                 >
-                    <div className={"mb-4 flex w-full justify-end"}>
-                        {conversationDetails?.data?.Messages.map((message) => (
+                    {messageList?.data.map((message) => (
+                        <div
+                            key={message.id}
+                            className={twMerge(
+                                "flex w-full",
+                                message.sender_type !== "user"
+                                    ? "justify-end"
+                                    : "justify-start"
+                            )}
+                        >
                             <MessageCard
-                                key={message.Id}
-                                name={message.Sender.name}
-                                url={message.Sender.avatar}
-                                text={message.Message}
-                                textClassName={`text-xs border-none bg-secondary-200`}
-                                reverse
+                                name={message.sender || "Unknown"}
+                                text={message.content}
+                                textClassName={twMerge(
+                                    `text-xs border-none`,
+                                    message.sender_type !== "user"
+                                        ? "bg-secondary-200"
+                                        : "bg-gray-200"
+                                )}
+                                {...(message.sender_type !== "user" && {
+                                    reverse: true,
+                                })}
+                                className={"w-2/3"}
                             >
-                                <div className="flex items-center justify-end gap-2">
+                                <div
+                                    className={twMerge(
+                                        "flex items-center gap-2",
+                                        message.sender_type !== "user"
+                                            ? "justify-end"
+                                            : "justify-start"
+                                    )}
+                                >
                                     <span className={"text-xs"}>
-                                        {message.Time}
+                                        {message.timestamp}
                                     </span>
                                     <div className="h-0.5 w-0.5 bg-gray-800" />
                                     <span className={"text-xs"}>
-                                        {message.Sender.name}
+                                        {message.sender || "User"}
                                     </span>
                                 </div>
                             </MessageCard>
-                        ))}
-                    </div>
+                        </div>
+                    ))}
                 </div>
+
                 <Card className={"relative h-36 w-full bg-white p-4"}>
                     <div className={"flex items-start gap-2"}>
                         <Avatar name={"John Doe"} />

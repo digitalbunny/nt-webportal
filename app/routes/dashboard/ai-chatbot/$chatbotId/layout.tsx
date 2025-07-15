@@ -8,7 +8,6 @@ import Sidebar from "~/routes/dashboard/ai-chatbot/$chatbotId/layouts/sidebar";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const user = await auth.requireUserOrRedirect(request);
-
     return { request, user };
 };
 
