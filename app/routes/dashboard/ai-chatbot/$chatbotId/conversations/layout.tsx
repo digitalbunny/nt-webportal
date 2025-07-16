@@ -6,6 +6,7 @@ import { useGetConversationList } from "~/routes/dashboard/ai-chatbot/$chatbotId
 const ConversationsLayout = () => {
     const { conversationList, isLoadingConversations } =
         useGetConversationList();
+
     return (
         <section className="h-full overflow-hidden">
             <div className="grid h-full grid-cols-4 overflow-hidden">

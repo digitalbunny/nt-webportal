@@ -9,6 +9,7 @@ import {
     useManageNewChatBotForm,
 } from "~/routes/dashboard/ai-chatbot/new/new-chatbot/manage-new-chatbot-form";
 import React, { Fragment } from "react";
+import { redirectWithError, redirectWithSuccess } from "remix-toast";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import { Controller } from "react-hook-form";
@@ -17,8 +18,6 @@ import LinkButton from "~/components/buttons/link-button";
 import { RadioInput } from "~/routes/dashboard/ai-chatbot/new/new-chatbot/radio-input";
 import renderFormField from "~/utils/render-form-field";
 import { useNavigationState } from "r3-utils/hooks";
-
-//import { useProgressModal } from "~/providers/progress-modal-provider";
 
 export enum TRAINING_METHOD {
     URL = "website",
@@ -34,44 +33,38 @@ const trainingMethods = [
     },
 ];
 
+interface ResponseType {
+    message: string;
+    knowledge_id: string;
+    task_id: string;
+}
+
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
-    return await apiRequest.post("/knowledge/", {
+    const response: ResponseType = await apiRequest.post("/knowledge/", {
         isFormData: false,
-        onErrorRedirectUrl: "/dashboard/ai-chatbot/new",
-        onSuccessRedirectUrl: "/dashboard/ai-chatbot",
         successMessage: "Successfully started training",
     });
+
+    if (response.knowledge_id) {
+        return redirectWithSuccess(
+            `/dashboard/ai-chatbot/new/awaiting-training?knowledge_id=${response.knowledge_id}`,
+            "Successfully started training"
+        );
+    }
+
+    return redirectWithError(
+        `/dashboard/ai-chatbot/new`,
+        "Failed to start training"
+    );
 };
 
 const NewChatbotForm = () => {
     const { fields, handleSubmit, control, watch } = useManageNewChatBotForm();
     const submit = useSubmit();
     const { isSubmitting } = useNavigationState();
-    // const { openModal, updateProgress } = useProgressModal();
-    // const [isTrainingStarted, setIsTrainingStarted] = useState(false);
-    const selectedRadio = watch("type");
 
-    //Commented out till when task progress endpoint is working
-    //   const startTraining = async () => {
-    //   setIsTrainingStarted(true);
-    //   openModal();
-    //   updateProgress({ message: "Initializing training...", status: "in-progress",  });
-    //
-    //   // Simulate training progress
-    //   for (let i = 0; i <= 100; i += 10) {
-    //     await new Promise((resolve) => setTimeout(resolve, 500)); // Simulate work
-    //     updateProgress({ message: `Processing step ${i / 10}...` , percentage: i, });
-    //   }
-    //
-    //   // Simulate completion or failure
-    //   if (Math.random() > 0.2) { // 80% chance of success
-    //     updateProgress({ message: "Training complete!" , status: "complete", });
-    //   } else {
-    //     updateProgress({ message: "Training failed. Please try again.", status: "failed",  });
-    //   }
-    //   setIsTrainingStarted(false);
-    // };
+    const selectedRadio = watch("type");
 
     const onsubmit = (formData: NewChatbotFormType) => {
         const jsonData = {
@@ -80,6 +73,7 @@ const NewChatbotForm = () => {
             knowledge_type: formData.type,
             urls: [formData.urls],
         };
+
         submit(JSON.stringify(jsonData), {
             encType: "application/json",
             method: "POST",

@@ -28,8 +28,9 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     //const chatbotId = params.chatbotId;
 
     return await apiRequest.get<ChatbotDetailsType>(
-        `/user/user_id/notify`,
-        ChatbotDetailsSchema
+        `/user/user_id/root`,
+        //ChatbotDetailsSchema,
+        z.any()
     );
 };
 

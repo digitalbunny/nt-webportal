@@ -29,10 +29,6 @@ export const useManageNewChatBotForm = () => {
         resolver: zodResolver(NewChatbotFormSchema),
     });
 
-    console.log(["=====errors"], errors);
-
-    console.log(["========getValues"], getValues());
-
     const fields: FormField<NewChatbotFormType>[] = [
         {
             errorMessage: errors.chatbot_name?.message,
