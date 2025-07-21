@@ -1,8 +1,5 @@
-import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { useEffect, useState } from "react";
 import { ApiDetailsSchema } from "r3-utils/zod-common";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
-import { type LoaderFunctionArgs } from "react-router";
 import { z } from "zod";
 
 interface UseTrainingStatusSSEResult {
@@ -29,32 +26,9 @@ export type TrainingStatusDetailsType = z.infer<
     typeof TrainingStatusDetailsSchema
 >;
 
-export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
-
-    const knowledgeId = params.knowledgeId;
-
-    return await apiRequest.get<TrainingStatusDetailsType>(
-        `/knowledge/result/${knowledgeId}`,
-        TrainingStatusDetailsSchema
-    );
-};
-
-export const useGetTrainingStatusDetails = (
-    options?: FetchOptionsWithoutResource
-) => {
-    const { ...fetchOptions } = options ?? {};
-
-    const { data, isLoading } = useFetch<typeof loader>({
-        ...fetchOptions,
-        resource: `app/routes/dashboard/ai-chatbot/new/awaiting-training/resources`,
-    });
-
-    return { isLoadingTrainingStatus: isLoading, trainingStatusDetails: data };
-};
-
 export const useTrainingStatusSSE = (
-    knowledgeId: string | null
+    knowledgeId: string | null,
+    apiBaseUrl: string
 ): UseTrainingStatusSSEResult => {
     const [trainingStatus, setTrainingStatus] = useState<
         TrainingStatusType["status"] | null
@@ -62,14 +36,14 @@ export const useTrainingStatusSSE = (
     const [sseError, setSseError] = useState<string | null>(null);
     const [isLoadingSSE, setIsLoadingSSE] = useState(true);
 
+    const sseUrl = `${apiBaseUrl}/knowledge/result/${knowledgeId}/stream`;
+
     useEffect(() => {
         if (!knowledgeId) {
             setSseError("Missing knowledge ID. Cannot track training status.");
             setIsLoadingSSE(false);
             return;
         }
-
-        const sseUrl = `https://6adddda3e4e1.ngrok-free.app/v1/knowledge/result/${knowledgeId}/stream`;
         const eventSource = new EventSource(sseUrl);
 
         eventSource.onopen = () => {

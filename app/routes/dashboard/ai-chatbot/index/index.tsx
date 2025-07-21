@@ -2,8 +2,8 @@ import { Link, type LoaderFunctionArgs, useLoaderData } from "react-router";
 import React, { useEffect, useState } from "react";
 import { AddIcon } from "~/components/icons";
 import { auth } from "~/utils/singletons";
-import Avatar from "~/components/avatar";
 import Card from "~/components/card";
+import CardListItem from "~/routes/dashboard/ai-chatbot/index/card-list-item";
 import ChatbotListLoading from "~/routes/dashboard/ai-chatbot/index/chatbot-list-loading";
 import InsureData from "~/components/insure-data";
 import Navbar from "~/routes/dashboard/ai-chatbot/layouts/navbar";
@@ -51,12 +51,16 @@ const AIChatbots = () => {
             <Navbar user={user} />
             <section className={"px-8 py-4"}>
                 <PageHeader title={"AI ChatBot Assistants"} description={""} />
-                <div className={"grid grid-cols-4 gap-2 py-8"}>
+                <div
+                    className={
+                        "no-scrollbar grid max-h-[85vh] grid-cols-4 gap-4 overflow-y-scroll py-8 2xl:grid-cols-5"
+                    }
+                >
                     {!isLoadingChatbots &&
                         chatbotList?.data &&
                         chatbotList?.data?.length > 0 && (
                             <Link to={"new"}>
-                                <Card className="flex h-32 flex-col items-center justify-around space-y-4 rounded-lg p-4">
+                                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex h-32 transform flex-col items-center justify-around space-y-4 rounded-lg p-4 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
                                     <AddIcon />
                                     <h1 className="text-sm font-light">
                                         Create New AI Chatbot
@@ -71,19 +75,10 @@ const AIChatbots = () => {
                     >
                         {(chatbots) =>
                             chatbots.map((chatbot) => (
-                                <Link key={chatbot.id} to={chatbot.id}>
-                                    <Card className="flex h-32 flex-col justify-around space-y-4 rounded-lg p-4">
-                                        <Avatar
-                                            name={chatbot.chatbotName}
-                                            url={chatbot.logoUrl}
-                                            size={48}
-                                            className="rounded-full"
-                                        />
-                                        <h1 className="text-lg font-semibold">
-                                            {chatbot.chatbotName}
-                                        </h1>
-                                    </Card>
-                                </Link>
+                                <CardListItem
+                                    {...chatbot}
+                                    key={chatbot.chatbotId}
+                                />
                             ))
                         }
                     </InsureData>

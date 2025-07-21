@@ -1,0 +1,47 @@
+import { ShareIcon2, TrashIcon } from "~/components/icons";
+import Avatar from "~/components/avatar";
+import Card from "~/components/card";
+import type { ChatbotType } from "~/routes/dashboard/ai-chatbot/resources";
+import type { FC } from "react";
+import IconButton from "~/components/buttons/icon-button";
+import { Link } from "react-router";
+import { useDeleteChatbot } from "~/routes/dashboard/ai-chatbot/delete";
+
+const CardListItem: FC<ChatbotType> = (chatbot) => {
+    const { handleDelete } = useDeleteChatbot();
+
+    return (
+        <div className={"group relative"}>
+            <div
+                className={`absolute top-2 right-2 z-10 flex items-center gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100`}
+            >
+                <IconButton
+                    icon={<TrashIcon className={"text-red-500"} />}
+                    onClick={() => handleDelete(chatbot.chatbotId)}
+                />
+                <IconButton
+                    icon={<ShareIcon2 className={"size-3.5"} />}
+                    onClick={() => {}}
+                />
+            </div>
+            <Link
+                to={`/dashboard/ai-chatbot/${chatbot.chatbotId}`}
+                className={"block"}
+            >
+                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex h-32 transform flex-col justify-around space-y-4 rounded-lg p-4 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
+                    <Avatar
+                        name={chatbot.chatbotName}
+                        url={chatbot.logoUrl}
+                        size={48}
+                        className="rounded-full"
+                    />
+                    <h1 className="text-lg font-semibold">
+                        {chatbot.chatbotName}
+                    </h1>
+                </Card>
+            </Link>
+        </div>
+    );
+};
+
+export default CardListItem;

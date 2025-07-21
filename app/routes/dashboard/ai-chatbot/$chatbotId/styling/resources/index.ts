@@ -9,24 +9,30 @@ import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { z } from "zod";
 
 export const ChatbotSetupSchema = z.object({
-    creativity: PositiveNumberSchema,
-    customPrompt: NoneEmptyStringSchema("customPrompt"),
-    personality: PositiveNumberSchema,
+    creativity: PositiveNumberSchema.optional(),
+    customPrompt: NoneEmptyStringSchema("customPrompt").optional(),
+    personality: NoneEmptyStringSchema("personality").optional(),
 });
 
 export const ChatbotColorsThemesSchema = z.object({
-    botMessageBackground: NoneEmptyStringSchema("botMessageBackground"),
-    brandColor: NoneEmptyStringSchema("brandColor"),
-    userMessageBackground: NoneEmptyStringSchema("userMessageBackground"),
+    botMessageBackground: NoneEmptyStringSchema(
+        "botMessageBackground"
+    ).optional(),
+    brandColor: NoneEmptyStringSchema("brandColor").optional(),
+    userMessageBackground: NoneEmptyStringSchema(
+        "userMessageBackground"
+    ).optional(),
 });
 
 export const ChatbotStyleSchema = z.object({
-    chatbotName: NoneEmptyStringSchema("chatbotName"),
-    chatbotSetup: ChatbotSetupSchema,
-    coloursThemes: ChatbotColorsThemesSchema,
-    defaultQuestions: z.array(NoneEmptyStringSchema("defaultQuestion")),
-    logoUrl: NoneEmptyStringSchema("logoUrl"),
-    welcomeMessage: NoneEmptyStringSchema("welcomeMessage"),
+    chatbotName: NoneEmptyStringSchema("chatbotName").optional(),
+    chatbotSetup: ChatbotSetupSchema.optional(),
+    coloursThemes: ChatbotColorsThemesSchema.optional(),
+    defaultQuestions: z
+        .array(NoneEmptyStringSchema("defaultQuestion"))
+        .optional(),
+    logoUrl: NoneEmptyStringSchema("logoUrl").optional(),
+    welcomeMessage: NoneEmptyStringSchema("welcomeMessage").optional(),
 });
 
 export type ChatbotStyleType = z.infer<typeof ChatbotStyleSchema>;
@@ -34,48 +40,24 @@ export type ChatbotStyleType = z.infer<typeof ChatbotStyleSchema>;
 export const ChatbotStyleDetailsSchema = ApiDetailsSchema(ChatbotStyleSchema);
 export type ChatbotStyleDetailsType = z.infer<typeof ChatbotStyleDetailsSchema>;
 
-export const chatbotStyleDetails = () => {
-    return {
-        data: {
-            chatbotName: "Elina",
-            chatbotSetup: {
-                creativity: 0.7,
-                customPrompt:
-                    "You are a helpful assistant for customer support queries.",
-                personality: 5,
-            },
-            coloursThemes: {
-                botMessageBackground: "#E0F7FA",
-                brandColor: "#00838F",
-                userMessageBackground: "#C8E6C9",
-            },
-            defaultQuestions: [
-                "How can I reset my password?",
-                "What are your working hours?",
-                "How do I track my order?",
-            ],
-            logoUrl: "https://example.com/logo.png",
-            welcomeMessage: "Hi there! How can I assist you today?",
-        },
-    };
-};
-
-export const loader = async ({ request }: LoaderFunctionArgs) => {
+export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
-
-    return await apiRequest.get<ChatbotStyleDetailsType>(
-        "/chatbot/customization/Beatha",
-        //ChatbotStyleDetailsSchema,
-        z.any()
+    const chatbotId = params.chatbotId;
+    const response = await apiRequest.get<ChatbotStyleDetailsType>(
+        `/chatbot/customization/${chatbotId}`,
+        ChatbotStyleDetailsSchema
     );
+    console.log(["=========response"], response);
+    return response;
 };
 
 export type ProfileOptions = FetchOptionsWithoutResource;
 
-export const useGetChatbotStyle = (options?: ProfileOptions) => {
+export const useGetChatbotStyleFromStyling = (options?: ProfileOptions) => {
     const { ...fetchOptions } = options ?? {};
 
-    const chatbotId = useParams();
+    const params = useParams();
+    const chatbotId = params.chatbotId;
 
     const { data, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,

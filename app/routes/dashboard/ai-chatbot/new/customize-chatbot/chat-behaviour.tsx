@@ -46,7 +46,7 @@ const ChatBehaviour: FC<ChatBehaviourFieldsProps> = ({
             >
                 <div className={"space-y-4"}>
                     <div className="space-y-4">
-                        {fields.slice(1, 2).map((field, i) => (
+                        {fields.slice(2, 3).map((field, i) => (
                             <Fragment key={i}>
                                 {renderFormField(field)}
                             </Fragment>
@@ -56,19 +56,19 @@ const ChatBehaviour: FC<ChatBehaviourFieldsProps> = ({
                         <Controller
                             name="temperature"
                             control={control}
-                            defaultValue={0.5}
+                            defaultValue={
+                                chatbotStyle?.chatbotSetup?.creativity
+                            }
                             render={({ field }) => (
                                 <GaugeSelect
-                                    value={
-                                        chatbotStyle?.chatbotSetup.creativity
-                                    }
                                     onChange={field.onChange}
+                                    value={field.value}
                                 />
                             )}
                         />
                     </div>
                     <div className="space-y-4">
-                        {fields.slice(2, 3).map((field, i) => (
+                        {fields.slice(3, 4).map((field, i) => (
                             <Fragment key={i}>
                                 {renderFormField(field)}
                             </Fragment>

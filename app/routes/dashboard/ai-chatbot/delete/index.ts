@@ -1,0 +1,47 @@
+import type { ActionFunctionArgs } from "react-router";
+import { ApiRequest } from "~/utils/api-request/api-request.server";
+import { useAlerts } from "~/providers/alerts";
+import { useSubmitData } from "r3-utils/hooks";
+
+export const action = async ({ request }: ActionFunctionArgs) => {
+    const clonedRequest = request.clone();
+    const formData = await clonedRequest.formData();
+    const chatbotId = formData.get("chatbotId") as string;
+    const apiRequest = await ApiRequest.init(request);
+
+    return await apiRequest.remove(`/user/${chatbotId}`, {
+        onErrorRedirectUrl: "/dashboard/ai-chatbot",
+        onSuccessRedirectUrl: "/dashboard/ai-chatbot",
+        successMessage: "Successfully deleted the chatbot!",
+    });
+};
+
+export function useDeleteChatbot() {
+    const { confirm } = useAlerts();
+    const submit = useSubmitData();
+
+    async function handleDelete(chatbotId: string) {
+        const confirmed = await confirm({
+            cancelText: "Cancel",
+            message: `This chatbot and all its data will be deleted. Do you want to continue?`,
+            okayText: "Delete Chatbot",
+            title: "Delete Chatbot",
+            type: "danger",
+        });
+
+        if (confirmed) {
+            await submit(
+                {
+                    chatbotId: chatbotId,
+                },
+                {
+                    action: `/dashboard/ai-chatbot/delete`,
+                    encType: "multipart/form-data",
+                    method: "DELETE",
+                }
+            );
+        }
+    }
+
+    return { handleDelete };
+}

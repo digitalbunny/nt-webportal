@@ -37,6 +37,7 @@ interface ResponseType {
     message: string;
     knowledge_id: string;
     task_id: string;
+    chatbot_id: string;
 }
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -46,9 +47,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         successMessage: "Successfully started training",
     });
 
-    if (response.knowledge_id) {
+    console.log(["========response"], response);
+
+    if (response.knowledge_id && response.chatbot_id) {
         return redirectWithSuccess(
-            `/dashboard/ai-chatbot/new/awaiting-training?knowledge_id=${response.knowledge_id}`,
+            `/dashboard/ai-chatbot/new/awaiting-training?knowledge_id=${response.knowledge_id}&&chatbot_id=${response.chatbot_id}`,
             "Successfully started training"
         );
     }

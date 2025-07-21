@@ -19,9 +19,17 @@ import WelcomeMessage from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
-    return await apiRequest.post("/chatbot/customization/Beatha", {
-        onErrorRedirectUrl: "/dashboard/ai-chatbot/new/customize-chatbot",
-        onSuccessRedirectUrl: "/dashboard/ai-chatbot/customize-chatbot",
+
+    const url = new URL(request.url);
+    const chatbotId = url.searchParams.get("chatbot_id");
+
+    if (!chatbotId) {
+        throw new Error("Chatbot ID is required in search params");
+    }
+
+    return await apiRequest.post(`/chatbot/customization/${chatbotId}`, {
+        onErrorRedirectUrl: `/dashboard/ai-chatbot/new/customize-chatbot${chatbotId ? `?chatbot_id=${chatbotId}` : ""}`,
+        onSuccessRedirectUrl: `/dashboard/ai-chatbot/new/customize-chatbot${chatbotId ? `?chatbot_id=${chatbotId}` : ""}`,
         successMessage: "Successfully customized chatbot",
     });
 };
@@ -38,7 +46,7 @@ const CustomizeChatbotForm = () => {
         console.log(["=======Raw form data"], values);
 
         const transformedData = {
-            chatbotName: "Beatha",
+            chatbotName: values.chatbotName,
             chatbotSetup: {
                 creativity: values.temperature,
                 customPrompt: values.customPrompt,
@@ -87,7 +95,7 @@ const CustomizeChatbotForm = () => {
                         }
                     >
                         <div className="space-y-4">
-                            {fields.slice(0, 1).map((field, i) => (
+                            {fields.slice(0, 2).map((field, i) => (
                                 <Fragment key={i}>
                                     {renderFormField(field)}
                                 </Fragment>

@@ -45,7 +45,7 @@ const CustomizeChatbotForm = () => {
         console.log(["=======form data to be submitted"], values);
 
         const transformedData = {
-            chatbotName: "Beatha",
+            chatbotName: values.chatbotName,
             chatbotSetup: {
                 creativity: values.temperature,
                 customPrompt: values.customPrompt,
@@ -85,7 +85,7 @@ const CustomizeChatbotForm = () => {
                     className="flex h-full gap-4 px-8"
                     onSubmit={formMethods.handleSubmit(onSubmit)}
                 >
-                    <div className="flex flex-col space-y-8 overflow-y-scroll">
+                    <div className="flex max-h-[81vh] w-1/2 flex-col space-y-8 overflow-y-scroll">
                         <div className="space-y-1">
                             <h1 className="text-xl font-semibold">
                                 Chat Styling
@@ -97,11 +97,11 @@ const CustomizeChatbotForm = () => {
                         </div>
                         <div
                             className={
-                                "no-scrollbar space-y-8 overflow-y-scroll"
+                                "no-scrollbar flex h-full max-h-[85vh] flex-col justify-between space-y-8 overflow-y-scroll"
                             }
                         >
                             <div className="space-y-4">
-                                {fields.slice(0, 1).map((field, i) => (
+                                {fields.slice(0, 2).map((field, i) => (
                                     <Fragment key={i}>
                                         {renderFormField(field)}
                                     </Fragment>
@@ -122,7 +122,7 @@ const CustomizeChatbotForm = () => {
                                 </Accordion>
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2">
+                        <div className="flex justify-end gap-2 pb-2">
                             <LinkButton
                                 intent="ghost"
                                 href="/dashboard/ai-chatbot"

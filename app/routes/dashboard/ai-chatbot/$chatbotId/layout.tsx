@@ -13,6 +13,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 const AIDashboardLayout = () => {
     const { user } = useLoaderData<typeof loader>();
+
     return (
         <>
             <AlertContainer />

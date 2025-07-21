@@ -15,6 +15,7 @@ const ChatUi = () => {
     const { watch } = useFormContext<CustomizeChatbotFormType>();
 
     const [
+        chatbotName,
         brandColor,
         botMessageBackground,
         userMessageBackground,
@@ -22,6 +23,7 @@ const ChatUi = () => {
         welcomeMessage,
         logoUrl,
     ] = watch([
+        "chatbotName",
         "brandColor",
         "botMessageBackground",
         "userMessageBackground",
@@ -79,7 +81,7 @@ const ChatUi = () => {
                             />
                         </div>
                         <div className={"flex flex-col"}>
-                            <h1 className={"font-semibold"}>Elina the Bot</h1>
+                            <h1 className={"font-semibold"}>{chatbotName}</h1>
                             <p className={"flex items-center gap-2 text-xs"}>
                                 <span>
                                     <div

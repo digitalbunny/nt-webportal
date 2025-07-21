@@ -71,10 +71,7 @@ export default function ProgressModal() {
                                             >
                                                 Your chatbot is training
                                             </h1>
-                                            <ProgressBar
-                                                progress={100}
-                                                duration={2000}
-                                            />
+                                            <ProgressBar progress={100} />
                                             <div
                                                 className={
                                                     "text-secondary-500 flex gap-2"

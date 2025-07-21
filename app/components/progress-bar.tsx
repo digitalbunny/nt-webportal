@@ -2,31 +2,34 @@ import React, { useEffect, useState } from "react";
 
 interface ProgressBarProps {
     progress: number;
-    duration: number;
 }
 
-const ProgressBar: React.FC<ProgressBarProps> = ({ progress, duration }) => {
+const ProgressBar: React.FC<ProgressBarProps> = ({ progress }) => {
     const [animatedProgress, setAnimatedProgress] = useState<number>(0);
 
     useEffect(() => {
-        setAnimatedProgress(0);
+        // Set a duration for the animation. You can adjust this value (in milliseconds)
+        // to control how fast the progress bar animates.
+        const animationDuration = 300; // milliseconds
+        const frames = 60; // Number of frames for the animation
+        const intervalTime = animationDuration / frames;
+        const increment = (progress - animatedProgress) / frames;
 
-        const interval = 10;
-        const increment = progress / (duration / interval);
-
+        let currentFrame = 0;
         const timer = setInterval(() => {
             setAnimatedProgress((prev) => {
+                currentFrame++;
                 const newProgress = prev + increment;
-                if (newProgress >= progress) {
+                if (currentFrame >= frames) {
                     clearInterval(timer);
-                    return progress;
+                    return progress; // Ensure it reaches the exact target
                 }
                 return newProgress;
             });
-        }, interval);
+        }, intervalTime);
 
         return () => clearInterval(timer);
-    }, [progress, duration]);
+    }, [progress, animatedProgress]); // Include animatedProgress in dependency array for accurate increment calculation
 
     return (
         <div className="h-3 w-full overflow-hidden rounded-full bg-gray-200">

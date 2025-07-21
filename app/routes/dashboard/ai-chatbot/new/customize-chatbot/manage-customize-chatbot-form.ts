@@ -2,15 +2,26 @@ import type { FormField } from "~/utils/render-form-field";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { useEffect } from "react"; // Import useEffect
 import { useForm } from "react-hook-form";
-import { useGetChatbotStyle } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
+import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
+import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
+import { useLocation } from "react-router";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+
+export const personality = [
+    { id: "friendly", name: "Friendly" },
+    { id: "professional", name: "Proffessional" },
+    { id: "witty", name: "Witty" },
+    { id: "empathetic", name: "Empathetic" },
+    { id: "concise", name: "Concise" },
+];
 
 export const CustomizeChatbotFormSchema = z.object({
     botMessageBackground: NoneEmptyStringSchema(
         "botMessageBackground"
     ).optional(),
     brandColor: NoneEmptyStringSchema("brandColor").optional(),
+    chatbotName: NoneEmptyStringSchema("chatbotName").optional(),
     customPrompt: NoneEmptyStringSchema("welcome message").optional(),
     defaultQuestions: z
         .array(NoneEmptyStringSchema("default question"))
@@ -31,12 +42,24 @@ export type CustomizeChatbotFormType = z.infer<
 >;
 
 export const useManageCustomizeChatBotForm = () => {
-    const { chatbotStyles } = useGetChatbotStyle();
+    const location = useLocation();
+    const includesStyling = location.pathname.includes("styling");
+
+    const { chatbotStyles } = includesStyling
+        ? useGetChatbotStyleFromStyling()
+        : useGetChatbotStyleFromCustomization();
+
     const chatbotStyle = chatbotStyles?.data;
 
     const formMethods = useForm<CustomizeChatbotFormType>({
         resolver: zodResolver(CustomizeChatbotFormSchema),
     });
+
+    const personalityOptions = personality.map((el) => ({
+        label: el.name,
+        selected: false,
+        value: el.id,
+    }));
 
     const {
         register,
@@ -53,10 +76,13 @@ export const useManageCustomizeChatBotForm = () => {
                     chatbotStyle.coloursThemes?.botMessageBackground ||
                     undefined,
                 brandColor: chatbotStyle.coloursThemes?.brandColor || undefined,
+                chatbotName: chatbotStyle.chatbotName || undefined,
                 customPrompt:
                     chatbotStyle.chatbotSetup?.customPrompt || undefined,
                 defaultQuestions: chatbotStyle.defaultQuestions || undefined,
                 logoUrl: chatbotStyle.logoUrl || undefined,
+                personality:
+                    chatbotStyle.chatbotSetup?.personality || undefined,
                 temperature: chatbotStyle.chatbotSetup?.creativity || undefined,
                 userMessageBackground:
                     chatbotStyle.coloursThemes?.userMessageBackground ||
@@ -70,6 +96,14 @@ export const useManageCustomizeChatBotForm = () => {
 
     const fields: FormField<CustomizeChatbotFormType>[] = [
         {
+            errorMessage: errors.chatbotName?.message,
+            hasError: !!errors.chatbotName?.message,
+            label: "Chatbot Name",
+            name: "chatbotName",
+            placeholder: "Change chatbot name",
+            register,
+        },
+        {
             control,
             errorMessage: errors.logoUrl?.message,
             hasError: !!errors.logoUrl?.message,
@@ -79,11 +113,13 @@ export const useManageCustomizeChatBotForm = () => {
             register,
         },
         {
+            defaultValue: chatbotStyle?.chatbotSetup?.personality,
             errorMessage: errors.personality?.message,
             hasError: !!errors.personality?.message,
             inputType: "select",
             label: "Personality",
             name: "personality",
+            options: personalityOptions,
             placeholder: "Select",
             register,
         },
