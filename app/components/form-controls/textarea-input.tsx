@@ -36,7 +36,7 @@ export const TextareaField = forwardRef<
             {...rest}
             className={cn(
                 inputClassNames,
-                "resize-none rounded-xl",
+                "max-h-96 resize-none overflow-y-auto rounded-xl",
                 {
                     "border-rose-500 focus:border-rose-500 focus:ring-rose-500/30":
                         hasError,

@@ -8,7 +8,7 @@ const QuickSendLayout = () => {
 
     return (
         <SlideOver open={open} onClose={closeModal}>
-            <SlideOver.Panel className="space-y-8 overflow-y-scroll">
+            <SlideOver.Panel className="h-full space-y-8 overflow-y-scroll">
                 <Outlet context={{ onClose: closeModal }} />
             </SlideOver.Panel>
         </SlideOver>

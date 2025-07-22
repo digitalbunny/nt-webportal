@@ -3,15 +3,20 @@ import {
     useActionData,
     useOutletContext,
 } from "react-router";
-import { cn, getFileSize } from "~/utils";
+import { useEffect, useState } from "react";
 import useManageQuickSendForm, {
     type TypeQuickSendForm,
 } from "~/routes/dashboard/home/quick-send/index/manage-quick-send-form";
-import { useNavigationState, useSubmitData } from "r3-utils/hooks";
+import {
+    useNavigationState,
+    useSearchParamsState,
+    useSubmitData,
+} from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import { DragAndDropFileInput } from "~/components/form-controls/file-input/drag-&-drop-file-input-field";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
+import { getFileSize } from "~/utils";
 import Hide from "~/components/hide";
 import Highlight from "~/components/highlight";
 import { ModalFormError } from "~/components/modal/modal-form-error";
@@ -22,27 +27,54 @@ import { SlideOver } from "~/components/slider-over/slide-over";
 import { toast } from "sonner";
 import { useGetBalance } from "~/routes/dashboard/campaigns/resources/balances";
 import { useGetSenderIdList } from "~/routes/dashboard/sender-ids/resources";
-import { useState } from "react";
+
+export enum QuickSendTabEnum {
+    SINGLE = "single",
+    MULTIPLE = "multiple",
+}
+
+export const QuickSendTabOptions = [
+    {
+        id: QuickSendTabEnum.SINGLE,
+        name: "Send to One",
+    },
+    {
+        id: QuickSendTabEnum.MULTIPLE,
+        name: "Send to Many",
+    },
+];
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const contentType = request.headers.get("content-type");
 
     const isFormData = contentType?.includes("form-data");
-    const url = isFormData ? "/smses/file/send" : "/send-sms";
+    if (isFormData)
+        return await apiRequest.post("/smses/file/send", {
+            isFormData: true,
+            onErrorRedirectUrl: "/dashboard/home/quick-send?tab=multiple",
+        });
 
-    return await apiRequest.post(url, {
-        isFormData: isFormData,
+    return await apiRequest.post("/send-sms", {
+        isFormData: false,
+        onErrorRedirectUrl: "/dashboard/home",
+        onSuccessRedirectUrl: "/dashboard/home",
+        successMessage: "Successfully sent message!",
     });
 };
 
 const QuickSend = () => {
     const submit = useSubmitData();
     const actionData = useActionData<{ data: QuickSendActionResponse }>();
+    const [isSingleSendMode, setIsSingleSendMode] = useState(false);
 
-    const { isSubmitting, isLoading } = useNavigationState();
+    const { isSubmitting } = useNavigationState();
     const { senderIds } = useGetSenderIdList();
     const { balance } = useGetBalance();
+
+    const [searchParam, setSearchParam] = useSearchParamsState<{
+        tab: string;
+    }>();
 
     const [excelFile, setExcelFile] = useState<File | undefined>(undefined);
 
@@ -55,11 +87,26 @@ const QuickSend = () => {
         message,
         recipients,
         inputMessageCount,
+        setValue,
     } = useManageQuickSendForm({
         senderIds: senderIds?.data ?? [],
     });
 
     const { onClose } = useOutletContext<{ onClose: () => void }>();
+
+    const isMultipleTab = searchParam.tab === QuickSendTabEnum.MULTIPLE;
+
+    useEffect(() => {
+        if (searchParam.tab == undefined) {
+            setSearchParam({ tab: QuickSendTabOptions[0].id });
+        }
+    }, []);
+
+    const handleTabChange = (id: string) => {
+        setSearchParam({ tab: id });
+        setExcelFile(undefined);
+        setValue("recipients", "");
+    };
 
     const handleFileChange = (file: File) => {
         const [unit, size] = getFileSize(file);
@@ -71,6 +118,7 @@ const QuickSend = () => {
     };
 
     const onSubmit = (values: TypeQuickSendForm) => {
+        setIsSingleSendMode(!isMultipleTab);
         if (excelFile == undefined && recipients == "") {
             setError("recipients", {
                 message: `receipients must be provided either by 
@@ -100,72 +148,114 @@ const QuickSend = () => {
 
     return (
         <>
-            <Hide condition={actionData == undefined}>
-                <div className="p-5 pt-16">
-                    {actionData && <QuickSendConfirm data={actionData.data} />}
-                </div>
-            </Hide>
-
-            <Hide condition={actionData !== undefined}>
-                <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-                    <SlideOver.Header>
-                        <h2 className="font-semibold">Quick Send</h2>
-                    </SlideOver.Header>
-                    <SlideOver.Content className="space-y-6">
-                        <ModalFormError />
-                        <div className="space-y-1.5">
-                            {renderFormField(fields[0])}
-                            <DragAndDropFileInput
-                                accept=".csv, .xls, .xlsx"
-                                placeholder={"Accepted file types: XLS or XLSX"}
-                                onChange={handleFileChange}
-                                fileCardOption="tile"
+            <form className="h-full" onSubmit={handleSubmit(onSubmit)}>
+                <Hide condition={actionData == undefined || isSingleSendMode}>
+                    <div className="p-5 pt-16">
+                        {actionData && !isSingleSendMode && (
+                            <QuickSendConfirm
+                                data={actionData.data}
+                                isSingleSend={isSingleSendMode}
                             />
-                        </div>
+                        )}
+                    </div>
+                </Hide>
 
-                        {fields.slice(2).map((field, index) => (
-                            <div key={index}>{renderFormField(field)}</div>
-                        ))}
-                        <div
-                            className={cn(
-                                "flex items-center justify-between gap-3",
-                                "text-[10px] text-gray-600"
-                            )}
-                        >
-                            <Highlight>
-                                Message balance, {currentBalance}
-                            </Highlight>
-                            <div>
-                                {message.length !== 0
-                                    ? `${message.length}/160`
-                                    : "0/0"}{" "}
-                                {" - "} {inputMessageCount}
+                <Hide condition={actionData !== undefined}>
+                    <div className="flex h-full flex-col justify-between">
+                        <SlideOver.Header>
+                            <h2 className="font-semibold">Quick Send</h2>
+                        </SlideOver.Header>
+
+                        <div className="mb-4 px-5 py-3">
+                            <div className="flex gap-2">
+                                {QuickSendTabOptions.map((option) => (
+                                    <BasicButton
+                                        key={option.id}
+                                        intent={
+                                            searchParam.tab === option.id
+                                                ? "primary"
+                                                : "ghost"
+                                        }
+                                        type="button"
+                                        onClick={() =>
+                                            handleTabChange(option.id)
+                                        }
+                                        className="flex-1"
+                                    >
+                                        {option.name}
+                                    </BasicButton>
+                                ))}
                             </div>
                         </div>
-                    </SlideOver.Content>
-                    <SlideOver.Footer
-                        className={"flex items-center justify-end gap-5"}
-                    >
-                        <BasicButton
-                            type="reset"
-                            intent="ghost"
-                            className="w-1/3"
-                            onClick={onClose}
-                            loading={isLoading}
-                        >
-                            Cancel
-                        </BasicButton>
-                        <BasicButton
-                            type="submit"
-                            intent="primary"
-                            loading={isSubmitting}
-                            className="w-1/3"
-                        >
-                            Continue
-                        </BasicButton>
-                    </SlideOver.Footer>
-                </form>
-            </Hide>
+
+                        <SlideOver.Content className="space-y-6">
+                            <ModalFormError />
+                            {!isMultipleTab ? (
+                                <div className="space-y-2">
+                                    {renderFormField(fields[0])}
+                                </div>
+                            ) : (
+                                <div className="space-y-1.5">
+                                    <DragAndDropFileInput
+                                        accept=".csv, .xls, .xlsx"
+                                        placeholder={
+                                            "Accepted file types: XLS or XLSX"
+                                        }
+                                        onChange={handleFileChange}
+                                        fileCardOption="tile"
+                                    />
+                                </div>
+                            )}
+
+                            {fields.slice(1, 3).map((field, index) => (
+                                <div key={index}>{renderFormField(field)}</div>
+                            ))}
+
+                            <div className="flex items-center justify-between gap-3 text-[10px] text-gray-600">
+                                <Highlight>
+                                    Message balance: {currentBalance}
+                                </Highlight>
+                                <div>
+                                    {message.length !== 0
+                                        ? `${message.length}/160`
+                                        : "0/0"}{" "}
+                                    {" - "} {inputMessageCount}
+                                </div>
+                            </div>
+                        </SlideOver.Content>
+
+                        <SlideOver.Footer className="mt-auto flex items-center justify-end gap-5">
+                            <BasicButton
+                                type="button"
+                                intent="ghost"
+                                className="w-1/3"
+                                onClick={onClose}
+                            >
+                                Cancel
+                            </BasicButton>
+                            {!isMultipleTab ? (
+                                <BasicButton
+                                    type="submit"
+                                    intent="primary"
+                                    loading={isSubmitting}
+                                    className="w-1/3"
+                                >
+                                    Send
+                                </BasicButton>
+                            ) : (
+                                <BasicButton
+                                    type="submit"
+                                    intent="primary"
+                                    loading={isSubmitting}
+                                    className="w-1/3"
+                                >
+                                    Continue
+                                </BasicButton>
+                            )}
+                        </SlideOver.Footer>
+                    </div>
+                </Hide>
+            </form>
         </>
     );
 };
