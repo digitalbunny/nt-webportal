@@ -90,15 +90,7 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
             register,
             rows: 4,
         },
-        {
-            errorMessage: errors.schedule?.message,
-            hasError: !!errors.schedule?.message,
-            hidden: true,
-            label: "schedule",
-            name: "schedule",
-            register,
-            type: "text",
-        },
+
         {
             control,
             hasError: !!errors.sender_id?.message,
@@ -128,6 +120,8 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         message,
         recipients,
         setError,
+        setValue,
+        watch,
     };
 }
 
