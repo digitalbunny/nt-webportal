@@ -79,9 +79,9 @@ jobs:
             echo "Building project..."
             pnpm run build
             echo "Restarting application..."
-            if pm2 reload ${{ env.PROCESS_NAME }} --update-env
+            if pm2 reload ${{ env.PROCESS_NAME }} --update-env; then
               echo "Deployment completed successfully"
             else
               echo "Deployment failed"
-              exit1
-            finpm run typechec
+              exit 1
+            fi
