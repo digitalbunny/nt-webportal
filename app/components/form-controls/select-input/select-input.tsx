@@ -32,7 +32,7 @@ export const SelectInput = forwardRef<HTMLButtonElement, SelectInputProps>(
         },
         ref
     ) => {
-        const { field, fieldState } = useController({ name, control });
+        const { field, fieldState } = useController({ control, name });
         const [value, setValue] = useState<string>(defaultValue || "");
 
         useEffect(() => {
@@ -73,7 +73,7 @@ export const SelectInput = forwardRef<HTMLButtonElement, SelectInputProps>(
                             placeholder={placeholder || "Select an option"}
                         />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className={"h-56 overflow-y-scroll"}>
                         {options.map((option) => (
                             <SelectListItem
                                 key={option.value.toString()}

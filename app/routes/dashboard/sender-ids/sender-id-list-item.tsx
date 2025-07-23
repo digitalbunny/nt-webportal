@@ -32,7 +32,10 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
         senderId.access === "private";
 
     return (
-        <TableRow rowId={String(senderId.id)}>
+        <TableRow
+            rowId={String(senderId.id)}
+            className="group hover:bg-secondary-100/10 transition-colors duration-200"
+        >
             <TableCell className="w-56">{senderId.name}</TableCell>
             <TableCell className="w-56">{senderId.purpose}</TableCell>
             <TableCell className="w-40">
@@ -51,7 +54,7 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
             </TableCell>
             <TableCell>
                 {canShowActionDropdown && (
-                    <div className={"flex gap-2"}>
+                    <div className="flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                         <IconButton
                             icon={<TrashIcon className={"size-4"} />}
                             onClick={() => handleDelete(Number(senderId.id))}

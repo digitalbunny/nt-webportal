@@ -10,10 +10,15 @@ import { useNavigationState } from "r3-utils/hooks";
 
 export type QuickSendConfirmCardProps = {
     data: QuickSendActionResponse;
+    isSingleSend?: boolean;
 };
 
-const QuickSendConfirmCard = ({ data }: QuickSendConfirmCardProps) => {
+const QuickSendConfirmCard = ({
+    data,
+    isSingleSend = false,
+}: QuickSendConfirmCardProps) => {
     const { isSubmitting } = useNavigationState();
+
     const { approve } = useApproveQuickSend();
     const { disapprove } = useDisapproveQuickSend();
 
@@ -49,8 +54,9 @@ const QuickSendConfirmCard = ({ data }: QuickSendConfirmCardProps) => {
         <div className="space-y-4">
             <Card className="border-primary-900/50 bg-primary-800/5 space-y-8 p-5">
                 <h5 className="font-medium">
-                    Please confirm the following details are correct. Click send
-                    to continue or terminate to cancel the process
+                    {isSingleSend
+                        ? "Message sent successfully!"
+                        : "Please confirm the following details are correct. Click send to continue or terminate to cancel the process"}
                 </h5>
                 <DataList
                     items={confirmationDetails}
@@ -60,27 +66,30 @@ const QuickSendConfirmCard = ({ data }: QuickSendConfirmCardProps) => {
                 />
             </Card>
 
-            <div className="flex justify-end gap-5">
-                <BasicButton
-                    type="button"
-                    intent="ghost"
-                    onClick={handleDisapprove}
-                    loading={isSubmitting}
-                    className="w-1/3"
-                >
-                    Terminate
-                </BasicButton>
+            {/* Only show buttons for multiple send */}
+            {!isSingleSend && (
+                <div className="flex justify-end gap-5">
+                    <BasicButton
+                        type="button"
+                        intent="ghost"
+                        onClick={handleDisapprove}
+                        loading={isSubmitting}
+                        className="w-1/3"
+                    >
+                        Terminate
+                    </BasicButton>
 
-                <BasicButton
-                    type="button"
-                    intent="primary"
-                    onClick={handleApproval}
-                    loading={isSubmitting}
-                    className="w-1/3"
-                >
-                    Send
-                </BasicButton>
-            </div>
+                    <BasicButton
+                        type="button"
+                        intent="primary"
+                        onClick={handleApproval}
+                        loading={isSubmitting}
+                        className="w-1/3"
+                    >
+                        Send
+                    </BasicButton>
+                </div>
+            )}
         </div>
     );
 };

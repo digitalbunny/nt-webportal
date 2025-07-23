@@ -13,13 +13,16 @@ const GroupColumnItem = ({ group }: GroupItemProps) => {
     // const { handleDelete } = useDeleteContact();
 
     return (
-        <TableRow rowId={String(group.id)}>
+        <TableRow
+            rowId={String(group.id)}
+            className="group hover:bg-secondary-100/10 transition-colors duration-200"
+        >
             <TableCell>{group.name}</TableCell>
             <TableCell>{group.contacts_count}</TableCell>
             <TableCell className="w-72">{group.description}</TableCell>
             <TableCell>{new Date(group.created_at).toDateString()}</TableCell>
             <TableCell>
-                <div className={"flex gap-2"}>
+                <div className="flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <IconButton
                         icon={<EyeIcon className={"size-4"} />}
                         onClick={() => navigate(`${group.id}`)}

@@ -1,4 +1,4 @@
-import { LogoutIcon, UserIcon } from "~/components/icons";
+import { LogoutIcon, NotifyLogoIcon2, UserIcon } from "~/components/icons";
 import { NotificationIcon, StackedCoinsIcon } from "~/components/icons";
 import { ActionDropdownMenu } from "~/components/dropdown-menus";
 import Avatar from "~/components/avatar";
@@ -31,12 +31,7 @@ const Navbar = ({ user }: Props) => {
         <div className="flex items-center justify-between gap-4 border-b border-gray-200 px-8 py-4">
             <header className="flex w-1/4 items-center justify-between gap-5">
                 <div className="flex items-center gap-4">
-                    <img
-                        src="/images/notify-message.png"
-                        alt="notify-africa"
-                        className="h-8 w-auto"
-                    />
-                    <h1 className="text-xl font-semibold">Notify Africa</h1>
+                    <NotifyLogoIcon2 className={"h-12 w-fit"} />
                 </div>
 
                 <p className="font-medium">Profile Overview</p>
