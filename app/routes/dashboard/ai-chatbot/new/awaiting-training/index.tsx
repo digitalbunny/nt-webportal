@@ -5,6 +5,7 @@ import { env } from "~/utils/env.server";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import LinkButton from "~/components/buttons/link-button";
 import { trainingMessages } from "~/routes/dashboard/ai-chatbot/new/awaiting-training/training-messages";
+import { useTrainingProgressStatusContext } from "~/providers/progress-modal-provider";
 import { useTrainingStatusSSE } from "~/routes/dashboard/ai-chatbot/new/awaiting-training/resources";
 
 const SUCCESS_SOUND = "/audio.mp3";
@@ -24,12 +25,18 @@ const AwaitingTraining = () => {
 
     const { trainingStatus } = useTrainingStatusSSE(knowledgeId, apiBaseUrl);
 
+    const { setTrainingProgress } = useTrainingProgressStatusContext();
+
     const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
     const [showSuccess, setShowSuccess] = useState(false);
 
     const currentTrainingStatus = trainingStatus;
 
+    console.log("currentTrainingStatus", currentTrainingStatus);
+
     useEffect(() => {
+        setTrainingProgress(currentTrainingStatus);
+
         if (currentTrainingStatus === "SUCCESS") {
             setShowSuccess(true);
             audioRef.current = new Audio(SUCCESS_SOUND);
@@ -44,6 +51,8 @@ const AwaitingTraining = () => {
         } else if (currentTrainingStatus === "FAILED") {
             setShowSuccess(false);
         }
+
+        console.log(["Current training status --->", currentTrainingStatus]);
         let messageInterval: NodeJS.Timeout | undefined = undefined;
         if (
             currentTrainingStatus !== "SUCCESS" &&

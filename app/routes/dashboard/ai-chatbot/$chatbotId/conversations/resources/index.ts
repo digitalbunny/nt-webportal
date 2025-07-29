@@ -1,12 +1,11 @@
+import { DateTimeSchema, PaginatedListSchema } from "~/utils/zod-common";
+import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
+import { type LoaderFunctionArgs, useParams } from "react-router";
 import {
-    ApiListSchema,
     NoneEmptyStringSchema,
     PositiveNumberSchema,
 } from "r3-utils/zod-common";
-import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
-import { type LoaderFunctionArgs, useParams } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
-import { DateTimeSchema } from "~/utils/zod-common";
 import type { QueryOptions } from "~/types";
 import { serializeQueryParams } from "r3-utils/utils";
 import { z } from "zod";
@@ -20,7 +19,7 @@ export const ConversationSchema = z.object({
 
 export type ConversationType = z.infer<typeof ConversationSchema>;
 
-export const ConversationListSchema = ApiListSchema(ConversationSchema);
+export const ConversationListSchema = PaginatedListSchema(ConversationSchema);
 export type ConversationListType = z.infer<typeof ConversationListSchema>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {

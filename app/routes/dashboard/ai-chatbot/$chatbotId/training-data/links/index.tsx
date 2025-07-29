@@ -1,5 +1,4 @@
 import { type ColumnHeader, createTable } from "~/components/table-v2";
-import { CSVIcon, LinkNewIcon } from "~/components/icons";
 import {
     type LinkType,
     useGetLinkList,
@@ -10,6 +9,7 @@ import InsureData from "~/components/insure-data";
 import LinkButton from "~/components/buttons/link-button";
 import LinkListItem from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/link-list-item";
 import LinkLoading from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/link-list-loading";
+import { LinkNewIcon } from "~/components/icons";
 import { Outlet } from "react-router";
 import Pagination from "~/components/pagination";
 import React from "react";
@@ -65,13 +65,14 @@ const Links = () => {
                         >
                             Add New Url
                         </LinkButton>
-                        <LinkButton
-                            leftIcon={<CSVIcon className={"size-4"} />}
-                            intent={"ghost"}
-                            className={"flex flex-row items-center gap-2"}
-                        >
-                            Import CSV
-                        </LinkButton>
+                        {/* Commented till when the feature will be implemented */}
+                        {/*<LinkButton*/}
+                        {/*    leftIcon={<CSVIcon className={"size-4"} />}*/}
+                        {/*    intent={"ghost"}*/}
+                        {/*    className={"flex flex-row items-center gap-2"}*/}
+                        {/*>*/}
+                        {/*    Import CSV*/}
+                        {/*</LinkButton>*/}
                     </div>
                 </div>
                 <Card className="space-y-4">

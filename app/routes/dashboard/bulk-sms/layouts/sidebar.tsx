@@ -23,7 +23,7 @@ const Sidebar = () => {
                     </header>
 
                     <LinkButton
-                        href="/dashboard/home/quick-send"
+                        href="/dashboard/bulk-sms/home/quick-send"
                         intent={"ghost"}
                         className="w-full bg-transparent py-3 hover:bg-transparent"
                         leftIcon={<PencilEditIcon className="size-4" />}

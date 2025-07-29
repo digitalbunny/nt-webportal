@@ -5,7 +5,7 @@ import Badge from "~/components/badge";
 import type { DocumentType } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/resources";
 import IconButton from "~/components/buttons/icon-button";
 
-import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/delete";
+import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/delete";
 
 const DocumentListItem: FC<DocumentType> = (document) => {
     const { handleDelete } = useDeleteTrainingData();
@@ -18,7 +18,9 @@ const DocumentListItem: FC<DocumentType> = (document) => {
             </TableCell>
             <TableCell>{document.lastUpdate}</TableCell>
             <TableCell className="text-neutral-500">
-                <Badge intent={"success"}>{document.status}</Badge>
+                <Badge intent={document.status.intent}>
+                    {document.status.label}
+                </Badge>
             </TableCell>
             <TableCell>
                 <div className={"flex gap-2"}>

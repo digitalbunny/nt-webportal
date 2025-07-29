@@ -15,7 +15,8 @@ export const action = async ({ params, request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const chatbotId = params.chatbotId;
 
-    return await apiRequest.post(`/knowledge/documents/`, {
+    return await apiRequest.post(`/knowledge/document/${chatbotId}`, {
+        isFormData: true,
         onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents/new`,
         onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents`,
         successMessage: "Successfully added document",
@@ -27,10 +28,14 @@ const ContactGroupForm = () => {
 
     const { open, closeModal } = useRouteModal();
     const { isSubmitting } = useNavigationState();
-    const { control, handleSubmit, isEditing } = useManageDocumentForm();
+    const { control, handleSubmit } = useManageDocumentForm();
 
     const onSubmit = (values: DocumentFormType) => {
-        submit(values);
+        const formData = new FormData();
+        if (values.files) {
+            formData.append("files", values.files);
+        }
+        submit(formData, { encType: "multipart/form-data" });
     };
 
     return (
@@ -41,13 +46,8 @@ const ContactGroupForm = () => {
                 className="w-full md:max-w-lg"
             >
                 <Modal.Head
-                    // icon={<UserIcon className="size-6" />}
-                    title={isEditing ? "Edit Group" : "Train with document"}
-                    description={
-                        isEditing
-                            ? "Edit url that you added"
-                            : "Upload document file you train with"
-                    }
+                    title={"Train with document"}
+                    description={"Upload document file you train with"}
                     onClose={closeModal}
                 />
                 <Modal.Content className="space-y-6">
@@ -79,7 +79,7 @@ const ContactGroupForm = () => {
                     </div>
                 </Modal.Content>
                 <Modal.Footer
-                    submitLabel={isEditing ? "Save Changes" : "Start training"}
+                    submitLabel={"Start training"}
                     isSubmitting={isSubmitting}
                     onCancel={closeModal}
                 />

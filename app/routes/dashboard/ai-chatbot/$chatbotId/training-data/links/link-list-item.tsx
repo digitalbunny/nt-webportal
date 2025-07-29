@@ -4,10 +4,27 @@ import { TableCell, TableRow } from "~/components/table-v2";
 import Badge from "~/components/badge";
 import IconButton from "~/components/buttons/icon-button";
 import type { LinkType } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/resources";
-import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/delete";
+import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/delete";
+import { useParams } from "react-router";
+import { useSubmitData } from "r3-utils/hooks";
 
 const LinkListItem: FC<LinkType> = (link) => {
     const { handleDelete } = useDeleteTrainingData();
+    const submit = useSubmitData();
+
+    const { chatbotId } = useParams();
+
+    const handleRetrain = () => {
+        const jsonData = {
+            urls: [link.domainPath],
+        };
+
+        submit(JSON.stringify(jsonData), {
+            action: `/dashboard/ai-chatbot/${chatbotId}/training-data/links/retrain`,
+            encType: "application/json",
+            method: "POST",
+        });
+    };
 
     return (
         <TableRow rowId={link.id}>
@@ -17,7 +34,7 @@ const LinkListItem: FC<LinkType> = (link) => {
             </TableCell>
             <TableCell className="text-neutral-500">{link.createdOn}</TableCell>
             <TableCell className="text-neutral-500">
-                <Badge intent={"success"}>{link.status}</Badge>
+                <Badge intent={link.status.intent}>{link.status.label}</Badge>
             </TableCell>
             <TableCell>
                 <div className={"flex gap-2"}>
@@ -33,6 +50,7 @@ const LinkListItem: FC<LinkType> = (link) => {
                     <IconButton
                         className={"bg-secondary-50 p-1"}
                         icon={<RetrainIcon className={"size-5"} />}
+                        onClick={handleRetrain}
                     />
                 </div>
             </TableCell>

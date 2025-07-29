@@ -3,7 +3,6 @@ import Avatar from "~/components/avatar";
 import Card from "~/components/card";
 import LinkButton from "~/components/buttons/link-button";
 import MessageCard from "~/components/cards/message-card";
-import { SendMessageIcon } from "~/components/icons";
 import { twMerge } from "tailwind-merge";
 import { useGetMessageList } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/resources";
 import { useParams } from "react-router";
@@ -28,10 +27,14 @@ const ChatPage = () => {
     }, [messageList?.data]);
 
     return (
-        <div className={"col-span-2 flex h-full w-full flex-col"}>
+        <div
+            className={
+                "bg-primary-50 col-span-2 flex h-full w-full flex-col overflow-hidden"
+            }
+        >
             <div
                 className={
-                    "flex items-center gap-2 border-b border-gray-200 px-4 py-4"
+                    "flex items-center gap-2 border-b border-gray-200 bg-white px-4 py-4"
                 }
             >
                 <div className={"bg-secondary-500 size-3 rounded-full"} />
@@ -41,69 +44,71 @@ const ChatPage = () => {
             </div>
             <div
                 className={
-                    "bg-primary-50 relative flex h-full flex-col px-4 pb-16"
+                    "bg-primary-50 relative flex-1 overflow-y-scroll px-4"
                 }
             >
-                <div
-                    ref={messagesContainerRef}
-                    className={
-                        "no-scrollbar flex h-[69vh] w-full flex-col gap-6 overflow-y-auto p-4"
-                    }
-                >
-                    {messageList?.data.map((message) => (
-                        <div
-                            key={message.id}
-                            className={twMerge(
-                                "flex w-full",
-                                message.sender_type !== "user"
-                                    ? "justify-end"
-                                    : "justify-start"
-                            )}
-                        >
-                            <MessageCard
-                                name={message.sender || "Unknown"}
-                                text={message.content}
-                                textClassName={twMerge(
-                                    `text-xs border-none`,
+                <div className={"flex h-full flex-col overflow-hidden"}>
+                    <div
+                        ref={messagesContainerRef}
+                        className={
+                            "no-scrollbar flex h-full w-full flex-col gap-6 overflow-y-scroll py-4"
+                        }
+                    >
+                        {messageList?.data.map((message) => (
+                            <div
+                                key={message.id}
+                                className={twMerge(
+                                    "flex w-full",
                                     message.sender_type !== "user"
-                                        ? "bg-secondary-200"
-                                        : "bg-gray-200"
+                                        ? "justify-end"
+                                        : "justify-start"
                                 )}
-                                {...(message.sender_type !== "user" && {
-                                    reverse: true,
-                                })}
-                                className={"w-2/3"}
                             >
-                                <div
-                                    className={twMerge(
-                                        "flex items-center gap-2",
+                                <MessageCard
+                                    name={message.sender || "Visitor"}
+                                    text={message.content}
+                                    textClassName={twMerge(
+                                        `text-xs border-none`,
                                         message.sender_type !== "user"
-                                            ? "justify-end"
-                                            : "justify-start"
+                                            ? "bg-secondary-200"
+                                            : "bg-gray-200"
                                     )}
+                                    {...(message.sender_type !== "user" && {
+                                        reverse: true,
+                                    })}
+                                    className={"w-fit max-w-[75%]"}
                                 >
-                                    <span className={"text-xs"}>
-                                        {message.timestamp}
-                                    </span>
-                                    <div className="h-0.5 w-0.5 bg-gray-800" />
-                                    <span className={"text-xs"}>
-                                        {message.sender || "User"}
-                                    </span>
-                                </div>
-                            </MessageCard>
-                        </div>
-                    ))}
+                                    <div
+                                        className={twMerge(
+                                            "flex items-center gap-2",
+                                            message.sender_type !== "user"
+                                                ? "justify-end"
+                                                : "justify-start"
+                                        )}
+                                    >
+                                        <span className={"text-xs"}>
+                                            {message.timestamp}
+                                        </span>
+                                        <div className="h-0.5 w-0.5 bg-gray-800" />
+                                        <span className={"text-xs"}>
+                                            {message.sender || "Visitor"}
+                                        </span>
+                                    </div>
+                                </MessageCard>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-
-                <Card className={"relative h-36 w-full bg-white p-4"}>
+            </div>
+            <div className={"mb-20 w-full bg-transparent px-4"}>
+                <Card className={"relative h-24 w-full bg-white p-4"}>
                     <div className={"flex items-start gap-2"}>
                         <Avatar name={"John Doe"} />
                     </div>
                     <LinkButton
-                        rightIcon={<SendMessageIcon />}
                         intent={"secondary"}
                         className={
-                            "absolute right-2 bottom-2 rounded-lg text-sm text-white"
+                            "absolute right-2 bottom-2 rounded-full text-sm"
                         }
                     >
                         Send

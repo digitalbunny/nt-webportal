@@ -12,20 +12,24 @@ const Integrations = () => {
         useGetIntegrations();
 
     return (
-        <div className={"flex flex-col space-y-8 overflow-y-scroll p-8"}>
+        <div className={"flex flex-col space-y-4 p-8"}>
             <PageHeader title={"Integrations"} description={""} />
-            <InsureData
-                data={integrationDetails?.data}
-                loading={isLoadingIntegrationDetails}
-                loadingElement={<IntegrationsLoading />}
+            <div
+                className={"flex h-[82vh] flex-col space-y-8 overflow-y-scroll"}
             >
-                {(integration) => (
-                    <>
-                        <IntegrateChatbotWidget {...integration} />
-                        <OtherIntegrations {...integration} />
-                    </>
-                )}
-            </InsureData>
+                <InsureData
+                    data={integrationDetails?.data}
+                    loading={isLoadingIntegrationDetails}
+                    loadingElement={<IntegrationsLoading />}
+                >
+                    {(integration) => (
+                        <>
+                            <IntegrateChatbotWidget {...integration} />
+                            <OtherIntegrations {...integration} />
+                        </>
+                    )}
+                </InsureData>
+            </div>
         </div>
     );
 };

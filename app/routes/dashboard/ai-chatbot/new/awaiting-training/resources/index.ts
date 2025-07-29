@@ -3,12 +3,12 @@ import { ApiDetailsSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
 interface UseTrainingStatusSSEResult {
-    trainingStatus: TrainingStatusType["status"] | null;
+    trainingStatus: AwaitingTrainingStatusType["status"] | null;
     sseError: string | null;
     isLoadingSSE: boolean;
 }
 
-export const TrainingStatusSchema = z
+export const AwaitingTrainingStatusSchema = z
     .object({
         knowledge_id: z.string(),
         sitemap_url: z.string().nullable().optional(),
@@ -18,12 +18,15 @@ export const TrainingStatusSchema = z
     })
     .passthrough();
 
-export type TrainingStatusType = z.infer<typeof TrainingStatusSchema>;
+export type AwaitingTrainingStatusType = z.infer<
+    typeof AwaitingTrainingStatusSchema
+>;
 
-export const TrainingStatusDetailsSchema =
-    ApiDetailsSchema(TrainingStatusSchema);
-export type TrainingStatusDetailsType = z.infer<
-    typeof TrainingStatusDetailsSchema
+export const AwaitingTrainingStatusDetailsSchema = ApiDetailsSchema(
+    AwaitingTrainingStatusSchema
+);
+export type AwaitingTrainingStatusDetailsType = z.infer<
+    typeof AwaitingTrainingStatusDetailsSchema
 >;
 
 export const useTrainingStatusSSE = (
@@ -31,7 +34,7 @@ export const useTrainingStatusSSE = (
     apiBaseUrl: string
 ): UseTrainingStatusSSEResult => {
     const [trainingStatus, setTrainingStatus] = useState<
-        TrainingStatusType["status"] | null
+        AwaitingTrainingStatusType["status"] | null
     >(null);
     const [sseError, setSseError] = useState<string | null>(null);
     const [isLoadingSSE, setIsLoadingSSE] = useState(true);
@@ -57,6 +60,7 @@ export const useTrainingStatusSSE = (
                     event.data.trim().startsWith("{") &&
                     event.data.trim().endsWith("}")
                 ) {
+                    console.log("started checking for training status");
                     const parsedData = JSON.parse(event.data);
                     if (parsedData && typeof parsedData.status === "string") {
                         setTrainingStatus(parsedData.status);

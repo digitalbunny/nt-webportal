@@ -8,16 +8,14 @@ import {
     Outlet,
     Scripts,
     ScrollRestoration,
-    useLocation,
 } from "react-router";
+import React, { type ReactNode } from "react";
 import AlertProvider from "~/providers/alerts";
 import { getToast } from "remix-toast";
 import Notify from "~/components/notify";
-import ProgressModal from "~/components/progress-modal";
-import { ProgressModalProvider } from "~/providers/progress-modal-provider";
-import type { ReactNode } from "react";
 import type { Route } from "./+types/root";
 import stylesheet from "~/styles/tailwind.css?url";
+import TrainingProgressStatusProvider from "~/providers/progress-modal-provider";
 
 export const links: Route.LinksFunction = () => [
     { href: "https://fonts.googleapis.com", rel: "preconnect" },
@@ -47,7 +45,6 @@ export function Layout({ children }: { children: ReactNode }) {
             </head>
             <body>
                 {children}
-                <div id="progress-modal-portal" />
                 <ScrollRestoration />
                 <Scripts />
             </body>
@@ -57,6 +54,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const { toast, headers } = await getToast(request);
+
     return data(
         {
             toast,
@@ -69,19 +67,14 @@ const cacheClient = new CacheClient();
 export default function App({ loaderData }: Route.ComponentProps) {
     const { toast } = loaderData;
 
-    const location = useLocation();
-    const EXCLUDED_PATH = "/dashboard/ai-chatbot/new/awaiting-training";
-    const shouldRenderProgressModal = location.pathname !== EXCLUDED_PATH;
-
     return (
         <CacheProvider cacheClient={cacheClient}>
-            <ProgressModalProvider>
+            <TrainingProgressStatusProvider>
                 <AlertProvider>
                     <Outlet />
-                    {toast && <Notify toast={toast} />}
-                    {shouldRenderProgressModal && <ProgressModal />}
+                    <Notify toast={toast} />
                 </AlertProvider>
-            </ProgressModalProvider>
+            </TrainingProgressStatusProvider>
         </CacheProvider>
     );
 }

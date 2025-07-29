@@ -5,6 +5,7 @@ import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { DateTimeSchema } from "~/utils/zod-common";
 import type { QueryOptions } from "~/types";
 import { serializeQueryParams } from "r3-utils/utils";
+import { TrainingStatusSchema } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/resources";
 import { z } from "zod";
 
 export const DocumentSchema = z.object({
@@ -12,7 +13,7 @@ export const DocumentSchema = z.object({
     fileName: NoneEmptyStringSchema("fileName"),
     id: NoneEmptyStringSchema("id"),
     lastUpdate: DateTimeSchema("updatedOn"),
-    status: NoneEmptyStringSchema("status"),
+    status: TrainingStatusSchema,
 });
 
 export type DocumentType = z.infer<typeof DocumentSchema>;
@@ -24,10 +25,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const chatbotId = params.chatbotId;
 
-    console.log(["=======chatbotId"], chatbotId);
-
     return await apiRequest.get<DocumentListType>(
-        `/knowledge/documents/chatbot/${chatbotId}`,
+        `/knowledge/document/${chatbotId}`,
         DocumentListSchema
     );
 };

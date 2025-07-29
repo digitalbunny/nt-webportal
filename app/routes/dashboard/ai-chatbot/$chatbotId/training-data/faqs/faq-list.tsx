@@ -3,7 +3,7 @@ import Card from "~/components/card";
 import FAQListLoading from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/faqs/faq-list-loading";
 import IconButton from "~/components/buttons/icon-button";
 import InsureData from "~/components/insure-data";
-import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/delete";
+import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/delete";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useGetFAQList } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/faqs/resources";
 

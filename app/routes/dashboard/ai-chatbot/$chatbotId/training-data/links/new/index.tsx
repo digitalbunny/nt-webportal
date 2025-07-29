@@ -14,7 +14,7 @@ import useRouteModal from "~/hooks/useRouteModal";
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const chatbotId = params.chatbotId;
-    return await apiRequest.post(`/knowledge/websites/${chatbotId}`, {
+    return await apiRequest.post(`/knowledge/website/${chatbotId}`, {
         onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links/new`,
         onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links`,
         successMessage: "Successfully added website url",

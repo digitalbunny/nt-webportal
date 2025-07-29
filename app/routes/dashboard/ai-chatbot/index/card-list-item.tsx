@@ -1,4 +1,4 @@
-import { ShareIcon2, TrashIcon } from "~/components/icons";
+import { RingSpinnerIcon, ShareIcon2, TrashIcon } from "~/components/icons";
 import Avatar from "~/components/avatar";
 import Card from "~/components/card";
 import type { ChatbotType } from "~/routes/dashboard/ai-chatbot/resources";
@@ -6,9 +6,11 @@ import type { FC } from "react";
 import IconButton from "~/components/buttons/icon-button";
 import { Link } from "react-router";
 import { useDeleteChatbot } from "~/routes/dashboard/ai-chatbot/delete";
+import { useNavigationState } from "r3-utils/hooks";
 
 const CardListItem: FC<ChatbotType> = (chatbot) => {
     const { handleDelete } = useDeleteChatbot();
+    const { isBusy } = useNavigationState();
 
     return (
         <div className={"group relative"}>
@@ -16,7 +18,13 @@ const CardListItem: FC<ChatbotType> = (chatbot) => {
                 className={`absolute top-2 right-2 z-10 flex items-center gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100`}
             >
                 <IconButton
-                    icon={<TrashIcon className={"text-red-500"} />}
+                    icon={
+                        isBusy ? (
+                            <RingSpinnerIcon />
+                        ) : (
+                            <TrashIcon className={"text-red-500"} />
+                        )
+                    }
                     onClick={() => handleDelete(chatbot.chatbotId)}
                 />
                 <IconButton

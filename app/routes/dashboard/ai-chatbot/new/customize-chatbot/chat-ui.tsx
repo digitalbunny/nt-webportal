@@ -81,7 +81,9 @@ const ChatUi = () => {
                             />
                         </div>
                         <div className={"flex flex-col"}>
-                            <h1 className={"font-semibold"}>{chatbotName}</h1>
+                            <h1 className={"font-semibold"}>
+                                {chatbotName ?? "AI Chatbot"}
+                            </h1>
                             <p className={"flex items-center gap-2 text-xs"}>
                                 <span>
                                     <div
@@ -110,7 +112,7 @@ const ChatUi = () => {
                 >
                     <div className={"mb-4 flex w-full justify-start"}>
                         <MessageCard
-                            name={"Elina The Bot"}
+                            name={"John Doe"}
                             url="/images/ai-image-1.png"
                             text={"Hello"}
                             textClassName={`text-xs border bg-transparent `}
@@ -119,6 +121,7 @@ const ChatUi = () => {
                                 color: botMessageTextColor,
                                 opacity: 0.8,
                             }}
+                            className={"max-w-[250px]"}
                         >
                             <div className="flex items-center justify-start gap-2">
                                 <span className={"text-xs"}>09:28 AM</span>
@@ -129,7 +132,7 @@ const ChatUi = () => {
                     </div>
                     <div className={"mb-4 flex w-full justify-end"}>
                         <MessageCard
-                            name={"Elina The Bot"}
+                            name={chatbotName ?? "AI Chatbot"}
                             url={actualLogoUrl}
                             text={actualWelcomeMessage}
                             textClassName={`text-xs border-none`}
@@ -140,29 +143,38 @@ const ChatUi = () => {
                                 opacity: 0.8,
                             }}
                             reverse
+                            className={"max-w-[250px]"}
                         >
                             <div className="flex items-center justify-end gap-2">
                                 <span className={"text-xs"}>09:28 AM</span>
                                 <div className="h-0.5 w-0.5 bg-gray-800" />
-                                <span className={"text-xs"}>Elina The Bot</span>
+                                <span className={"text-xs"}>
+                                    {chatbotName ?? "AI Chatbot"}
+                                </span>
                             </div>
                         </MessageCard>
                     </div>
-                    <div
-                        className={"mb-4 flex w-full flex-col items-end gap-2"}
-                    >
-                        {actualDefaultQuestions.map((message, index) => (
-                            <div
-                                key={index}
-                                className={"rounded-xl border p-2 text-xs"}
-                                style={{
-                                    borderColor: actualBrandColor,
-                                    color: actualBrandColor,
-                                }}
-                            >
-                                {message}
-                            </div>
-                        ))}
+                    <div className={"mb-4 flex w-full justify-end"}>
+                        <div
+                            className={
+                                "mb-4 flex w-full flex-col items-end gap-2"
+                            }
+                        >
+                            {actualDefaultQuestions.map((message, index) => (
+                                <div
+                                    key={index}
+                                    className={
+                                        "max-w-[250px] rounded-xl border p-2 text-xs"
+                                    }
+                                    style={{
+                                        borderColor: actualBrandColor,
+                                        color: actualBrandColor,
+                                    }}
+                                >
+                                    {message}
+                                </div>
+                            ))}
+                        </div>
                     </div>
                     <div
                         className={

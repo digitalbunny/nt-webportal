@@ -4,7 +4,7 @@ import { GeneralErrorBoundary } from "~/components/error-boundary";
 
 const ConversationDetails = () => {
     return (
-        <div className={"grid h-full grid-cols-3"}>
+        <div className={"grid h-full grid-cols-3 overflow-hidden"}>
             <ChatPage />
             <CustomerConversationDetails />
         </div>

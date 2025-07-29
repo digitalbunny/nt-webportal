@@ -35,7 +35,13 @@ const CodeBlock = ({ code }: { code: string; language?: string }) => {
                     background: "#ffffff",
                     borderRadius: "0px 0px 12px 12px",
                     fontSize: 12,
-                    paddingTop: 40,
+                    overflow: "auto",
+                    paddingBottom: 20,
+                    paddingLeft: 8,
+                    paddingRight: 8,
+                    paddingTop: 20,
+                    whiteSpace: "pre-wrap",
+                    wordBreak: "break-all",
                 }}
             >
                 {code}

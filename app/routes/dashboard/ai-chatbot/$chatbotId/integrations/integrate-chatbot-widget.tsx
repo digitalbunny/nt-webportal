@@ -2,9 +2,12 @@ import React, { type FC, useState } from "react";
 import BasicButton from "~/components/buttons/basic-button";
 import CodeBlock from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/code-block";
 import type { IntegrationsType } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
+import { useGetChatBubbleScript } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/chatbot-embed-bubble";
 
 const IntegrateChatbotWidget: FC<IntegrationsType> = (integration) => {
     const [method, setMethod] = useState<"chatbubble" | "direct">("chatbubble");
+
+    const { chatbubbleDetails } = useGetChatBubbleScript();
 
     return (
         <div className={"space-y-8"}>
@@ -41,8 +44,8 @@ const IntegrateChatbotWidget: FC<IntegrationsType> = (integration) => {
             <div className="mt-6">
                 {method === "chatbubble" && (
                     <CodeBlock
-                        language="typescript"
-                        code={integration.chatBubble}
+                        language="JavaScript"
+                        code={chatbubbleDetails?.data ?? ""}
                     />
                 )}
 

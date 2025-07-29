@@ -69,6 +69,12 @@ export type PaymentMapValue = {
     value: string;
 };
 
+export type TrainingMapValue = {
+    intent: BadgeIntent;
+    label: string;
+    value: number;
+};
+
 export const SystemStatusMap: Record<SystemStatusEnum, SystemMapValue> = {
     [SystemStatusEnum.PENDING]: {
         intent: "warning",
@@ -185,6 +191,30 @@ export const PaymentStatusMap: Record<PaymentStatusEnum, PaymentMapValue> = {
         intent: "danger",
         label: "Cancelled",
         value: "cancelled",
+    },
+};
+
+export enum TrainingStatusEnum {
+    PENDING = 1,
+    FAILED = 2,
+    SUCCESS = 3,
+}
+
+export const TrainingStatusMap: Record<TrainingStatusEnum, TrainingMapValue> = {
+    [TrainingStatusEnum.PENDING]: {
+        intent: "warning",
+        label: "Pending",
+        value: 1,
+    },
+    [TrainingStatusEnum.SUCCESS]: {
+        intent: "success",
+        label: "Success",
+        value: 3,
+    },
+    [TrainingStatusEnum.FAILED]: {
+        intent: "danger",
+        label: "Failed",
+        value: 2,
     },
 };
 

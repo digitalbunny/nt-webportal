@@ -1,5 +1,4 @@
 import { Link, type LoaderFunctionArgs, useLoaderData } from "react-router";
-import React, { useEffect, useState } from "react";
 import { AddIcon } from "~/components/icons";
 import { auth } from "~/utils/singletons";
 import Card from "~/components/card";
@@ -7,8 +6,8 @@ import CardListItem from "~/routes/dashboard/ai-chatbot/index/card-list-item";
 import ChatbotListLoading from "~/routes/dashboard/ai-chatbot/index/chatbot-list-loading";
 import InsureData from "~/components/insure-data";
 import Navbar from "~/routes/dashboard/ai-chatbot/layouts/navbar";
-import OnboardingModal from "~/routes/dashboard/ai-chatbot/index/onboarding-modal";
 import PageHeader from "~/components/page-header";
+import React from "react";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useGetChatbotList } from "~/routes/dashboard/ai-chatbot/resources";
 
@@ -18,21 +17,20 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 const AIChatbots = () => {
-    const [showModal, setShowModal] = useState(false);
     const { chatbotList, isLoadingChatbots } = useGetChatbotList();
-
-    useEffect(() => {
-        // const hasSeen = localStorage.getItem("hasSeenAIChatbotsIntro");
-        // if (!hasSeen) {
-        //   setShowModal(true);
-        // }
-        setShowModal(true);
-    }, []);
-
-    const handleCloseModal = () => {
-        // localStorage.setItem("hasSeenAIChatbotsIntro", "true");
-        setShowModal(false);
-    };
+    //
+    // useEffect(() => {
+    //     // const hasSeen = localStorage.getItem("hasSeenAIChatbotsIntro");
+    //     // if (!hasSeen) {
+    //     //   setShowModal(true);
+    //     // }
+    //     setShowModal(true);
+    // }, []);
+    //
+    // const handleCloseModal = () => {
+    //     // localStorage.setItem("hasSeenAIChatbotsIntro", "true");
+    //     setShowModal(false);
+    // };
 
     const EmptyState = useEmptyState({
         ctaLabel: "Create a Chatbot",
@@ -47,7 +45,7 @@ const AIChatbots = () => {
 
     return (
         <>
-            <OnboardingModal isOpen={showModal} onClose={handleCloseModal} />
+            {/*<OnboardingModal isOpen={showModal} onClose={handleCloseModal} />*/}
             <Navbar user={user} />
             <section className={"px-8 py-4"}>
                 <PageHeader title={"AI ChatBot Assistants"} description={""} />

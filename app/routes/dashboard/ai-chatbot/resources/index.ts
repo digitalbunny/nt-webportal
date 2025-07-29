@@ -21,14 +21,10 @@ export type ChatbotListType = z.infer<typeof ChatbotListSchema>;
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    const response = await apiRequest.get<ChatbotListType>(
+    return await apiRequest.get<ChatbotListType>(
         `/user/chatbots/all`,
         ChatbotListSchema
     );
-
-    console.log(response);
-
-    return response;
 };
 
 export const useGetChatbotList = (

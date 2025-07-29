@@ -32,18 +32,14 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 };
 
 const CustomizeChatbotForm = () => {
-    const { fields, getValues, formMethods, chatbotStyle } =
+    const { fields, formMethods, chatbotStyle } =
         useManageCustomizeChatBotForm();
     const submit = useSubmit();
     const { isSubmitting } = useNavigationState();
 
-    console.log(["======getValues"], getValues());
-
     const onSubmit: SubmitHandler<CustomizeChatbotFormType> = async (
         values
     ) => {
-        console.log(["=======form data to be submitted"], values);
-
         const transformedData = {
             chatbotName: values.chatbotName,
             chatbotSetup: {
@@ -61,11 +57,6 @@ const CustomizeChatbotForm = () => {
             welcomeMessage: values.welcomeMessage,
         };
 
-        console.log(
-            ["=======Transformed data for submission"],
-            transformedData
-        );
-
         submit(JSON.stringify(transformedData), {
             encType: "application/json",
             method: "put",
@@ -81,69 +72,71 @@ const CustomizeChatbotForm = () => {
                     className={"px-8 pt-4 pb-2"}
                     titleClassName={""}
                 />
-                <form
-                    className="flex h-full gap-4 px-8"
-                    onSubmit={formMethods.handleSubmit(onSubmit)}
-                >
-                    <div className="flex max-h-[81vh] w-1/2 flex-col space-y-8 overflow-y-scroll">
-                        <div className="space-y-1">
-                            <h1 className="text-xl font-semibold">
-                                Chat Styling
-                            </h1>
-                            <p className="text-sm font-light text-zinc-500">
-                                Customize the look and feel of your chatbot to
-                                match your brand&apos;s identity.
-                            </p>
-                        </div>
-                        <div
-                            className={
-                                "no-scrollbar flex h-full max-h-[85vh] flex-col justify-between space-y-8 overflow-y-scroll"
-                            }
-                        >
-                            <div className="space-y-4">
-                                {fields.slice(0, 2).map((field, i) => (
-                                    <Fragment key={i}>
-                                        {renderFormField(field)}
-                                    </Fragment>
-                                ))}
+                <div className={"flex w-full justify-center"}>
+                    <form
+                        className="flex h-full w-full max-w-screen-xl gap-12 px-8"
+                        onSubmit={formMethods.handleSubmit(onSubmit)}
+                    >
+                        <div className="flex max-h-[78vh] w-1/2 flex-col space-y-8 overflow-y-scroll">
+                            <div className="space-y-1">
+                                <h1 className="text-xl font-semibold">
+                                    Chat Styling
+                                </h1>
+                                <p className="text-sm font-light text-zinc-500">
+                                    Customize the look and feel of your chatbot
+                                    to match your brand&apos;s identity.
+                                </p>
                             </div>
-                            <div className="flex-1">
-                                <Accordion
-                                    type="multiple"
-                                    className="h-full space-y-1"
+                            <div
+                                className={
+                                    "no-scrollbar flex h-full max-h-[85vh] flex-col justify-between space-y-8 overflow-y-scroll"
+                                }
+                            >
+                                <div className="space-y-4">
+                                    {fields.slice(0, 2).map((field, i) => (
+                                        <Fragment key={i}>
+                                            {renderFormField(field)}
+                                        </Fragment>
+                                    ))}
+                                </div>
+                                <div className="flex-1">
+                                    <Accordion
+                                        type="multiple"
+                                        className="h-full space-y-1"
+                                    >
+                                        <ChatBehaviour
+                                            chatbotStyle={chatbotStyle}
+                                            fields={fields}
+                                        />
+                                        <ColoursTheme />
+                                        <WelcomeMessage fields={fields} />
+                                        <DefaultQuestions />
+                                    </Accordion>
+                                </div>
+                            </div>
+                            <div className="flex justify-end gap-2 pb-2">
+                                <LinkButton
+                                    intent="ghost"
+                                    href="/dashboard/ai-chatbot"
+                                    className="border-none text-sm font-semibold shadow-sm"
                                 >
-                                    <ChatBehaviour
-                                        chatbotStyle={chatbotStyle}
-                                        fields={fields}
-                                    />
-                                    <ColoursTheme />
-                                    <WelcomeMessage fields={fields} />
-                                    <DefaultQuestions />
-                                </Accordion>
+                                    Cancel
+                                </LinkButton>
+                                <BasicButton
+                                    intent="secondary"
+                                    className="bg-secondary-400 border-none text-sm font-semibold text-black"
+                                    type="submit"
+                                    loading={isSubmitting}
+                                >
+                                    Save Changes
+                                </BasicButton>
                             </div>
                         </div>
-                        <div className="flex justify-end gap-2 pb-2">
-                            <LinkButton
-                                intent="ghost"
-                                href="/dashboard/ai-chatbot"
-                                className="border-none text-sm font-semibold shadow-sm"
-                            >
-                                Cancel
-                            </LinkButton>
-                            <BasicButton
-                                intent="secondary"
-                                className="bg-secondary-400 border-none text-sm font-semibold text-black"
-                                type="submit"
-                                loading={isSubmitting}
-                            >
-                                Save Changes
-                            </BasicButton>
+                        <div className="w-1/2">
+                            <ChatUi />
                         </div>
-                    </div>
-                    <div className="w-1/2">
-                        <ChatUi />
-                    </div>
-                </form>
+                    </form>
+                </div>
             </>
         </FormProvider>
     );

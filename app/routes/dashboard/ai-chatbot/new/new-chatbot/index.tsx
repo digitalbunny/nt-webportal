@@ -47,8 +47,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         successMessage: "Successfully started training",
     });
 
-    console.log(["========response"], response);
-
     if (response.knowledge_id && response.chatbot_id) {
         return redirectWithSuccess(
             `/dashboard/ai-chatbot/new/awaiting-training?knowledge_id=${response.knowledge_id}&&chatbot_id=${response.chatbot_id}`,

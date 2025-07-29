@@ -53,7 +53,7 @@ const Documents = () => {
                         </h1>
                         <p className={"text-sm text-gray-400"}>
                             Last Update : Today at{" "}
-                            {documentList?.data[0].lastUpdate}
+                            {documentList?.data[0]?.lastUpdate}
                         </p>
                     </div>
                     <div className={"flex gap-2"}>
