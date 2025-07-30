@@ -43,12 +43,10 @@ export type ChatbotStyleDetailsType = z.infer<typeof ChatbotStyleDetailsSchema>;
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const chatbotId = params.chatbotId;
-    const response = await apiRequest.get<ChatbotStyleDetailsType>(
+    return await apiRequest.get<ChatbotStyleDetailsType>(
         `/chatbot/customization/${chatbotId}`,
         ChatbotStyleDetailsSchema
     );
-    console.log(["=========response"], response);
-    return response;
 };
 
 export type ProfileOptions = FetchOptionsWithoutResource;

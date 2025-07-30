@@ -44,10 +44,10 @@ const ChatPage = () => {
             </div>
             <div
                 className={
-                    "bg-primary-50 relative flex-1 overflow-y-scroll px-4"
+                    "bg-primary-50 relative flex h-full flex-1 flex-col justify-end overflow-y-scroll px-4"
                 }
             >
-                <div className={"flex h-full flex-col overflow-hidden"}>
+                <div className={"flex h-fit max-h-full overflow-hidden"}>
                     <div
                         ref={messagesContainerRef}
                         className={
