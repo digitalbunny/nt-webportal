@@ -3,7 +3,7 @@ import {
     type PlanResponse,
     TabEnum,
     TabOptions,
-} from "~/routes/dashboard/home/buy-messages/common";
+} from "~/routes/dashboard/buy-messages/common";
 import {
     useNavigationState,
     useSearchParamsState,
@@ -11,16 +11,16 @@ import {
 } from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
-import Disclaimer from "~/routes/dashboard/home/buy-messages/index/disclaimer";
-import InputWithOptions from "~/routes/dashboard/home/buy-messages/index/input-with-options";
+import Disclaimer from "~/routes/dashboard/buy-messages/index/disclaimer";
+import InputWithOptions from "~/routes/dashboard/buy-messages/index/input-with-options";
 import { parseSearchParams } from "r3-utils/utils";
-import PaymentMethod from "~/routes/dashboard/home/buy-messages/index/payment-method";
-import PaymentPlan from "~/routes/dashboard/home/buy-messages/index/payment-plan";
+import PaymentMethod from "~/routes/dashboard/buy-messages/index/payment-method";
+import PaymentPlan from "~/routes/dashboard/buy-messages/index/payment-plan";
 import { QuestionCircleIcon } from "~/components/icons";
 import { SlideOver } from "~/components/slider-over/slide-over";
-import { useBuyMessages } from "~/routes/dashboard/home/buy-messages/use-buy-messages";
+import { useBuyMessages } from "~/routes/dashboard/buy-messages/use-buy-messages";
 import { useEffect } from "react";
-import { usePaymentRequest } from "~/routes/dashboard/home/buy-messages/pay";
+import { usePaymentRequest } from "~/routes/dashboard/buy-messages/pay";
 import useRouteModal from "~/hooks/useRouteModal";
 
 export const action = async ({ request }: ActionFunctionArgs) => {

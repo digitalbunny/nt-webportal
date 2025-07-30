@@ -9,7 +9,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const GroupFormSchema = z.object({
-    description: NoneEmptyStringSchema("description"),
+    description: z
+        .string()
+        .min(1, { message: "Description field should not be empty" }),
     name: NoneEmptyStringSchema("name").max(40),
 });
 

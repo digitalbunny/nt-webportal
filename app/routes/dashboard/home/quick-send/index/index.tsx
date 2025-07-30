@@ -118,7 +118,7 @@ const QuickSend = () => {
     };
 
     const onSubmit = (values: TypeQuickSendForm) => {
-        setIsSingleSendMode(!isMultipleTab);
+        setIsSingleSendMode(false);
         if (excelFile == undefined && recipients == "") {
             setError("recipients", {
                 message: `receipients must be provided either by 

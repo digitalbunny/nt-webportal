@@ -76,7 +76,7 @@ const ContactGroups = () => {
 
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                <Pagination totalCount={totalRecords} pageSize={5} />
             </Card>
         </div>
     );

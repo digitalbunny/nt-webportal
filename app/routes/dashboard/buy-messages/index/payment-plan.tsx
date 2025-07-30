@@ -2,8 +2,8 @@ import {
     calculateTotal,
     calculateVAT,
     VAT_RATE,
-} from "~/routes/dashboard/home/buy-messages/common";
-import { PaymentPlanLoader } from "~/routes/dashboard/home/buy-messages/index/loading-elements";
+} from "~/routes/dashboard/buy-messages/common";
+import { PaymentPlanLoader } from "~/routes/dashboard/buy-messages/index/loading-elements";
 
 type PaymentPlanProps = {
     amount: number;

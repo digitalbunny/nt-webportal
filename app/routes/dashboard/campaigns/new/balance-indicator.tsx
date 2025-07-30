@@ -1,13 +1,20 @@
-import { CheckIcon, ExclamationTriangleIcon } from "~/components/icons";
+import {
+    CheckIcon,
+    ExclamationTriangleIcon,
+    RefreshIcon,
+} from "~/components/icons";
 import { type ReactNode, useEffect, useState } from "react";
 import { cn } from "~/utils/cn";
-import Hide from "~/components/hide";
 import MessageBox from "~/components/message-box";
 import type { MessageBoxIntent } from "~/components/message-box/type";
+
+import BasicButton from "~/components/buttons/basic-button";
 
 type BalanceIndicatorProps = {
     balance?: number;
     totalMessages: number;
+    onRefresh?: () => void;
+    isRefreshing?: boolean;
 };
 
 type Theme = {
@@ -17,15 +24,18 @@ type Theme = {
 };
 
 const BalanceIndicator = ({
-    balance = 0,
+    balance,
     totalMessages,
+    onRefresh,
+    isRefreshing = false,
 }: BalanceIndicatorProps) => {
     const [theme, setTheme] = useState<Theme>();
 
-    const difference = balance - totalMessages;
-    const hasLowMessages = difference < 5;
+    const isLoading = balance === undefined && !isRefreshing;
+    const currentBalance = balance ?? 0;
+    const hasLowMessages = totalMessages > currentBalance;
 
-    function setThemeContent() {
+    useEffect(() => {
         if (hasLowMessages) {
             setTheme({
                 className: "bg-red-500",
@@ -44,52 +54,77 @@ const BalanceIndicator = ({
                 intent: "info",
             });
         }
-    }
-
-    useEffect(() => {
-        setThemeContent();
-    }, [balance, totalMessages]);
+    }, [hasLowMessages]);
 
     return (
-        <Hide condition={theme == undefined}>
-            <MessageBox
-                intent={theme?.intent ?? "default"}
-                className="space-y-2 rounded-lg"
-            >
-                <MessageBox.Header
-                    title={
-                        hasLowMessages
-                            ? "Low message balance"
-                            : "Your good to go"
-                    }
-                    leading={
+        <MessageBox
+            intent={theme?.intent ?? "info"}
+            className="relative space-y-2 rounded-lg"
+        >
+            {onRefresh && (
+                <div className="absolute top-3 right-3">
+                    <BasicButton
+                        type="button"
+                        intent="ghost"
+                        onClick={onRefresh}
+                        loading={isRefreshing}
+                        className="rounded-md border-0 p-1.5 hover:border-0 hover:bg-gray-100 focus:ring-0"
+                        title="Refresh balance"
+                    >
+                        <RefreshIcon
+                            className={cn(
+                                "size-4 text-gray-600",
+                                isRefreshing && "animate-spin"
+                            )}
+                        />
+                    </BasicButton>
+                </div>
+            )}
+
+            <MessageBox.Header
+                title={
+                    isLoading
+                        ? "Loading balance..."
+                        : hasLowMessages
+                          ? "Low message balance"
+                          : "You're good to go"
+                }
+                leading={
+                    !isLoading &&
+                    theme && (
                         <div
                             className={cn(
                                 "rounded p-1 text-white",
-                                theme?.className
+                                theme.className
                             )}
                         >
-                            {theme?.icon}
+                            {theme.icon}
                         </div>
-                    }
-                />
-                <MessageBox.Content className="space-y-1">
-                    <p>
-                        You need {totalMessages} messages, and you have{" "}
-                        {balance} available.
-                    </p>
-
-                    {hasLowMessages ? (
+                    )
+                }
+            />
+            <MessageBox.Content className="space-y-1">
+                {isLoading ? (
+                    <p>Fetching your message balance...</p>
+                ) : (
+                    <>
                         <p>
-                            Please consider to top up your messages to ensure
-                            successful delivery
+                            You need {totalMessages} messages, and you have{" "}
+                            {currentBalance} available.
                         </p>
-                    ) : (
-                        <p>You&rsquo;re all set to launch your campaign.</p>
-                    )}
-                </MessageBox.Content>
-            </MessageBox>
-        </Hide>
+
+                        {hasLowMessages ? (
+                            <p>
+                                Please consider to top up your messages to
+                                ensure successful delivery
+                            </p>
+                        ) : (
+                            <p>You&apos;re all set to launch your campaign.</p>
+                        )}
+                    </>
+                )}
+            </MessageBox.Content>
+        </MessageBox>
     );
 };
 

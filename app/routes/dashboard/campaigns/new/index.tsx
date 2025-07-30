@@ -1,10 +1,7 @@
-import { type ActionFunctionArgs, Outlet } from "react-router";
+import { type ActionFunctionArgs, Outlet, useRevalidator } from "react-router";
 import DataList, { type DataListItemProps } from "~/components/data-list";
-import {
-    FileUploadIcon,
-    StickyNoteIcon,
-    UserGroupIcon,
-} from "~/components/icons";
+import { StickyNoteIcon } from "~/components/icons";
+
 import { type QueryTabPanel, QueryTabs } from "~/components/tabs/query-tabs";
 import useManageCampaignForm, {
     CampaignScheduleEnum,
@@ -24,6 +21,8 @@ import Simulator from "~/routes/dashboard/campaigns/new/mobile-simulator";
 import { useGetBalance } from "~/routes/dashboard/campaigns/resources/balances";
 import { useGetContactGroups } from "~/routes/dashboard/contacts/groups/resources";
 import { useGetSenderIdList } from "~/routes/dashboard/sender-ids/resources";
+
+import { StackedCoinsIcon } from "~/components/icons";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
@@ -56,6 +55,7 @@ const ComposeCampaign = () => {
     const { senderIds } = useGetSenderIdList();
     const { groups } = useGetContactGroups();
     const { balance } = useGetBalance();
+    const revalidator = useRevalidator();
     const {
         handleSubmit,
         fields,
@@ -67,12 +67,23 @@ const ComposeCampaign = () => {
         sms,
         inputMessageCount,
         totalMessages,
+        watch,
     } = useManageCampaignForm({
         groups: groups?.data ?? [],
         senderIds: senderIds?.data ?? [],
     });
 
+    const selectedSenderId = watch("sender_id");
+
+    const isTaarifaSelected =
+        senderIds?.data?.find((s) => s.id === Number(selectedSenderId))
+            ?.name === "TAARIFA";
+
     const hasLowMessages = totalMessages > (balance?.data.balance ?? 0);
+
+    const handleRefreshBalance = () => {
+        revalidator.revalidate();
+    };
 
     const campaignDetails: DataListItemProps[] = [
         {
@@ -114,35 +125,41 @@ const ComposeCampaign = () => {
                             </div>
 
                             <div className="space-y-6">
-                                {renderFormField(fields[0])}
+                                <div className="space-y-2">
+                                    {renderFormField(fields[0])}
+                                    <p className="text-xs text-gray-500">
+                                        Give your campaign a memorable name to
+                                        easily identify it later
+                                    </p>
+                                </div>
 
                                 <div className="space-y-2.5">
                                     {renderFormField(fields[1])}
-                                    <div className="flex gap-4">
-                                        <LinkButton
-                                            href="import-contacts"
-                                            intent="ghost"
-                                            leftIcon={
-                                                <FileUploadIcon className="size-4" />
-                                            }
-                                            className="hover:text-secondary-600 rounded-sm border-0 p-0 font-medium hover:bg-transparent"
-                                        >
-                                            Quick Upload Contacts
-                                        </LinkButton>
-                                        <LinkButton
-                                            href="add-group"
-                                            intent="ghost"
-                                            leftIcon={
-                                                <UserGroupIcon className="size-4" />
-                                            }
-                                            className="hover:text-secondary-600 rounded-sm border-0 p-0 font-medium hover:bg-transparent"
-                                        >
-                                            Add Group
-                                        </LinkButton>
-                                    </div>
                                 </div>
 
-                                {renderFormField(fields[2])}
+                                <div className="space-y-2">
+                                    {renderFormField(fields[2])}
+
+                                    {isTaarifaSelected && (
+                                        <div className="rounded-lg border border-green-200 bg-green-50 p-3">
+                                            <p className="text-sm text-green-800">
+                                                <strong>Note:</strong> TAARIFA
+                                                is for testing purposes only. To
+                                                send actual messages, please{" "}
+                                                <LinkButton
+                                                    href="/dashboard/buy-messages"
+                                                    intent="ghost"
+                                                    rightIcon={
+                                                        <StackedCoinsIcon className="size-4" />
+                                                    }
+                                                    className="rounded-sm border-0 p-0 font-medium hover:bg-transparent hover:text-amber-600"
+                                                >
+                                                    buy messages
+                                                </LinkButton>
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
 
                                 <div className="space-y-2.5">
                                     {renderFormField(fields[3])}
@@ -200,6 +217,27 @@ const ComposeCampaign = () => {
                                 </div>
                             </QueryTabs>
                         </Card>
+
+                        <div className="flex justify-start gap-4">
+                            <BasicButton
+                                type="submit"
+                                intent="primary"
+                                loading={isSubmitting}
+                                className="w-full md:w-1/2"
+                                disabled={hasLowMessages}
+                            >
+                                Send
+                            </BasicButton>
+                            {/* Enabled in the future when API is ready */}
+                            {/* <BasicButton
+                                type="button"
+                                intent="ghost"
+                                loading={isSubmitting}
+                                className="w-full md:w-1/2 bg-gray-200 border-gray-200 text-gray-600"
+                            >
+                                Save as draft
+                            </BasicButton> */}
+                        </div>
                     </div>
                 </section>
 
@@ -225,30 +263,11 @@ const ComposeCampaign = () => {
                         </MessageBox>
 
                         <BalanceIndicator
-                            balance={balance?.data.balance}
+                            balance={balance?.data?.balance}
                             totalMessages={totalMessages}
+                            onRefresh={handleRefreshBalance} // Make sure this is passed
+                            isRefreshing={revalidator.state === "loading"}
                         />
-
-                        <div className="flex justify-end gap-4">
-                            {/* Enabled in the future when API is ready */}
-                            {/* <BasicButton
-                                type="button"
-                                intent="ghost"
-                                loading={isSubmitting}
-                                className="w-full md:w-1/2 bg-gray-200 border-gray-200 text-gray-600"
-                            >
-                                Save as draft
-                            </BasicButton> */}
-                            <BasicButton
-                                type="submit"
-                                intent="primary"
-                                loading={isSubmitting}
-                                className="w-full md:w-1/2"
-                                disabled={hasLowMessages}
-                            >
-                                Send
-                            </BasicButton>
-                        </div>
                     </div>
                 </section>
             </form>

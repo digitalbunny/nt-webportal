@@ -5,12 +5,25 @@ import {
     userMenu,
 } from "~/routes/dashboard/layouts/side-menu-list";
 import { AccessControl } from "r3-utils/access-control";
-import { Link } from "react-router";
+
+import { Link, useLocation } from "react-router";
 import LinkButton from "~/components/buttons/link-button";
 import MenuBlock from "~/routes/dashboard/layouts/menu/menu-block";
 import NavMenu from "~/routes/dashboard/layouts/menu/nav-menu";
 
 const Sidebar = () => {
+    const location = useLocation();
+
+    const getNavMenuClassName = (menuLink: string) => {
+        const isActive =
+            location.pathname === menuLink ||
+            location.pathname.startsWith(menuLink + "/");
+
+        return isActive
+            ? "transition-all duration-200"
+            : "hover:bg-white/10 hover:translate-x-1 transition-all duration-200";
+    };
+
     return (
         <aside className="bg-primary-950 flex h-screen flex-col justify-between overflow-y-scroll pb-8 md:w-1/5 xl:w-72">
             <div className="space-y-12">
@@ -21,7 +34,7 @@ const Sidebar = () => {
                     <LinkButton
                         href="/dashboard/home/quick-send"
                         intent={"ghost"}
-                        className="w-full border-white bg-transparent py-3 text-white hover:bg-transparent"
+                        className="w-full border-white bg-transparent py-3 text-white transition-colors duration-200 hover:border-white/20 hover:bg-white/10"
                         leftIcon={<PencilEditIcon className="size-4" />}
                     >
                         Quick Send
@@ -38,6 +51,7 @@ const Sidebar = () => {
                                     {...menu}
                                     key={index}
                                     intent={"primary"}
+                                    className={getNavMenuClassName(menu.link)}
                                 />
                             ))}
                         </div>
@@ -47,7 +61,11 @@ const Sidebar = () => {
                         <MenuBlock.Header text="Developer" />
                         <div className="space-y-2 pl-6">
                             {developerMenu.slice(0, 1).map((menu, index) => (
-                                <NavMenu {...menu} key={index} />
+                                <NavMenu
+                                    {...menu}
+                                    key={index}
+                                    className={getNavMenuClassName(menu.link)}
+                                />
                             ))}
                         </div>
                     </MenuBlock>
@@ -56,7 +74,11 @@ const Sidebar = () => {
                         <MenuBlock.Header text="Help Center" />
                         <div className="space-y-2 pl-6">
                             {helpMenu.map((menu, index) => (
-                                <NavMenu {...menu} key={index} />
+                                <NavMenu
+                                    {...menu}
+                                    key={index}
+                                    className={getNavMenuClassName(menu.link)}
+                                />
                             ))}
                         </div>
                     </MenuBlock>
@@ -70,7 +92,7 @@ const Sidebar = () => {
                     >
                         <Link
                             to="/admin"
-                            className="bg-secondary-400 text-primary-950 flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs"
+                            className="bg-secondary-400 text-primary-950 hover:bg-secondary-300 flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs transition-all duration-200 hover:scale-105 hover:shadow-lg"
                         >
                             <AiUserIcon className="size-4" />
                             <span>Notify HQ</span>

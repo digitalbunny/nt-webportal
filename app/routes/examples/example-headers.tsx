@@ -13,7 +13,7 @@ const ExampleHeaders = () => {
                 title="Contact Groups"
                 description="Manage created groups and view the contact"
             >
-                <BasicButton intent={"ghost"}>Creat Group</BasicButton>
+                <BasicButton intent={"ghost"}>Create Group</BasicButton>
             </PageHeader>
         </div>
     );

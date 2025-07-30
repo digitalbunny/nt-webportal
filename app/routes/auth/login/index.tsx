@@ -18,7 +18,8 @@ import { ModalFormError } from "~/components/modal/modal-form-error";
 import renderFormField from "~/utils/render-form-field";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
-    return await handleLogin(request);
+    const response = await handleLogin(request);
+    return response;
 };
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {

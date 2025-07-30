@@ -3,7 +3,7 @@ import {
     MessageOptions,
     PaymentOptionsEnum,
     TabEnum,
-} from "~/routes/dashboard/home/buy-messages/common";
+} from "~/routes/dashboard/buy-messages/common";
 import {
     createContext,
     type Dispatch,

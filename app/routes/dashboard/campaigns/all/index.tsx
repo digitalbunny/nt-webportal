@@ -72,7 +72,7 @@ const AllCampaings = () => {
             <Outlet />
 
             <CampaignHeader
-                title="All Campaings"
+                title="All Campaigns"
                 description="Manage all campaigns and view report"
             />
 

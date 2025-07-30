@@ -135,7 +135,7 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
     }));
 
     const groupsOptions = groups.map((el) => ({
-        label: el.name,
+        label: `${el.name} (${el.contacts_count} contacts)`,
         selected: false,
         value: el.id,
     }));
@@ -155,7 +155,7 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
             hasError: !!errors.name?.message,
             label: "Campaign Name",
             name: "name",
-            placeholder: "e.g. VIP Members",
+            placeholder: "e.g. Black Frday",
             register,
             type: "text",
         },
@@ -302,5 +302,6 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         sms,
         startDate,
         totalMessages,
+        watch,
     };
 }

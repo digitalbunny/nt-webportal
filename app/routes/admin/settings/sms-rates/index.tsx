@@ -61,7 +61,7 @@ function SmsRates() {
                     href="/admin/settings/sms-rates/new"
                     intent={"primary"}
                 >
-                    Creat Rates
+                    Create Rates
                 </LinkButton>
             </PageHeader>
 

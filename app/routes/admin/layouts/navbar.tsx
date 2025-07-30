@@ -39,7 +39,7 @@ const Navbar = ({ user }: Props) => {
                     intent={"ghost"}
                     leftIcon={<StackedCoinsIcon className="size-4" />}
                 >
-                    Buy more messages
+                    Buy More Messages
                 </LinkButton>
 
                 <LinkButton href="" intent={"ghost"} className="border-0 p-1">

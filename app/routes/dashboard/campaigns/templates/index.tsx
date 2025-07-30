@@ -3,12 +3,12 @@ import {
     type TypeTemplate,
     useGetTemplates,
 } from "~/routes/dashboard/campaigns/templates/resources";
+import CampaignHeader from "~/routes/dashboard/campaigns/campaign-header";
 import Card from "~/components/card";
 import { FolderSearchIcon } from "~/components/icons";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
-import PageHeader from "~/components/page-header";
 import SearchBox from "~/components/search-box";
 import TemplateListItem from "~/routes/dashboard/campaigns/templates/template-list-item";
 import TemplateLoader from "~/routes/dashboard/campaigns/templates/loading-elements";
@@ -42,10 +42,12 @@ const Templates = () => {
         <div className="space-y-8">
             <Outlet />
 
-            <PageHeader
-                title={"All Templates"}
-                description={"Manage reusable message templates"}
-            ></PageHeader>
+            <CampaignHeader
+                title="All Templates"
+                description="Manage reusable message templates"
+                buttonText="Create Template"
+                buttonHref="/dashboard/campaigns/templates/new"
+            />
 
             <Card className="space-y-4">
                 <div className="flex flex-wrap justify-between gap-4 px-5">
@@ -61,7 +63,10 @@ const Templates = () => {
                     >
                         <Table.Body>
                             {(template) => (
-                                <TemplateListItem template={template} />
+                                <TemplateListItem
+                                    template={template}
+                                    key={template.id}
+                                />
                             )}
                         </Table.Body>
                     </InsureData>

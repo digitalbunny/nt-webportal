@@ -55,7 +55,7 @@ const DataList = ({
                     >
                         <span
                             className={cn(
-                                "text-gray-500 dark:text-gray-300",
+                                "text-gray-500 dark:text-black",
                                 horizontal
                                     ? `min-w-[${horizontalLabelWidth}] text-left`
                                     : "block",
@@ -66,7 +66,7 @@ const DataList = ({
                         </span>
                         <div
                             className={cn(
-                                "font-semibold break-words text-gray-800 dark:text-white",
+                                "font-semibold break-words text-gray-800 dark:text-black",
                                 itemValueClassName
                             )}
                         >

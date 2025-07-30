@@ -1,7 +1,7 @@
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { type ActionFunctionArgs } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
-import type { PaymentPayload } from "~/routes/dashboard/home/buy-messages/common";
+import type { PaymentPayload } from "~/routes/dashboard/buy-messages/common";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);

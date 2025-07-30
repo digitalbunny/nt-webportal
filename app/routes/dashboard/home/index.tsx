@@ -3,7 +3,8 @@ import ActionCard from "~/components/cards/action-card";
 import Card from "~/components/card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import LinkButton from "~/components/buttons/link-button";
-import { Outlet } from "react-router";
+
+import { Link, Outlet } from "react-router";
 import Overview from "~/routes/dashboard/home/overview";
 
 const DashboardHome = () => {
@@ -67,20 +68,22 @@ const DashboardHome = () => {
                     </h5>
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
                         {quickActions.map((el, index) => (
-                            <ActionCard
-                                title={el.title}
-                                description={el.description}
-                                icon={el.icon}
+                            <Link
+                                to={el.href}
                                 key={index}
+                                className="block transition-transform hover:scale-[1.02] hover:no-underline"
                             >
-                                <LinkButton
-                                    href={el.href}
-                                    intent="ghost"
-                                    className="border-0 p-0 font-medium text-gray-500 hover:bg-transparent"
+                                <ActionCard
+                                    title={el.title}
+                                    description={el.description}
+                                    icon={el.icon}
+                                    className="h-full cursor-pointer transition-shadow hover:shadow-lg"
                                 >
-                                    {el.label}
-                                </LinkButton>
-                            </ActionCard>
+                                    <span className="font-medium text-gray-500 hover:text-gray-700">
+                                        {el.label}
+                                    </span>
+                                </ActionCard>
+                            </Link>
                         ))}
                     </div>
                 </section>

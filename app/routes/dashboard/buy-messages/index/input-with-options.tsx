@@ -1,7 +1,7 @@
 import BasicButton from "~/components/buttons/basic-button";
 import { cn } from "~/utils";
 import { RingSpinnerIcon } from "~/components/icons";
-import { useBuyMessages } from "~/routes/dashboard/home/buy-messages/use-buy-messages";
+import { useBuyMessages } from "~/routes/dashboard/buy-messages/use-buy-messages";
 
 type InputWithOptionsProps = {
     isSubmitting: boolean;

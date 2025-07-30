@@ -6,7 +6,11 @@ import { useEmptyState } from "~/hooks/useEmptyState";
 import { useGetTemplates } from "~/routes/dashboard/templates/resources";
 import { useNavigate } from "react-router";
 
-const UserTemplates = () => {
+interface UserTemplatesProps {
+    maxItems?: number;
+}
+
+const UserTemplates = ({ maxItems }: UserTemplatesProps) => {
     const navigate = useNavigate();
     const { data: templates, isLoading } = useGetTemplates();
 
@@ -19,13 +23,17 @@ const UserTemplates = () => {
         shouldShow: !isLoading && templates?.data.length == 0,
     });
 
+    const displayTemplates = maxItems
+        ? templates?.data.slice(0, maxItems)
+        : templates?.data;
+
     return (
         <div>
             <EmptyState />
 
             <div className="divide-y divide-gray-300">
                 <InsureData
-                    data={templates?.data}
+                    data={displayTemplates}
                     loading={isLoading}
                     loadingElement={<TemplateLoader />}
                 >
@@ -57,12 +65,6 @@ const UserTemplates = () => {
                                             }
                                         >
                                             Use this template
-                                        </BasicButton>
-                                        <BasicButton
-                                            intent="ghost"
-                                            className="border-none bg-transparent p-0 text-xs"
-                                        >
-                                            Preview
                                         </BasicButton>
                                     </div>
                                 </div>

@@ -7,6 +7,7 @@ import type { QuickSendActionResponse } from "~/routes/dashboard/home/quick-send
 import { useApproveQuickSend } from "~/routes/dashboard/home/quick-send/approve";
 import { useDisapproveQuickSend } from "~/routes/dashboard/home/quick-send/disapprove";
 import { useNavigationState } from "r3-utils/hooks";
+import { useOutletContext } from "react-router";
 
 export type QuickSendConfirmCardProps = {
     data: QuickSendActionResponse;
@@ -17,11 +18,10 @@ const QuickSendConfirmCard = ({
     data,
     isSingleSend = false,
 }: QuickSendConfirmCardProps) => {
-    const { isSubmitting } = useNavigationState();
-
+    const { isLoading, isSubmitting } = useNavigationState();
     const { approve } = useApproveQuickSend();
     const { disapprove } = useDisapproveQuickSend();
-
+    const { onClose } = useOutletContext<{ onClose: () => void }>();
     const messageIds = data.smses.map((sms) => sms.id);
 
     const handleApproval = async () => approve(messageIds);
@@ -64,6 +64,15 @@ const QuickSendConfirmCard = ({
                     valueClassName="text-sm font-normal"
                     className="space-y-5"
                 />
+                <BasicButton
+                    type="reset"
+                    intent="ghost"
+                    className="w-1/3"
+                    onClick={onClose}
+                    loading={isLoading}
+                >
+                    Cancel
+                </BasicButton>
             </Card>
 
             {/* Only show buttons for multiple send */}

@@ -5,17 +5,26 @@ import { PlusIcon } from "~/components/icons";
 type CampaignHeaderProps = {
     title: string;
     description: string;
+    buttonText?: string;
+    buttonHref?: string;
 };
 
 const CampaignHeader = (props: CampaignHeaderProps) => {
+    const {
+        title,
+        description,
+        buttonText = "Create Campaign",
+        buttonHref = "/dashboard/campaigns/new",
+    } = props;
+
     return (
-        <PageHeader title={props.title} description={props.description}>
+        <PageHeader title={title} description={description}>
             <LinkButton
-                href={"/dashboard/campaigns/new"}
+                href={buttonHref}
                 intent={"primary"}
                 leftIcon={<PlusIcon className="size-4" />}
             >
-                Create Campaign
+                {buttonText}
             </LinkButton>
         </PageHeader>
     );

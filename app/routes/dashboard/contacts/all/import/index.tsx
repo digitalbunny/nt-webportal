@@ -74,7 +74,7 @@ const ContactImportForm = () => {
 
                 <Modal.Content className="space-y-5">
                     <ModalFormError />
-                    <div className={"flex flex-col space-y-4"}>
+                    <div className="flex flex-col space-y-4">
                         <DragAndDropFileInput
                             accept=".csv, .xls, .xlsx"
                             placeholder={"Accepted file types: XLS or XLSX"}
@@ -94,9 +94,24 @@ const ContactImportForm = () => {
                             </Link>
                         </div>
 
-                        {fields.map((field, index) => (
-                            <div key={index}>{renderFormField(field)}</div>
-                        ))}
+                        {groups?.data && groups.data.length > 0 ? (
+                            fields.map((field, index) => (
+                                <div key={index}>{renderFormField(field)}</div>
+                            ))
+                        ) : (
+                            <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                                <p className="text-center text-sm text-gray-700">
+                                    No groups available. Please{" "}
+                                    <Link
+                                        to="/dashboard/contacts/groups/new"
+                                        className="font-medium text-blue-600 underline hover:text-blue-800"
+                                    >
+                                        create a group
+                                    </Link>{" "}
+                                    first to organize your contacts.
+                                </p>
+                            </div>
+                        )}
                     </div>
                 </Modal.Content>
                 <Modal.Footer

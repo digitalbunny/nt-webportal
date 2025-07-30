@@ -24,6 +24,8 @@ export const handleLogin = async (request: Request) => {
         "/create-token"
     );
 
+    console.log("Login response", response);
+
     if (response.success) {
         const validatedResponse = validateApiResponse<AuthUserType>(
             response.data,

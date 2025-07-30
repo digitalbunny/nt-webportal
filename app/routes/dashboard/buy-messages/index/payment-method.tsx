@@ -2,8 +2,8 @@ import Card from "~/components/card";
 import { CustomPhoneInput } from "~/components/form-controls/input-fields/phone-input";
 import DataList from "~/components/data-list";
 import type { DataListItemProps } from "~/components/data-list";
-import { PaymentOptions } from "~/routes/dashboard/home/buy-messages/common";
-import { useBuyMessages } from "~/routes/dashboard/home/buy-messages/use-buy-messages";
+import { PaymentOptions } from "~/routes/dashboard/buy-messages/common";
+import { useBuyMessages } from "~/routes/dashboard/buy-messages/use-buy-messages";
 import { useForm } from "react-hook-form";
 
 const PaymentMethod = () => {

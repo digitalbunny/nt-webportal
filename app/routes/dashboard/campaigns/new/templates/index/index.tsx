@@ -1,5 +1,4 @@
 import { Fragment, useEffect } from "react";
-import { type QueryTabPanel, QueryTabs } from "~/components/tabs/query-tabs";
 import useManageTemplateForm, {
     type TypeTemplateForm,
 } from "~/routes/dashboard/templates/new/manage-template-form";
@@ -17,31 +16,22 @@ import renderFormField from "~/utils/render-form-field";
 import SearchBox from "~/components/search-box";
 import UserTemplates from "~/routes/dashboard/campaigns/new/templates/user-templates";
 
+import { useNavigate } from "react-router";
+
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post("/templates/create", {
-        onSuccessRedirectUrl:
-            "/dashboard/campaigns/new/templates?tap=templates",
+        onSuccessRedirectUrl: "/dashboard/campaigns/new/templates",
         successMessage: "Successfully created a message template",
     });
 };
-
-const templateTabs: QueryTabPanel[] = [
-    {
-        id: "templates",
-        name: "My Templates",
-    },
-    {
-        id: "library",
-        name: "Template Library",
-    },
-];
 
 export type TempState = "form" | "list";
 
 const Templates = () => {
     const submit = useSubmitData();
+    const navigate = useNavigate();
 
     const { isSubmitting } = useNavigationState();
     const [searchParam, setSearchParam] = useSearchParamsState<{
@@ -65,15 +55,17 @@ const Templates = () => {
     }, [isSubmitting]);
 
     return (
-        <QueryTabs tabs={templateTabs}>
-            <div className="space-y-6">
-                <section className="flex items-center justify-between gap-4">
-                    <BasicButton intent="primary" onClick={changeTempState}>
-                        {isFormVisible ? "Back to Templates" : "New Template"}
+        <div className="space-y-6">
+            {searchParam.temp == "form" ? (
+                <div className="space-y-4">
+                    <BasicButton
+                        intent="ghost"
+                        onClick={changeTempState}
+                        className="mb-4"
+                    >
+                        ← Back to Templates
                     </BasicButton>
-                </section>
 
-                {searchParam.temp == "form" ? (
                     <form
                         onSubmit={handleSubmit(onSubmit)}
                         className="space-y-4"
@@ -105,19 +97,34 @@ const Templates = () => {
                             </BasicButton>
                         </div>
                     </form>
-                ) : (
-                    <UserTemplates />
-                )}
-            </div>
-
-            <div className="space-y-6">
-                <div className="flex">
-                    <SearchBox />
                 </div>
+            ) : (
+                <>
+                    <div className="flex items-center justify-between gap-4">
+                        <SearchBox className="max-w-md" />
+                        <BasicButton intent="primary" onClick={changeTempState}>
+                            New Template
+                        </BasicButton>
+                    </div>
 
-                <UserTemplates />
-            </div>
-        </QueryTabs>
+                    <div className="space-y-4">
+                        <UserTemplates maxItems={3} />
+
+                        <div className="flex justify-center pt-4">
+                            <BasicButton
+                                intent="secondary"
+                                onClick={() =>
+                                    navigate("/dashboard/campaigns/templates")
+                                }
+                                className="w-full max-w-xs"
+                            >
+                                View all templates
+                            </BasicButton>
+                        </div>
+                    </div>
+                </>
+            )}
+        </div>
     );
 };
 
