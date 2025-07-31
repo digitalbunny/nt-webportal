@@ -77,7 +77,7 @@ const ComposeCampaign = () => {
 
     const isTaarifaSelected =
         senderIds?.data?.find((s) => s.id === Number(selectedSenderId))
-            ?.name === "TAARIFA";
+            ?.name === "PUNGUZO";
 
     const hasLowMessages = totalMessages > (balance?.data.balance ?? 0);
 
@@ -143,7 +143,7 @@ const ComposeCampaign = () => {
                                     {isTaarifaSelected && (
                                         <div className="rounded-lg border border-green-200 bg-green-50 p-3">
                                             <p className="text-sm text-green-800">
-                                                <strong>Note:</strong> TAARIFA
+                                                <strong>Note:</strong> PUNGUZO
                                                 is for testing purposes only. To
                                                 send actual messages, please{" "}
                                                 <LinkButton

@@ -62,7 +62,7 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
     useEffect(() => {
         const numericSenderId = Number(senderId);
         const selectedSender = senderIds.find((s) => s.id === numericSenderId);
-        if (selectedSender && selectedSender.name === "TAARIFA") {
+        if (selectedSender && selectedSender.name === "PUNGUZO") {
             setValue("sms", TAARIFA_MESSAGE);
             setIsSmsReadOnly(true);
         } else {

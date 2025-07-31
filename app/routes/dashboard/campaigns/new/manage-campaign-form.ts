@@ -117,7 +117,7 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
             (s) => s.id === numericSenderId
         );
 
-        if (selectedSenderId && selectedSenderId.name === "TAARIFA") {
+        if (selectedSenderId && selectedSenderId.name === "PUNGUZO") {
             setValue("template", TAARIFA_MESSAGE);
             setIsTemplateReadOnly(true);
         } else {
