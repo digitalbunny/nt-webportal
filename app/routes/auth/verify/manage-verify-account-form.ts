@@ -7,8 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const VerifyAccountFormSchema = z.object({
-    code: z.coerce.number({ message: "code must be a number" }),
     phone: NoneEmptyStringSchema("phone number"),
+    token: NoneEmptyStringSchema("otp"),
 });
 
 export type TypeVerifyAccountForm = z.infer<typeof VerifyAccountFormSchema>;
@@ -35,12 +35,11 @@ const useManageVerifyAccountForm = () => {
             type: "phone",
         },
         {
-            hasError: !!errors.code?.message,
+            hasError: !!errors.token?.message,
             label: "OTP",
-            name: "code",
+            name: "token",
             placeholder: "e.g. 123456",
             register,
-            type: "number",
         },
     ];
 

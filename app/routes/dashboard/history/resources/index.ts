@@ -25,7 +25,7 @@ export const MessageSchema = TimestampSchema.extend({
     refunded: z.coerce.number({ message: "refunded must be anumber" }),
     schedule: NoneEmptyStringSchema("schedule"),
     sender_id: NoneEmptyStringSchema("sender_id"),
-    status_id: SystemStatusSchema,
+    statusId: SystemStatusSchema,
 });
 
 export type TypeMessage = z.infer<typeof MessageSchema>;

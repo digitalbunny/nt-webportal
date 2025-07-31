@@ -18,9 +18,9 @@ import { useSearchParamsState } from "r3-utils/hooks";
 const columnHeaders: ColumnHeader[] = [
     { id: "name", label: "Name" },
     { id: "purpose", label: "Purpose" },
-    { id: "created_at", label: "Requested Date" },
+    { id: "createdAt", label: "Requested Date" },
     { id: "purpose", label: "Comment" },
-    { id: "status_id", label: "Status" },
+    { id: "statusId", label: "Status" },
     { id: "actions", label: "" },
 ];
 

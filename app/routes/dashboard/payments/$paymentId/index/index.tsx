@@ -35,7 +35,7 @@ const PaymentDetails = () => {
         },
         {
             label: "Transaction Date",
-            value: new Date(payment?.data.created_at ?? "").toDateString(),
+            value: new Date(payment?.data.createdAt ?? "").toDateString(),
         },
         {
             label: "Payment Method",

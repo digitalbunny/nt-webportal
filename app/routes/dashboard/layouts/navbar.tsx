@@ -34,7 +34,7 @@ const Navbar = ({ user }: Props) => {
         <div className="flex items-center justify-between gap-4 border-b border-gray-200 px-8 py-4">
             <header className="flex items-center gap-6">
                 <p className="font-medium xl:text-lg">
-                    Habari, {user.first_name} {user.last_name} &nbsp;👋🏾
+                    Habari, {user.firstName} {user.lastName} &nbsp;👋🏾
                 </p>
 
                 <div className="flex items-center gap-2">
@@ -76,8 +76,8 @@ const Navbar = ({ user }: Props) => {
                     menuItems={actionMenus}
                     trigger={
                         <Avatar
-                            name={`${user.first_name} ${user.last_name}`}
-                            url={user.avatar_url}
+                            name={`${user.firstName} ${user.lastName}`}
+                            url={user.avatarUrl}
                             size={32}
                             className="rounded-full"
                         />

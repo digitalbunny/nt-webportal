@@ -30,7 +30,7 @@ const ContactForm = () => {
     const onSubmit = (values: TypeContactForm) => {
         const contact = {
             email: values.email,
-            names: `${values.firstName} ${values.lastName}`,
+            names: `${values.roleId} ${values.lastName}`,
             number: values.phoneNumber,
         };
         submit(contact);

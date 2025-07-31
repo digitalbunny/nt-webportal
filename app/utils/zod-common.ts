@@ -44,7 +44,7 @@ export const ListSchema = <T extends z.ZodType>(
 };
 
 export const TimestampSchema = z.object({
-    created_at: z.string({
+    createdAt: z.string({
         message: "createdAt must be a valid date string",
     }),
     updated_at: z.string({

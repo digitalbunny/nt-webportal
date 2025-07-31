@@ -14,14 +14,14 @@ const AllSenderIdListItem = ({ senderId }: AllSenderIdListItemProps) => {
             <TableCell className="w-56">{senderId.name}</TableCell>
             <TableCell className="w-56">{senderId.purpose}</TableCell>
             <TableCell className="w-40">
-                {new Date(senderId.created_at).toLocaleDateString()}
+                {new Date(senderId.createdAt).toLocaleDateString()}
             </TableCell>
             <TableCell>
                 <Badge
-                    intent={senderId.status_id.intent}
+                    intent={senderId.statusId.intent}
                     className="rounded-xl py-1"
                 >
-                    {senderId.status_id.label}
+                    {senderId.statusId.label}
                 </Badge>
             </TableCell>
             <TableCell>

@@ -20,7 +20,7 @@ const GroupColumnItem = ({ group }: GroupItemProps) => {
             <TableCell>{group.name}</TableCell>
             <TableCell>{group.contacts_count}</TableCell>
             <TableCell className="w-72">{group.description}</TableCell>
-            <TableCell>{new Date(group.created_at).toDateString()}</TableCell>
+            <TableCell>{new Date(group.createdAt).toDateString()}</TableCell>
             <TableCell>
                 <div className="flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <IconButton

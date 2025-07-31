@@ -18,7 +18,7 @@ const columnHeaders: ColumnHeader[] = [
     { id: "user_id", label: "User/Company" },
     { id: "sender_id", label: "Requested Sender ID" },
     { id: "purpose", label: "Use Case" },
-    { id: "created_at", label: "Requested On" },
+    { id: "createdAt", label: "Requested On" },
     { id: "actions", label: "" },
 ];
 

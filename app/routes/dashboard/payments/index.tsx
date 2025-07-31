@@ -19,7 +19,7 @@ const columnHeaders: ColumnHeader[] = [
     { id: "quantity", label: "SMS Volume" },
     { id: "amount", label: "Amount Paid (TZS)" },
     { id: "status", label: "Status" },
-    { id: "created_at", label: "Created" },
+    { id: "createdAt", label: "Created" },
     { id: "actions", label: "" },
 ];
 

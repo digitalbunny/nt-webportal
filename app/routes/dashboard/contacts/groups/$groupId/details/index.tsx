@@ -38,7 +38,7 @@ const ContactGroupDetail = () => {
     const summaryInfo: Array<{ label: string; value: string }> = [
         {
             label: "Created Date",
-            value: new Date(group?.data.created_at ?? "").toLocaleDateString(),
+            value: new Date(group?.data.createdAt ?? "").toLocaleDateString(),
         },
         {
             label: "Total Contacts",

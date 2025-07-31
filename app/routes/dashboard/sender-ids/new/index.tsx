@@ -64,7 +64,7 @@ const NewSenderId = () => {
                     ))}
                     <AccessControl
                         attributes={{
-                            role_id: 1,
+                            roleId: 1,
                         }}
                     >
                         {fields.slice(2, 3).map((field, index) => (

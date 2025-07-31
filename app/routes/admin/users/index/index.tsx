@@ -22,10 +22,10 @@ import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "name", label: "Customer Name" },
-    { id: "role_id", label: "Type" },
+    { id: "roleId", label: "Type" },
     { id: "email", label: "Email Address" },
     { id: "phone", label: "Phone Number" },
-    { id: "status_id", label: "Status" },
+    { id: "statusId", label: "Status" },
     { id: "created", label: "Registered On" },
     { id: "actions", label: "" },
 ];

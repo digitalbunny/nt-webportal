@@ -15,8 +15,8 @@ const columnHeaders: ColumnHeader[] = [
     { id: "base_amount", label: "Amount" },
     { id: "vat_amount", label: "VAT" },
     { id: "amount", label: "Total" },
-    { id: "status_id", label: "Status" },
-    { id: "created_at", label: "Purchase Date" },
+    { id: "statusId", label: "Status" },
+    { id: "createdAt", label: "Purchase Date" },
     { id: "actions", label: "" },
 ];
 

@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const LoginFormSchema = z.object({
     password: NoneEmptyStringSchema("password"),
-    user_id: NoneEmptyStringSchema("username"),
+    phoneNumber: NoneEmptyStringSchema("phoneNumber"),
 });
 
 export type LoginFormType = z.infer<typeof LoginFormSchema>;
@@ -26,11 +26,11 @@ const useManageLoginForm = () => {
 
     const fields: FormField<LoginFormType>[] = [
         {
-            hasError: !!errors.user_id?.message,
+            hasError: !!errors.phoneNumber?.message,
             inputType: "textInput",
-            label: "Email or Phone number",
-            name: "user_id",
-            placeholder: "eg: email@example.com",
+            label: "Phone number",
+            name: "phoneNumber",
+            placeholder: "eg: 255743123456",
             register,
         },
         {

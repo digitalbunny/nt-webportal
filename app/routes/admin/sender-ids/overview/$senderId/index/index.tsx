@@ -17,7 +17,7 @@ const SenderIdOverviewDetails = () => {
     const { handleApprove, isApproving } = useApproveSenderId(Number(senderId));
     const { handleReject, isRejecting } = useRejectSenderId(Number(senderId));
 
-    const status = senderIdDetail?.status_id;
+    const status = senderIdDetail?.statusId;
 
     const basicDetails: DataListItemProps[] = [
         {
@@ -41,7 +41,7 @@ const SenderIdOverviewDetails = () => {
         },
         {
             label: "Requested At",
-            value: `${new Date(senderIdDetail?.created_at ?? "").toDateString()}`,
+            value: `${new Date(senderIdDetail?.createdAt ?? "").toDateString()}`,
         },
         {
             label: "Use Case",

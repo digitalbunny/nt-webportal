@@ -18,17 +18,17 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
     const { handleDelete } = useDeleteSenderId();
 
     const getComment = () => {
-        if (senderId.status_id.value == SystemStatusEnum.PENDING) {
+        if (senderId.statusId.value == SystemStatusEnum.PENDING) {
             return `Your Sender ID request is in process. 
             You'll be notified once it's ready.`;
-        } else if (senderId.status_id.value == SystemStatusEnum.REJECTED) {
+        } else if (senderId.statusId.value == SystemStatusEnum.REJECTED) {
             return "Sorry selected Sender ID has been rejected";
         }
         return "Sender ID approved";
     };
 
     const canShowActionDropdown =
-        (senderId.access === "public" && authUser?.role_id === 1) ||
+        (senderId.access === "public" && authUser?.roleId === 1) ||
         senderId.access === "private";
 
     return (
@@ -39,17 +39,17 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
             <TableCell className="w-56">{senderId.name}</TableCell>
             <TableCell className="w-56">{senderId.purpose}</TableCell>
             <TableCell className="w-40">
-                {new Date(senderId.created_at).toLocaleDateString()}
+                {new Date(senderId.createdAt).toLocaleDateString()}
             </TableCell>
             <TableCell>
                 <div className="line-clamp-2">{getComment()}</div>
             </TableCell>
             <TableCell>
                 <Badge
-                    intent={senderId.status_id.intent}
+                    intent={senderId.statusId.intent}
                     className="rounded-xl py-1"
                 >
-                    {senderId.status_id.label}
+                    {senderId.statusId.label}
                 </Badge>
             </TableCell>
             <TableCell>
@@ -59,7 +59,7 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
                             icon={<TrashIcon className={"size-4"} />}
                             onClick={() => handleDelete(Number(senderId.id))}
                         />
-                        {senderId.status_id.value ==
+                        {senderId.statusId.value ==
                             SystemStatusEnum.PENDING && (
                             <IconButton
                                 icon={<PencilEditIcon className={"size-4"} />}

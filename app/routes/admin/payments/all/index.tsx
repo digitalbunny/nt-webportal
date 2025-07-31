@@ -17,7 +17,7 @@ import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "reference", label: "Reference" },
-    { id: "created_at", label: "Created" },
+    { id: "createdAt", label: "Created" },
     { id: "quantity", label: "SMS Volume" },
     { id: "amount", label: "Amount Paid (TZS)" },
     { id: "status", label: "Status" },

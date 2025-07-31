@@ -12,7 +12,7 @@ export type UserBasicDetailsProps = {
 };
 
 const UserBasicDetails = ({ user }: UserBasicDetailsProps) => {
-    const userType = UserTypeMap[user.role_id as UserTypeEnum];
+    const userType = UserTypeMap[user.roleId as UserTypeEnum];
 
     const basicDetails: DataListItemProps[] = [
         {
@@ -28,7 +28,7 @@ const UserBasicDetails = ({ user }: UserBasicDetailsProps) => {
             value: (
                 <div className="flex items-center gap-2">
                     <CalendarIcon className="size-4" />
-                    <span>{new Date(user.created_at).toDateString()}</span>
+                    <span>{new Date(user.createdAt).toDateString()}</span>
                 </div>
             ),
         },
@@ -67,18 +67,18 @@ const UserBasicDetails = ({ user }: UserBasicDetailsProps) => {
             <div className="divide-y divide-gray-200">
                 <header className="flex flex-col items-center gap-4 py-5 text-sm text-gray-600">
                     <Avatar
-                        url={user?.avatar_url}
+                        url={user?.avatarUrl ?? ""}
                         size={80}
-                        name={`${user?.last_name} ${user?.last_name}`}
+                        name={`${user?.lastName} ${user?.lastName}`}
                     />
                     <div className="space-y-2 text-center">
                         <p>ID: {user.id}</p>
 
                         <Badge
-                            intent={user.status_id.intent}
+                            intent={user.statusId.intent}
                             className="px-2.5 py-1"
                         >
-                            {user.status_id.label}
+                            {user.statusId.label}
                         </Badge>
                         <p>Last login: 2 days ago</p>
                     </div>

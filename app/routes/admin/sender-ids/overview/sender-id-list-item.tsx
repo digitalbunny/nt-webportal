@@ -22,7 +22,7 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
             <TableCell>{senderId.name}</TableCell>
             <TableCell className="w-56">{senderId.purpose}</TableCell>
             <TableCell className="w-40">
-                {new Date(senderId.created_at).toLocaleDateString()}
+                {new Date(senderId.createdAt).toLocaleDateString()}
             </TableCell>
             <TableCell>
                 <BasicButton

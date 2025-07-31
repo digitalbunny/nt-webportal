@@ -10,9 +10,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const ContactFormSchema = z.object({
     email: NoneEmptyStringSchema("email").email(),
-    firstName: NoneEmptyStringSchema("first name"),
     lastName: NoneEmptyStringSchema("last name"),
     phoneNumber: NoneEmptyStringSchema("last name"),
+    roleId: NoneEmptyStringSchema("first name"),
 });
 
 export type TypeContactForm = z.infer<typeof ContactFormSchema>;
@@ -30,18 +30,18 @@ export default function useManageContactForm() {
     } = useForm<TypeContactForm>({
         defaultValues: activeContact && {
             email: activeContact.email,
-            firstName: activeContact.names.split(" ")[0],
             lastName: activeContact.names.split(" ")[1] ?? "",
             phoneNumber: activeContact.number,
+            roleId: activeContact.names.split(" ")[0],
         },
         resolver: zodResolver(ContactFormSchema),
     });
 
     const fields: FormField<TypeContactForm>[] = [
         {
-            hasError: !!errors.firstName?.message,
+            hasError: !!errors.roleId?.message,
             label: "First Name",
-            name: "firstName",
+            name: "roleId",
             placeholder: "e.g. Janeth",
             register,
             type: "text",

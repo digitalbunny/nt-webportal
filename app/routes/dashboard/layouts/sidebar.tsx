@@ -87,7 +87,7 @@ const Sidebar = () => {
                 <section className="px-8">
                     <AccessControl
                         attributes={{
-                            role_id: 1,
+                            roleId: 1,
                         }}
                     >
                         <Link

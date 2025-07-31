@@ -19,7 +19,7 @@ export const SenderIdSchema = TimestampSchema.extend({
     name: NoneEmptyStringSchema("name"),
     purpose: NoneEmptyStringSchema("purpose"),
     sample: NoneEmptyStringSchema("sample"),
-    status_id: SystemStatusSchema,
+    statusId: SystemStatusSchema,
     user_id: NoneEmptyStringSchema("sender_id"),
 });
 
@@ -41,7 +41,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 export type SenderIdOptions = QueryOptions & {
-    status_id?: number;
+    statusId?: number;
 };
 
 type useGetSenderIdOptions = SenderIdOptions & FetchOptionsWithoutResource;

@@ -11,7 +11,7 @@ const PaymentColumnItem = ({ payment }: PaymentColumnItemProps) => {
     return (
         <TableRow rowId={String(payment.id)}>
             <TableCell>{payment.reference}</TableCell>
-            <TableCell>{new Date(payment.created_at).toDateString()}</TableCell>
+            <TableCell>{new Date(payment.createdAt).toDateString()}</TableCell>
             <TableCell>{payment.quantity}</TableCell>
             <TableCell>{payment.amount.toLocaleString()}</TableCell>
             <TableCell>

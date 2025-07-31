@@ -26,7 +26,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         TokenRequirement.NOT_REQUIRED
     );
 
-    return await apiRequest.post("/sign-up", {
+    return await apiRequest.post("/auth/signup", {
         onSuccessRedirectUrl: "/auth/verify",
         successMessage: "Successfully created your account",
     });

@@ -34,7 +34,7 @@ export function useRejectSenderId(senderId: number) {
             submit(
                 {
                     sender_id: senderId,
-                    status_id: 6,
+                    statusId: 6,
                 },
                 {
                     action: `/admin/sender-ids/overview/reject`,

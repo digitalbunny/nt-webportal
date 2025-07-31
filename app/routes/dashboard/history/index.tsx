@@ -23,8 +23,8 @@ const columnHeaders: ColumnHeader[] = [
     { id: "recipient", label: "Receipient" },
     { id: "message", label: "Message" },
     { id: "credits", label: "Credit" },
-    { id: "status_id", label: "Status" },
-    { id: "created_at", label: "Created" },
+    { id: "statusId", label: "Status" },
+    { id: "createdAt", label: "Created" },
     { id: "actions", label: "" },
 ];
 

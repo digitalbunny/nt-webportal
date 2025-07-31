@@ -26,7 +26,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         TokenRequirement.NOT_REQUIRED
     );
 
-    return await apiRequest.patch("/verify-acc", {
+    return await apiRequest.post("/users/verify", {
         onSuccessRedirectUrl: "/auth/login",
         successMessage: "Successfully verified your account",
     });

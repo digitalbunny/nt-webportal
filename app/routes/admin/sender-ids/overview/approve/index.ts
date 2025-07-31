@@ -35,7 +35,7 @@ export function useApproveSenderId(senderId: number) {
             submit(
                 {
                     sender_id: senderId,
-                    status_id: 3,
+                    statusId: 3,
                 },
                 {
                     action: `/admin/sender-ids/overview/approve`,

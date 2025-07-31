@@ -9,10 +9,10 @@ import { z } from "zod";
 
 export const ContactOwner = z.object({
     email: NoneEmptyStringSchema("email").email(),
-    first_name: NoneEmptyStringSchema("first name"),
+    firstName: NoneEmptyStringSchema("first name"),
     gender: NoneEmptyStringSchema("gender"),
     id: z.coerce.number({ message: "id must be a number" }),
-    last_name: NoneEmptyStringSchema("last name"),
+    lastName: NoneEmptyStringSchema("last name"),
 });
 
 export const ContactGroupSchema = TimestampSchema.extend({

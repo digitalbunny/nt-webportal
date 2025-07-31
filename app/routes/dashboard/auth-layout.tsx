@@ -6,7 +6,7 @@ import type { UserType } from "~/api/auth/schemas";
 const generateUserAccessControlConfig = (authUser?: UserType) => {
     return {
         userAttributes: {
-            role_id: authUser?.role_id,
+            roleId: authUser?.roleId,
         },
         userPermissions: [],
         userRoles: [],

@@ -22,7 +22,7 @@ const PaymentColumnItem = ({ payment }: PaymentColumnItemProps) => {
                     {payment.status.label}
                 </Badge>
             </TableCell>
-            <TableCell>{new Date(payment.created_at).toDateString()}</TableCell>
+            <TableCell>{new Date(payment.createdAt).toDateString()}</TableCell>
             <TableCell>
                 <LinkButton
                     href={`${payment.id}`}

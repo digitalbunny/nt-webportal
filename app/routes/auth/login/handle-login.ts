@@ -21,12 +21,12 @@ export const handleLogin = async (request: Request) => {
     );
 
     const response = await apiRequest.post<LoginFormType, LoginResponse>(
-        "/create-token"
+        "/auth/login"
     );
 
     console.log("Login response", response);
 
-    if (response.success) {
+    if (response.message === "Success") {
         const validatedResponse = validateApiResponse<AuthUserType>(
             response.data,
             AuthUserSchema
@@ -39,10 +39,11 @@ export const handleLogin = async (request: Request) => {
         return auth.loginAndRedirect(
             {
                 ...validatedResponse.user,
-                token: response.data.token,
+                token: response.data.accessToken,
             },
             redirectTo
         );
     }
+
     return response;
 };

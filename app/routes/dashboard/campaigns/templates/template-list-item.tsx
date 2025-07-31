@@ -23,9 +23,7 @@ const TemplateListItem = ({ template }: TemplateListItemProps) => {
             <TableCell className="max-w-xs truncate">
                 {template.message}
             </TableCell>
-            <TableCell>
-                {new Date(template.created_at).toDateString()}
-            </TableCell>
+            <TableCell>{new Date(template.createdAt).toDateString()}</TableCell>
             <TableCell>
                 <div className="flex justify-end gap-2">
                     <IconButton

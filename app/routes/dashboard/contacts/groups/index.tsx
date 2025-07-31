@@ -21,7 +21,7 @@ const columnHeaders: ColumnHeader[] = [
     { id: "name", label: "Name" },
     { id: "contacts_count", label: "Contacts Count" },
     { id: "description", label: "Description" },
-    { id: "created_at", label: "Added Date" },
+    { id: "createdAt", label: "Added Date" },
     { id: "actions", label: "" },
 ];
 

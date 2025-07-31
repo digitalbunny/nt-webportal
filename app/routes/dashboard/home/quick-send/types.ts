@@ -7,7 +7,7 @@ export type TypeMessage = {
     credits: number;
     created_by: number;
     updated_at: string;
-    created_at: string;
+    createdAt: string;
     id: number;
 };
 
