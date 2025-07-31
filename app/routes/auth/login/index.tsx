@@ -62,6 +62,18 @@ const Login = () => {
                             {renderFormField(field)}
                         </Fragment>
                     ))}
+                    <div
+                        className={
+                            "text-secondary-600 flex w-full justify-end hover:underline"
+                        }
+                    >
+                        <Link
+                            to={"/auth/forgot-password"}
+                            className={"text-xs"}
+                        >
+                            Forgot Password?
+                        </Link>
+                    </div>
                 </div>
                 <ModalFormError />
                 <BasicButton
