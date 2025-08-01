@@ -1,4 +1,10 @@
-import { type ActionFunctionArgs, Link, type MetaFunction } from "react-router";
+import {
+    type ActionFunctionArgs,
+    Link,
+    type MetaFunction,
+    useActionData,
+    useNavigate,
+} from "react-router";
 import {
     ApiRequest,
     TokenRequirement,
@@ -18,17 +24,27 @@ import { GeneralErrorBoundary } from "~/components/error-boundary";
 import { ModalFormError } from "~/components/modal/modal-form-error";
 import renderFormField from "~/utils/render-form-field";
 
+interface VerifyOTPResponse {
+    data: {
+        token: string;
+    };
+    status: number;
+}
+
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(
         request,
         TokenRequirement.NOT_REQUIRED
     );
 
-    return await apiRequest.post("/auth/validate-reset-token", {
+    const response = await apiRequest.post("/auth/validate-reset-token", {
         onErrorRedirectUrl: "/auth/forgot-password/verify-otp",
-        onSuccessRedirectUrl: "/auth/forgot-password/reset-password",
         successMessage: "OTP verified successfully",
     });
+
+    console.log(["=========response"], response);
+
+    return response;
 };
 
 export const meta: MetaFunction = () => {
@@ -47,6 +63,8 @@ const VerifyOTP = () => {
     const { isSubmitting } = useNavigationState();
     const [resendTimer, setResendTimer] = useState(60);
     const activePhone = useLocationState<{ phoneNumber: string }>();
+    const actionData = useActionData<VerifyOTPResponse>();
+    const navigate = useNavigate();
 
     const onSubmit = (data: TypeVerifyOtpForm) => {
         return submit({ token: data.token });
@@ -65,6 +83,13 @@ const VerifyOTP = () => {
     const handleResendOTP = async () => {
         setResendTimer(60);
     };
+
+    useEffect(() => {
+        if (actionData?.status == 201)
+            navigate("/auth/forgot-password/reset-password", {
+                state: { token: actionData?.data.token },
+            });
+    }, [actionData]);
 
     return (
         <div className="mx-auto max-w-md space-y-8 px-8 py-16 lg:py-0 xl:max-w-lg">

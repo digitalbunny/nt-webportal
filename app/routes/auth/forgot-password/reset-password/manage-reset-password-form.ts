@@ -8,18 +8,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const ResetPasswordFormSchema = z
     .object({
-        confirm_password: NoneEmptyStringSchema("confirm password"),
-        new_password: z
+        confirmPassword: NoneEmptyStringSchema("confirm password"),
+        newPassword: z
             .string()
             .min(8, "Password must be at least 8 characters")
             .regex(/[A-Z]/, "Password must contain uppercase letter")
             .regex(/[a-z]/, "Password must contain lowercase letter")
             .regex(/[0-9]/, "Password must contain number"),
-        old_password: NoneEmptyStringSchema("old password"), // Required by API
     })
-    .refine((data) => data.new_password === data.confirm_password, {
+    .refine((data) => data.newPassword === data.confirmPassword, {
         message: "Passwords don't match",
-        path: ["confirm_password"],
+        path: ["confirmPassword"],
     });
 
 export type TypeResetPasswordForm = z.infer<typeof ResetPasswordFormSchema>;
@@ -37,26 +36,18 @@ const useManageResetPasswordForm = () => {
 
     const fields: FormField<TypeResetPasswordForm>[] = [
         {
-            hasError: !!errors.old_password?.message,
-            label: "Old Password",
-            name: "old_password",
-            placeholder: "Enter your old password",
-            register,
-            type: "password",
-        },
-        {
-            hasError: !!errors.new_password?.message,
+            hasError: !!errors.newPassword?.message,
             label: "New Password",
-            name: "new_password",
-            placeholder: "Enter your old password",
+            name: "newPassword",
+            placeholder: "Enter your new password",
             register,
             type: "password",
         },
         {
-            hasError: !!errors.confirm_password?.message,
+            hasError: !!errors.confirmPassword?.message,
             label: "Confirm Password",
-            name: "confirm_password",
-            placeholder: "Enter your old password",
+            name: "confirmPassword",
+            placeholder: "Confirm entered password",
             register,
             type: "password",
         },

@@ -9,10 +9,14 @@ import {
     ApiRequest,
     TokenRequirement,
 } from "~/utils/api-request/api-request.server";
+import {
+    useLocationState,
+    useNavigationState,
+    useSubmitData,
+} from "r3-utils/hooks";
 import useManageResetPasswordForm, {
     type TypeResetPasswordForm,
 } from "~/routes/auth/forgot-password/reset-password/manage-reset-password-form";
-import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { auth } from "~/utils/singletons";
 import BasicButton from "~/components/buttons/basic-button";
 import { Fragment } from "react";
@@ -26,7 +30,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         TokenRequirement.NOT_REQUIRED
     );
 
-    const response = await apiRequest.patch("/change-password", {
+    const response = await apiRequest.post("/auth/complete-reset-password", {
         onErrorRedirectUrl: "/auth/forgot-password/reset-password",
         onSuccessRedirectUrl: "/auth/login",
         successMessage:
@@ -39,7 +43,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const user = await auth.getUserIdOrNull(request);
     if (user) return redirect("/dashboard");
-
     return null;
 };
 
@@ -57,9 +60,10 @@ const ResetPassword = () => {
     const { handleSubmit, fields } = useManageResetPasswordForm();
     const submit = useSubmitData();
     const { isSubmitting } = useNavigationState();
+    const activeToken = useLocationState<{ token: string }>();
 
     const onSubmit = (data: TypeResetPasswordForm) => {
-        return submit(data);
+        return submit({ ...data, token: activeToken?.token });
     };
 
     return (
