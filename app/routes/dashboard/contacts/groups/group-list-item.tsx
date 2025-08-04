@@ -18,7 +18,7 @@ const GroupColumnItem = ({ group }: GroupItemProps) => {
             className="group hover:bg-secondary-100/10 transition-colors duration-200"
         >
             <TableCell>{group.name}</TableCell>
-            <TableCell>{group.contacts_count}</TableCell>
+            <TableCell>{group.contactCount}</TableCell>
             <TableCell className="w-72">{group.description}</TableCell>
             <TableCell>{new Date(group.createdAt).toDateString()}</TableCell>
             <TableCell>

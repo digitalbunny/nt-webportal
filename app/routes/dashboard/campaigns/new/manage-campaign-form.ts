@@ -95,7 +95,7 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
             ids.includes(group.id)
         );
         return selectedGroups.reduce(
-            (sum, value) => sum + value.contacts_count,
+            (sum, value) => sum + value.contactCount,
             0
         );
     };
@@ -135,7 +135,7 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
     }));
 
     const groupsOptions = groups.map((el) => ({
-        label: `${el.name} (${el.contacts_count} contacts)`,
+        label: `${el.name} (${el.contactCount} contacts)`,
         selected: false,
         value: el.id,
     }));

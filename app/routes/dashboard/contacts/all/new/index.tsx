@@ -14,7 +14,8 @@ import useRouteModal from "~/hooks/useRouteModal";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.post("/contacts/create", {
+    return await apiRequest.post("/contacts", {
+        onErrorRedirectUrl: "/dashboard/contacts/all",
         onSuccessRedirectUrl: "/dashboard/contacts/all",
         successMessage: "Successfully created a contact",
     });
@@ -30,7 +31,8 @@ const ContactForm = () => {
     const onSubmit = (values: TypeContactForm) => {
         const contact = {
             email: values.email,
-            names: `${values.roleId} ${values.lastName}`,
+            groupIds: values.groupIds.map((group) => group.value),
+            names: `${values.firstName} ${values.lastName}`,
             number: values.phoneNumber,
         };
         submit(contact);

@@ -18,7 +18,7 @@ export function useRemoveContact() {
     const { confirm } = useAlerts();
     const submit = useSubmitData();
 
-    async function remove(groupId: number, contact_ids: number[]) {
+    async function remove(groupId: string, contact_ids: string[]) {
         const confirmed = await confirm({
             cancelText: "Cancel",
             message:

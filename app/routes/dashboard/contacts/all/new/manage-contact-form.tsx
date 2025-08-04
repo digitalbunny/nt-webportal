@@ -2,6 +2,7 @@ import { type FormField } from "~/utils/render-form-field";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import type { TypeContact } from "~/routes/dashboard/contacts/all/resources";
 import { useForm } from "react-hook-form";
+import { useGetContactGroups } from "~/routes/dashboard/contacts/groups/resources";
 import { useLocationState } from "r3-utils/hooks";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,10 +10,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const ContactFormSchema = z.object({
-    email: NoneEmptyStringSchema("email").email(),
+    email: NoneEmptyStringSchema("email").email().optional(),
+    firstName: NoneEmptyStringSchema("first name"),
+    groupIds: z.array(
+        z.object({
+            label: z.string(),
+            value: z.string(),
+        })
+    ),
     lastName: NoneEmptyStringSchema("last name"),
     phoneNumber: NoneEmptyStringSchema("last name"),
-    roleId: NoneEmptyStringSchema("first name"),
 });
 
 export type TypeContactForm = z.infer<typeof ContactFormSchema>;
@@ -21,6 +28,14 @@ export type TypeContactForm = z.infer<typeof ContactFormSchema>;
 
 export default function useManageContactForm() {
     const activeContact = useLocationState<TypeContact>();
+    const { groups, isLoading } = useGetContactGroups();
+
+    const defaultGroups = activeContact?.groups?.map((group) => ({
+        label: group.name,
+        value: group.id,
+    }));
+
+    const defaultGroupIds = activeContact?.groups?.map((group) => group.id);
 
     const {
         handleSubmit,
@@ -30,18 +45,27 @@ export default function useManageContactForm() {
     } = useForm<TypeContactForm>({
         defaultValues: activeContact && {
             email: activeContact.email,
+            firstName: activeContact.names.split(" ")[0],
+            groupIds: defaultGroups,
             lastName: activeContact.names.split(" ")[1] ?? "",
             phoneNumber: activeContact.number,
-            roleId: activeContact.names.split(" ")[0],
         },
         resolver: zodResolver(ContactFormSchema),
     });
 
+    const groupsOptions = groups?.data.map((el) => ({
+        label: `${el.name} (${el.contactCount} contacts)`,
+        selected: false,
+        value: el.id,
+    }));
+
+    console.log(errors);
+
     const fields: FormField<TypeContactForm>[] = [
         {
-            hasError: !!errors.roleId?.message,
+            hasError: !!errors.firstName?.message,
             label: "First Name",
-            name: "roleId",
+            name: "firstName",
             placeholder: "e.g. Janeth",
             register,
             type: "text",
@@ -68,6 +92,19 @@ export default function useManageContactForm() {
             placeholder: "e.g. janeth.mdee@yahoo.co.uk",
             register,
             type: "email",
+        },
+        {
+            control,
+            defaultValue: defaultGroupIds,
+            hasError: !!errors.groupIds?.message,
+            inputType: "combobox",
+            label: "Group",
+            loading: isLoading,
+            multiselect: true,
+            name: "groupIds",
+            options: groupsOptions,
+            placeholder: "Groups",
+            register,
         },
     ];
 

@@ -47,7 +47,7 @@ export const TimestampSchema = z.object({
     createdAt: z.string({
         message: "createdAt must be a valid date string",
     }),
-    updated_at: z.string({
+    updatedAt: z.string({
         message: "updatedAt must be a valid date string",
     }),
 });

@@ -1,10 +1,10 @@
+import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
-import { PaginatedListSchema, TimestampSchema } from "~/utils/zod-common";
-import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
-import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import type { QueryOptions } from "~/types";
+import { serializeQueryParams } from "r3-utils/utils";
+import { TimestampSchema } from "~/utils/zod-common";
 import { z } from "zod";
 
 export const ContactOwner = z.object({
@@ -16,18 +16,18 @@ export const ContactOwner = z.object({
 });
 
 export const ContactGroupSchema = TimestampSchema.extend({
-    contacts_count: z.coerce.number({
+    contactCount: z.coerce.number({
         message: "contacts count must be a number",
     }),
     description: NoneEmptyStringSchema("description"),
     id: z.coerce.number({ message: "id must be a number" }),
     name: NoneEmptyStringSchema("name"),
-    user: ContactOwner,
+    //user: ContactOwner,
 });
 
 export type TypeContactGroup = z.infer<typeof ContactGroupSchema>;
 
-export const ContactGroupListSchema = PaginatedListSchema(ContactGroupSchema);
+export const ContactGroupListSchema = ApiListSchema(ContactGroupSchema);
 export type TypeContactGroupList = z.infer<typeof ContactGroupListSchema>;
 
 // --------------------------------------------------
@@ -35,13 +35,16 @@ export type TypeContactGroupList = z.infer<typeof ContactGroupListSchema>;
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    const queryParams = parseSearchParams(request.url);
+    //const queryParams = parseSearchParams(request.url);
 
-    return await apiRequest.get<TypeContactGroupList>(
-        "/groups/list",
-        ContactGroupListSchema,
-        queryParams
+    const response = await apiRequest.get<TypeContactGroupList>(
+        "/groups",
+        ContactGroupListSchema
+        //queryParams
     );
+
+    console.log(["======contact groups"], response);
+    return response;
 };
 
 // --------------------------------------------------

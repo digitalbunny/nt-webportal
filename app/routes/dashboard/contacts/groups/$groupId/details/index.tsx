@@ -42,12 +42,12 @@ const ContactGroupDetail = () => {
         },
         {
             label: "Total Contacts",
-            value: `${group?.data.contacts_count ?? 0}`,
+            value: `${group?.data.contactCount ?? 0}`,
         },
     ];
 
-    const handleRemove = async (contactId: number) => {
-        await remove(Number(groupId), [contactId]);
+    const handleRemove = async (contactId: string) => {
+        await remove(String(groupId), [contactId]);
     };
 
     return (

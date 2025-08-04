@@ -12,14 +12,13 @@ import GroupLoader from "~/routes/dashboard/contacts/groups/loading-elements";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
-import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "name", label: "Name" },
-    { id: "contacts_count", label: "Contacts Count" },
+    { id: "contactCount", label: "Contacts Count" },
     { id: "description", label: "Description" },
     { id: "createdAt", label: "Added Date" },
     { id: "actions", label: "" },
@@ -32,7 +31,7 @@ const ContactGroups = () => {
         ...searchParams,
     });
 
-    const totalRecords = groups?.pagination.total ?? 0;
+    //const totalRecords = groups?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
@@ -76,7 +75,7 @@ const ContactGroups = () => {
 
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={5} />
+                {/*<Pagination totalCount={totalRecords} pageSize={5} />*/}
             </Card>
         </div>
     );

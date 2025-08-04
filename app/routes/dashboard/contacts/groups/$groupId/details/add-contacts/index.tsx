@@ -96,7 +96,9 @@ const AddContact = () => {
                                             value={contact.id}
                                             key={contact.id}
                                             onChange={() =>
-                                                addOrRemoveContact(contact.id)
+                                                addOrRemoveContact(
+                                                    Number(contact.id)
+                                                )
                                             }
                                             // checked={option.value == paymentOption}
                                             className="hidden"
@@ -114,7 +116,9 @@ const AddContact = () => {
                                             }
                                             className={cn(
                                                 "w-full rounded-xl border border-gray-200 px-4 py-3",
-                                                hasContact(contact.id) &&
+                                                hasContact(
+                                                    Number(contact.id)
+                                                ) &&
                                                     "border-secondary-500 bg-secondary-700/10"
                                             )}
                                             key={contact.id}

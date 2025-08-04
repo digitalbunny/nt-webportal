@@ -31,7 +31,7 @@ const ContactColumnItem = ({ contact }: ContactColumnItemProps) => {
                 <div className="flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <IconButton
                         icon={<TrashIcon className="size-4" />}
-                        onClick={() => handleDelete([Number(contact.id)])}
+                        onClick={() => handleDelete([contact.id])}
                     />
                     <IconButton
                         icon={<PencilEditIcon className="size-4" />}

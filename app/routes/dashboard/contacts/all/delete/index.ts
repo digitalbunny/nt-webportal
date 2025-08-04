@@ -18,7 +18,7 @@ export function useDeleteContact() {
     const { confirm } = useAlerts();
     const submit = useSubmitData();
 
-    async function handleDelete(contactId: number[]) {
+    async function handleDelete(contactId: string[]) {
         const confirmed = await confirm({
             cancelText: "Cancel",
             message: `This contact(s) will be deleted and removed from all associated groups. Do you want to continue?`,
@@ -29,7 +29,7 @@ export function useDeleteContact() {
         if (confirmed) {
             submit(
                 {
-                    contact_ids: contactId,
+                    contactIds: contactId,
                 },
                 {
                     action: `/dashboard/contacts/all/delete`,
