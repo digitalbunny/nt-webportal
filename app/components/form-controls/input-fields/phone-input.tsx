@@ -31,7 +31,7 @@ export const CustomPhoneInput = forwardRef<
 >(
     (
         {
-            defaultCountry,
+            //defaultCountry,
             hasError,
             className,
             name,
@@ -69,9 +69,11 @@ export const CustomPhoneInput = forwardRef<
                             "on-focus-phone-input",
                             inputClassNames
                         )}
+                        onlyCountries={["tz"]}
+                        countryCodeEditable={false}
                         buttonClass={"on-focus-phone-input"}
                         placeholder="Enter your phone number"
-                        country={defaultCountry ?? "tz"}
+                        country={"tz"}
                         onChange={(value) => onChange(value)}
                         onBlur={onBlur}
                         buttonStyle={{
