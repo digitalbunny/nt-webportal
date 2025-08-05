@@ -1,8 +1,8 @@
-import { DocumentIcon, QuestionIcon, TextIcon } from "~/components/icons";
+import { DocumentTextIcon, LinkIcon } from "@heroicons/react/24/outline";
 import { Outlet, useParams } from "react-router";
+import { QuestionIcon, TextIcon } from "~/components/icons";
 import Tabs, { type TabProps } from "~/components/tabs/link-tabs";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
-import { LinkIcon } from "@heroicons/react/24/outline";
 import PageHeader from "~/components/page-header";
 
 const tabs = (chatbotId: string): TabProps[] => [
@@ -15,7 +15,7 @@ const tabs = (chatbotId: string): TabProps[] => [
         url: `/dashboard/ai-chatbot/${chatbotId}/training-data/links`,
     },
     {
-        icon: <DocumentIcon className="h-4.5 w-4.5" />,
+        icon: <DocumentTextIcon className="size-4.5" />,
         name: "Documents",
         pattern: new RegExp(
             "^/dashboard/ai-chatbot/[^/]+/training-data/documents*"

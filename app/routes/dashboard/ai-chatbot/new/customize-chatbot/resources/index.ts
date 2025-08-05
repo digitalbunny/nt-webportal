@@ -20,8 +20,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         z.any()
     );
 
-    console.log(["=========response"], response);
-
     return response;
 };
 

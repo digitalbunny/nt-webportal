@@ -2,8 +2,8 @@ import { SkeletonLoader } from "~/components/loaders";
 
 const ConversationListLoading = () => {
     return (
-        <div className={"flex flex-col overflow-y-scroll pb-16"}>
-            {[...Array(8)].map((index) => (
+        <div className={"flex h-full flex-col overflow-y-scroll"}>
+            {[...Array(12)].map((index) => (
                 <div
                     key={index}
                     className={

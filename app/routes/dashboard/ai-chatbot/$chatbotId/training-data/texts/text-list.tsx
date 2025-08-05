@@ -5,7 +5,7 @@ import IconButton from "~/components/buttons/icon-button";
 import InsureData from "~/components/insure-data";
 import React from "react";
 import TextListLoading from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/texts/text-list-loading";
-import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/delete";
+import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/delete/$documentId";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useGetTextList } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/texts/resources";
 

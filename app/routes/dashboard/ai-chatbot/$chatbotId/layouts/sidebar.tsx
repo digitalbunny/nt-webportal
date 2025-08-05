@@ -55,8 +55,6 @@ const Sidebar = () => {
                 </section>
                 <section className="space-y-8">
                     <MenuBlock>
-                        <MenuBlock.Header text="Menu" />
-
                         <div className="space-y-2 pl-6">
                             {aiMenu(chatbotId!).map((menu, index) => (
                                 <NavMenu

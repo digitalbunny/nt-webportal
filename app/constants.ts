@@ -235,3 +235,10 @@ export enum ConversationStatus {
     RESOLVED = "RESOLVED",
     HUMAN = "HUMAN",
 }
+
+export enum CHATBOT_STATUS {
+    FAILED = 0,
+    PENDING = 1,
+    STARTED = 2,
+    SUCCESS = 3,
+}

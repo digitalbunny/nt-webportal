@@ -8,7 +8,7 @@ const CustomerConversationDetails = () => {
     return (
         <div
             className={
-                "flex h-[100vh] flex-col gap-4 overflow-y-scroll border-l border-gray-200 pb-24"
+                "flex h-full flex-col gap-4 overflow-y-scroll border-l border-gray-200 pb-24"
             }
         >
             <div className={"sticky top-0 border-b border-gray-200 bg-white"}>

@@ -29,7 +29,7 @@ const ChatPage = () => {
     return (
         <div
             className={
-                "bg-primary-50 col-span-2 flex h-full w-full flex-col overflow-hidden"
+                "bg-primary-50 col-span-2 flex h-full flex-col overflow-y-scroll"
             }
         >
             <div
@@ -43,78 +43,66 @@ const ChatPage = () => {
                 </h1>
             </div>
             <div
+                ref={messagesContainerRef}
                 className={
-                    "bg-primary-50 relative flex h-full flex-1 flex-col justify-end overflow-y-scroll px-4"
+                    "no-scrollbar flex size-full flex-col-reverse gap-6 overflow-y-scroll p-4"
                 }
             >
-                <div className={"flex h-fit max-h-full overflow-hidden"}>
+                {messageList?.data.map((message) => (
                     <div
-                        ref={messagesContainerRef}
-                        className={
-                            "no-scrollbar flex h-full w-full flex-col gap-6 overflow-y-scroll py-4"
-                        }
+                        key={message.id}
+                        className={twMerge(
+                            "flex w-full",
+                            message.sender_type !== "user"
+                                ? "justify-end"
+                                : "justify-start"
+                        )}
                     >
-                        {messageList?.data.map((message) => (
+                        <MessageCard
+                            name={message.sender || "Visitor"}
+                            text={message.content}
+                            textClassName={twMerge(
+                                `text-xs border-none`,
+                                message.sender_type !== "user"
+                                    ? "bg-secondary-200"
+                                    : "bg-gray-200"
+                            )}
+                            {...(message.sender_type !== "user" && {
+                                reverse: true,
+                            })}
+                            className={"w-fit max-w-[75%]"}
+                        >
                             <div
-                                key={message.id}
                                 className={twMerge(
-                                    "flex w-full",
+                                    "flex items-center gap-2",
                                     message.sender_type !== "user"
                                         ? "justify-end"
                                         : "justify-start"
                                 )}
                             >
-                                <MessageCard
-                                    name={message.sender || "Visitor"}
-                                    text={message.content}
-                                    textClassName={twMerge(
-                                        `text-xs border-none`,
-                                        message.sender_type !== "user"
-                                            ? "bg-secondary-200"
-                                            : "bg-gray-200"
-                                    )}
-                                    {...(message.sender_type !== "user" && {
-                                        reverse: true,
-                                    })}
-                                    className={"w-fit max-w-[75%]"}
-                                >
-                                    <div
-                                        className={twMerge(
-                                            "flex items-center gap-2",
-                                            message.sender_type !== "user"
-                                                ? "justify-end"
-                                                : "justify-start"
-                                        )}
-                                    >
-                                        <span className={"text-xs"}>
-                                            {message.timestamp}
-                                        </span>
-                                        <div className="h-0.5 w-0.5 bg-gray-800" />
-                                        <span className={"text-xs"}>
-                                            {message.sender || "Visitor"}
-                                        </span>
-                                    </div>
-                                </MessageCard>
+                                <span className={"text-xs"}>
+                                    {message.timestamp}
+                                </span>
+                                <div className="h-0.5 w-0.5 bg-gray-800" />
+                                <span className={"text-xs"}>
+                                    {message.sender || "Visitor"}
+                                </span>
                             </div>
-                        ))}
+                        </MessageCard>
                     </div>
+                ))}
+            </div>
+            <Card className={"relative mx-4 mb-4 h-24 bg-white p-4"}>
+                <div className={"flex items-start gap-2"}>
+                    <Avatar name={"John Doe"} />
                 </div>
-            </div>
-            <div className={"mb-20 w-full bg-transparent px-4"}>
-                <Card className={"relative h-24 w-full bg-white p-4"}>
-                    <div className={"flex items-start gap-2"}>
-                        <Avatar name={"John Doe"} />
-                    </div>
-                    <LinkButton
-                        intent={"secondary"}
-                        className={
-                            "absolute right-2 bottom-2 rounded-full text-sm"
-                        }
-                    >
-                        Send
-                    </LinkButton>
-                </Card>
-            </div>
+                <LinkButton
+                    intent={"secondary"}
+                    className={"absolute right-2 bottom-2 rounded-full text-sm"}
+                >
+                    Send
+                </LinkButton>
+            </Card>
         </div>
     );
 };

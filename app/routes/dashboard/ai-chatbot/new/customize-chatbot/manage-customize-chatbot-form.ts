@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const personality = [
     { id: "friendly", name: "Friendly" },
-    { id: "professional", name: "Proffessional" },
+    { id: "professional", name: "Professional" },
     { id: "witty", name: "Witty" },
     { id: "empathetic", name: "Empathetic" },
     { id: "concise", name: "Concise" },
@@ -27,6 +27,7 @@ export const CustomizeChatbotFormSchema = z.object({
         .array(NoneEmptyStringSchema("default question"))
         .optional(),
     logoUrl: NoneEmptyStringSchema("logoUrl").optional(),
+    maxWords: z.string().optional(),
     personality: z.string().optional(),
     temperature: z
         .number({ message: "temperature must be a number" })
@@ -61,6 +62,12 @@ export const useManageCustomizeChatBotForm = () => {
         value: el.id,
     }));
 
+    const maximumWordOptions = Array.from({ length: 8 }, (_, index) => ({
+        label: String((index + 1) * 25),
+        selected: false,
+        value: (index + 1) * 25,
+    }));
+
     const {
         register,
         control,
@@ -92,8 +99,6 @@ export const useManageCustomizeChatBotForm = () => {
         }
     }, [chatbotStyle, reset]);
 
-    console.log(["======errors"], errors);
-
     const fields: FormField<CustomizeChatbotFormType>[] = [
         {
             errorMessage: errors.chatbotName?.message,
@@ -120,6 +125,17 @@ export const useManageCustomizeChatBotForm = () => {
             label: "Personality",
             name: "personality",
             options: personalityOptions,
+            placeholder: "Select",
+            register,
+        },
+        {
+            defaultValue: chatbotStyle?.chatbotSetup?.maxWords,
+            errorMessage: errors.maxWords?.message,
+            hasError: !!errors.maxWords?.message,
+            inputType: "select",
+            label: "Maximum Words",
+            name: "maxWords",
+            options: maximumWordOptions,
             placeholder: "Select",
             register,
         },

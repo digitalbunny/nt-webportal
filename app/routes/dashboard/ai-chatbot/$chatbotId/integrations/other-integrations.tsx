@@ -1,8 +1,8 @@
-import React, { type FC } from "react";
 import Avatar from "~/components/avatar";
-import BasicButton from "~/components/buttons/basic-button";
 import Card from "~/components/card";
+import type { FC } from "react";
 import type { IntegrationsType } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
+import LinkButton from "~/components/buttons/link-button";
 
 const OtherIntegrations: FC<IntegrationsType> = (integration) => {
     return (
@@ -17,9 +17,10 @@ const OtherIntegrations: FC<IntegrationsType> = (integration) => {
                         }
                     >
                         <Avatar
+                            url={platform.logoUrl}
                             name={platform.platform}
                             size={48}
-                            className="rounded-full"
+                            avatarClassName="size-full rounded-full"
                         />
                         <h1 className={"text-lg font-semibold"}>
                             {platform.platform}
@@ -28,14 +29,15 @@ const OtherIntegrations: FC<IntegrationsType> = (integration) => {
                             {platform.description}
                         </p>
                         <div className={"mt-4 border-t border-gray-200 pt-4"}>
-                            <BasicButton
+                            <LinkButton
                                 intent={"secondary"}
+                                href={platform.id == 1 ? "whatsapp" : ""}
                                 className={
                                     "bg-secondary-500 w-28 border-none text-black"
                                 }
                             >
                                 Enable
-                            </BasicButton>
+                            </LinkButton>
                         </div>
                     </Card>
                 ))}

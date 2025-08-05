@@ -1,31 +1,35 @@
-import { type ActionFunctionArgs, useParams } from "react-router";
+import {
+    type ActionFunctionArgs,
+    useParams,
+    useResolvedPath,
+} from "react-router";
+import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { useAlerts } from "~/providers/alerts";
-import { useSubmitData } from "r3-utils/hooks";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
-    const { chatbotId } = params;
-    const url = new URL(request.url);
-    const knowledge_id = url.searchParams.get("knowledge_id");
+    const { chatbotId, documentId } = params;
 
-    if (!knowledge_id) {
+    if (!documentId) {
         throw new Error("Knowledge ID is required");
     }
 
-    const response = await apiRequest.remove(`/knowledge/${knowledge_id}`, {
+    return await apiRequest.remove(`/knowledge/${documentId}`, {
         onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents`,
         onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents`,
         successMessage: "Successfully deleted training data!",
     });
-
-    return response;
 };
 
 export function useDeleteTrainingData() {
     const { confirm } = useAlerts();
     const { chatbotId } = useParams();
     const submit = useSubmitData();
+    const { pathname } = useResolvedPath("");
+    const { isBusy, headingLocation } = useNavigationState();
+
+    const isDeletingKnowledge = isBusy && headingLocation === pathname;
 
     async function handleDelete(knowledgeId: string) {
         const confirmed = await confirm({
@@ -36,12 +40,12 @@ export function useDeleteTrainingData() {
         });
 
         if (confirmed) {
-            submit(null, {
-                action: `/dashboard/ai-chatbot/${chatbotId}/training-data/delete?knowledge_id=${knowledgeId}`,
+            await submit(null, {
+                action: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents/delete/${knowledgeId}`,
                 method: "DELETE",
             });
         }
     }
 
-    return { handleDelete };
+    return { handleDelete, isDeletingKnowledge };
 }

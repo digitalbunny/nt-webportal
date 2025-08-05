@@ -51,9 +51,6 @@ const ChatUi = () => {
 
     const actualBrandColor = brandColor || defaultBrandColor;
 
-    const botMessageTextColor = getContrastingTextColor(
-        actualBotMessageBackgroundColor
-    );
     const defaultMessageTextColor = getContrastingTextColor(actualBrandColor);
     const actualDefaultQuestions = defaultQuestions || defaultMessages;
 
@@ -117,8 +114,11 @@ const ChatUi = () => {
                             text={"Hello"}
                             textClassName={`text-xs border bg-transparent `}
                             style={{
-                                borderColor: actualUserMessageBackgroundColor,
-                                color: botMessageTextColor,
+                                backgroundColor:
+                                    actualUserMessageBackgroundColor,
+                                color: getContrastingTextColor(
+                                    actualUserMessageBackgroundColor
+                                ),
                                 opacity: 0.8,
                             }}
                             className={"max-w-[250px]"}
@@ -139,7 +139,9 @@ const ChatUi = () => {
                             style={{
                                 backgroundColor:
                                     actualBotMessageBackgroundColor,
-                                color: botMessageTextColor,
+                                color: getContrastingTextColor(
+                                    actualBotMessageBackgroundColor
+                                ),
                                 opacity: 0.8,
                             }}
                             reverse

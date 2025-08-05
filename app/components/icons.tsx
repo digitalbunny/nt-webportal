@@ -1,5 +1,5 @@
 import type { FC, SVGProps } from "react";
-import type { IconType } from "~/types";
+import type { IconProps, IconType } from "~/types";
 
 export function StackedCoinsIcon(props: SVGProps<SVGSVGElement>) {
     return (
@@ -468,7 +468,7 @@ export const StylingIcon: FC<IconType> = ({
     );
 };
 
-export const DocumentIcon: FC<IconType> = ({
+export const DocumentIcon: FC<IconProps> = ({
     className,
     strokeWidth = 1.5,
 }) => {

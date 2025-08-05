@@ -15,11 +15,11 @@ const DashboardLayout = () => {
 
     return (
         <AuthLayout authUser={user}>
-            <section className={"relative flex h-screen"}>
+            <section className={"relative flex h-screen overflow-hidden"}>
                 <Sidebar />
-                <section className="h-full flex-1">
+                <div className="h-full flex-1 overflow-hidden">
                     <Outlet />
-                </section>
+                </div>
             </section>
         </AuthLayout>
     );

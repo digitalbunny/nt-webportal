@@ -5,9 +5,16 @@ export type AvatarProps = {
     url?: string;
     size?: number;
     className?: string;
+    avatarClassName?: string;
 };
 
-const Avatar = ({ name, url, size = 40, className }: AvatarProps) => {
+const Avatar = ({
+    avatarClassName,
+    name,
+    url,
+    size = 40,
+    className,
+}: AvatarProps) => {
     const getInitials = (name: string) => {
         const nameParts = name.trim().split(" ");
         if (nameParts.length > 1) {
@@ -34,7 +41,7 @@ const Avatar = ({ name, url, size = 40, className }: AvatarProps) => {
                     alt={name}
                     className={twMerge(
                         "h-full w-full rounded-full object-cover",
-                        className
+                        avatarClassName
                     )}
                 />
             ) : (

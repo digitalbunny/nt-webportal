@@ -11,6 +11,7 @@ import { z } from "zod";
 export const ChatbotSetupSchema = z.object({
     creativity: PositiveNumberSchema.optional(),
     customPrompt: NoneEmptyStringSchema("customPrompt").optional(),
+    maxWords: PositiveNumberSchema.optional(),
     personality: NoneEmptyStringSchema("personality").optional(),
 });
 

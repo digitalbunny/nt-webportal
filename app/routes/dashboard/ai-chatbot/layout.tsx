@@ -6,12 +6,8 @@ const DashboardLayout = () => {
     return (
         <>
             <AlertContainer />
-            <section className={"relative flex h-screen"}>
-                <section className="flex h-auto flex-1 flex-col overflow-hidden">
-                    <section className="h-full">
-                        <Outlet />
-                    </section>
-                </section>
+            <section className={"relative h-full w-full overflow-hidden"}>
+                <Outlet />
             </section>
         </>
     );

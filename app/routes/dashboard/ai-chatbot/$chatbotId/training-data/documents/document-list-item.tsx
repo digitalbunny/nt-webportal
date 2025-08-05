@@ -5,10 +5,10 @@ import Badge from "~/components/badge";
 import type { DocumentType } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/resources";
 import IconButton from "~/components/buttons/icon-button";
 
-import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/delete";
+import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/delete/$documentId";
 
 const DocumentListItem: FC<DocumentType> = (document) => {
-    const { handleDelete } = useDeleteTrainingData();
+    const { handleDelete, isDeletingKnowledge } = useDeleteTrainingData();
 
     return (
         <TableRow rowId={document.id}>
@@ -25,15 +25,19 @@ const DocumentListItem: FC<DocumentType> = (document) => {
             <TableCell>
                 <div className={"flex gap-2"}>
                     <IconButton
+                        loading={isDeletingKnowledge}
+                        title={"Delete"}
                         className={"bg-secondary-50 p-1 text-red-500"}
                         onClick={() => handleDelete(document.id)}
                         icon={<TrashIcon className={"size-5"} />}
                     />
                     <IconButton
+                        title={"Download"}
                         className={"bg-secondary-50 p-1"}
                         icon={<DownloadIcon className={"size-5"} />}
                     />
                     <IconButton
+                        title={"Retrain"}
                         className={"bg-secondary-50 p-1"}
                         icon={<RetrainIcon className={"size-5"} />}
                     />

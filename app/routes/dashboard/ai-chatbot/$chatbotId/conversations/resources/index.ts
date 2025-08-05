@@ -12,7 +12,7 @@ import { z } from "zod";
 
 export const ConversationSchema = z.object({
     id: PositiveNumberSchema,
-    lastMessage: z.string().optional(),
+    lastMessage: NoneEmptyStringSchema("last message").optional(),
     lastUpdate: DateTimeSchema("lastUpdate"),
     sessionId: NoneEmptyStringSchema("sessionId"),
 });

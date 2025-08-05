@@ -6,7 +6,10 @@ import {
 import CurrencyInput from "~/components/form-controls/input-fields/currency-input";
 import { CustomPhoneInput } from "./phone-input";
 // import { DateInputFormField } from "~/components/form-controls/input-fields/date-input-form-field";
-import { FieldContainer } from "~/components/form-controls/common";
+import {
+    ErrorMessage,
+    FieldContainer,
+} from "~/components/form-controls/common";
 import type { IconType } from "~/types";
 import Label from "~/components/form-controls/label";
 import { TextInputBasic } from "~/components/form-controls/input-fields/text-input-basic";
@@ -31,6 +34,7 @@ interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> {
     labelClassName?: string;
     label: string;
     hasError?: boolean;
+    errorMessage?: string;
     optional?: boolean;
 }
 
@@ -39,11 +43,11 @@ const inputTypeMap: Record<InputType, ComponentType<any>> = {
     currency: CurrencyInput,
     date: TextInputBasic,
     email: TextInputBasic,
+    number: TextInputBasic,
     password: TextInputBasic,
+    phone: CustomPhoneInput,
     text: TextInputBasic,
     time: TextInputBasic,
-    number: TextInputBasic,
-    phone: CustomPhoneInput,
     "with-prefix": TextInputWithPrefix,
 };
 
@@ -57,6 +61,7 @@ const TextInputField = forwardRef<HTMLInputElement, Props>(
             optional,
             wrapperClassName,
             labelClassName,
+            errorMessage,
             ...props
         },
         ref
@@ -77,6 +82,7 @@ const TextInputField = forwardRef<HTMLInputElement, Props>(
                     ref={ref}
                     {...props}
                 />
+                <ErrorMessage message={errorMessage} />
             </FieldContainer>
         );
     }

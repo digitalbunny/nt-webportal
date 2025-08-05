@@ -17,14 +17,14 @@ const AIDashboardLayout = () => {
     return (
         <>
             <AlertContainer />
-            <section className={"relative flex h-full"}>
+            <section className={"overflow-hidde relative flex h-full"}>
                 <Sidebar />
-                <section className="flex h-auto flex-1 flex-col overflow-hidden">
+                <div className="flex h-auto flex-1 flex-col overflow-hidden">
                     <Navbar user={user} />
-                    <section className="h-full overflow-hidden rounded-tl-2xl border-t border-l border-gray-200">
+                    <div className="flex h-full flex-col overflow-hidden rounded-tl-2xl border-t border-l border-gray-200">
                         <Outlet />
-                    </section>
-                </section>
+                    </div>
+                </div>
             </section>
         </>
     );

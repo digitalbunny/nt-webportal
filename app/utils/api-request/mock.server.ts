@@ -1,8 +1,9 @@
 import type { PaginationType } from "r3-utils/zod-common";
+import type { TPagination } from "~/utils/zod-common";
 
 export interface GenerateMockData<TData> {
     data: TData[];
-    pagination: PaginationType;
+    pagination: PaginationType & TPagination;
 }
 
 export type GeneratorFunc<TData> = (index: number) => TData;
@@ -22,6 +23,8 @@ export const mockApiData = <TData>(
     data: Array.from({ length: counts }, (_, index) => generator(index)),
     pagination: {
         currentPage: 1,
+        per_page: 1,
+        total: 1,
         totalPages: 1,
     },
 });
