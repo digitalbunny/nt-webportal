@@ -37,14 +37,11 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
     //const queryParams = parseSearchParams(request.url);
 
-    const response = await apiRequest.get<TypeContactGroupList>(
+    return await apiRequest.get<TypeContactGroupList>(
         "/groups",
         ContactGroupListSchema
         //queryParams
     );
-
-    console.log(["======contact groups"], response);
-    return response;
 };
 
 // --------------------------------------------------

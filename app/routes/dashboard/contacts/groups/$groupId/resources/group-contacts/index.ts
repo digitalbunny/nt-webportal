@@ -1,13 +1,15 @@
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
+import { ApiListSchema } from "r3-utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { ContactSchema } from "~/routes/dashboard/contacts/all/resources";
 import type { LoaderFunctionArgs } from "react-router";
-import { PaginatedListSchema } from "~/utils/zod-common";
 import type { QueryOptions } from "~/types";
 import { z } from "zod";
 
-export const ContactListSchema = PaginatedListSchema(ContactSchema);
+export const ContactListSchema = ApiListSchema(
+    ContactSchema.omit({ groups: true })
+);
 export type TypeContactList = z.infer<typeof ContactListSchema>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {

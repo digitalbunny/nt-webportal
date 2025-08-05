@@ -30,10 +30,10 @@ export default function useManageContactForm() {
     const activeContact = useLocationState<TypeContact>();
     const { groups, isLoading } = useGetContactGroups();
 
-    const defaultGroups = activeContact?.groups?.map((group) => ({
-        label: group.name,
-        value: group.id,
-    }));
+    // const defaultGroups = activeContact?.groups?.map((group) => ({
+    //     label: group.name,
+    //     value: group.id,
+    // }));
 
     const defaultGroupIds = activeContact?.groups?.map((group) => group.id);
 
@@ -46,7 +46,6 @@ export default function useManageContactForm() {
         defaultValues: activeContact && {
             email: activeContact.email,
             firstName: activeContact.names.split(" ")[0],
-            groupIds: defaultGroups,
             lastName: activeContact.names.split(" ")[1] ?? "",
             phoneNumber: activeContact.number,
         },

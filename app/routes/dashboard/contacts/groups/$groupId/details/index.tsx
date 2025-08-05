@@ -7,7 +7,6 @@ import { GeneralErrorBoundary } from "~/components/error-boundary";
 import IconButton from "~/components/buttons/icon-button";
 import InsureData from "~/components/insure-data";
 import LinkButton from "~/components/buttons/link-button";
-import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { SlideOver } from "~/components/slider-over/slide-over";
 import { TrashIcon } from "~/components/icons";
@@ -20,10 +19,8 @@ const ContactGroupDetail = () => {
     const { groupId } = useParams();
 
     const [search, setSearch] = useState<string | null>();
-    const [page, setPage] = useState<number>(1);
-    const { group } = useGetGroupDetail({
-        contactGroupId: String(groupId),
-    });
+    const [page] = useState<number>(1);
+    const { group } = useGetGroupDetail();
 
     const { contacts, isLoading } = useGetGroupContacts({
         contactGroupId: String(groupId),
@@ -32,8 +29,6 @@ const ContactGroupDetail = () => {
     });
 
     const { remove } = useRemoveContact();
-
-    const totalRecords = contacts?.pagination.total ?? 0;
 
     const summaryInfo: Array<{ label: string; value: string }> = [
         {
@@ -145,11 +140,11 @@ const ContactGroupDetail = () => {
                             </InsureData>
                         </div>
 
-                        <Pagination
-                            totalCount={totalRecords}
-                            pageSize={10}
-                            onPageChange={setPage}
-                        />
+                        {/*<Pagination*/}
+                        {/*    totalCount={totalRecords}*/}
+                        {/*    pageSize={10}*/}
+                        {/*    onPageChange={setPage}*/}
+                        {/*/>*/}
                     </section>
                 </div>
             </SlideOver.Content>

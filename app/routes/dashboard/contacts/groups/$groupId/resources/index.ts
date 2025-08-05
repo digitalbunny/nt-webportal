@@ -1,9 +1,8 @@
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
-import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
+import { type LoaderFunctionArgs, useParams } from "react-router";
 import { ApiDetailsSchema } from "r3-utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { ContactGroupSchema } from "~/routes/dashboard/contacts/groups/resources";
-import type { LoaderFunctionArgs } from "react-router";
 import type { QueryOptions } from "~/types";
 import { z } from "zod";
 
@@ -16,34 +15,24 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const groupId = String(params.groupId);
     const apiRequest = await ApiRequest.init(request);
 
-    const queryParams = parseSearchParams(request.url);
-
     return await apiRequest.get<TypeGroupDetail>(
         `/groups/${groupId}`,
-        GroupDetailSchema,
-        queryParams
+        GroupDetailSchema
     );
 };
 
 // --------------------------------------------------
 
-export type GroupDetailOptions = QueryOptions &
-    FetchOptionsWithoutResource & {
-        contactGroupId: string;
-    };
+export type GroupDetailOptions = QueryOptions & FetchOptionsWithoutResource;
 
 export const useGetGroupDetail = (options?: GroupDetailOptions) => {
-    const { q, page, contactGroupId, ...fetchOptions } = options ?? {};
+    const { ...fetchOptions } = options ?? {};
 
-    const params = serializeQueryParams({
-        contactGroupId,
-        page,
-        q,
-    });
+    const { groupId } = useParams();
 
     const { data: group, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/contacts/groups/${contactGroupId}/resources?${params}`,
+        resource: `/dashboard/contacts/groups/${groupId}/resources`,
     });
 
     return { group, isLoading };
