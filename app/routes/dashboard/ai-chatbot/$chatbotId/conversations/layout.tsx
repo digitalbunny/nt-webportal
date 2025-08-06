@@ -1,15 +1,18 @@
 import ConversationList from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/conversation-list";
+import { type ConversationOptions } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/resources";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import { Outlet } from "react-router";
 import { Tab } from "@headlessui/react";
-import { useGetConversationList } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/resources";
-import { useGetWhatsappConversationList } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/resources/whatsapp";
+import { useSearchParamsState } from "r3-utils/hooks";
+
+const conversationTabs = [
+    { label: "Chat Bubble", value: "chatbubble" },
+    { label: "Whatsapp", value: "Whatsapp" },
+];
 
 const ConversationsLayout = () => {
-    const { conversationList, isLoadingConversations } =
-        useGetConversationList();
-    const { whatsappConversationList, isLoadingWhatsappConversations } =
-        useGetWhatsappConversationList();
+    const [searchParams, setSearchParams] =
+        useSearchParamsState<ConversationOptions>();
 
     return (
         <section className="grid h-full grid-cols-4 overflow-hidden">
@@ -29,9 +32,13 @@ const ConversationsLayout = () => {
                     <Tab.List
                         className={"flex w-full border-b border-gray-200"}
                     >
-                        {["chat-bubble", "whatsapp"].map((item) => (
+                        {conversationTabs.map(({ label, value }) => (
                             <Tab
-                                key={item}
+                                key={value}
+                                value={value}
+                                onClick={() =>
+                                    setSearchParams({ session_type: value })
+                                }
                                 className={({ selected }) =>
                                     ` ${
                                         selected
@@ -40,7 +47,7 @@ const ConversationsLayout = () => {
                                     } flex-1 cursor-pointer px-4 py-2 text-sm font-medium`
                                 }
                             >
-                                {item}
+                                {label}
                             </Tab>
                         ))}
                     </Tab.List>
@@ -49,24 +56,7 @@ const ConversationsLayout = () => {
                             "flex h-full flex-1 flex-col overflow-hidden"
                         }
                     >
-                        <Tab.Panel
-                            className={"flex h-full flex-col overflow-hidden"}
-                        >
-                            <ConversationList
-                                conversations={conversationList?.data ?? []}
-                                isLoading={isLoadingConversations}
-                            />
-                        </Tab.Panel>
-                        <Tab.Panel
-                            className={"flex h-full flex-col overflow-hidden"}
-                        >
-                            <ConversationList
-                                conversations={
-                                    whatsappConversationList?.data ?? []
-                                }
-                                isLoading={isLoadingWhatsappConversations}
-                            />
-                        </Tab.Panel>
+                        <ConversationList searchParams={searchParams} />
                     </Tab.Panels>
                 </Tab.Group>
             </div>

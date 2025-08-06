@@ -4,8 +4,6 @@ const ExampleChat = () => {
     return (
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             <MessageCard
-                size={40}
-                name={"Kaluhije Katamba"}
                 text={`Are we meeting today?. Project has been already finished 
                 and I have results to show you`}
             >
@@ -17,8 +15,6 @@ const ExampleChat = () => {
             </MessageCard>
 
             <MessageCard
-                name={"Juma Ngogole"}
-                url="https://i.pravatar.cc/400"
                 text={`Well I am not sure. The rest of the team is not here yet. 
                 Maybe in an hour or so? Have you faced any problems at the last 
                 phase of the project`}

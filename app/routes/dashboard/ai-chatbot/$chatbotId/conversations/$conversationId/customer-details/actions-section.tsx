@@ -14,7 +14,7 @@ const ActionsSection = () => {
         >
             <Accordion.Trigger
                 className={cn(
-                    "flex w-full items-center justify-between p-4",
+                    "flex w-full items-center justify-between px-4",
                     "text-black"
                 )}
             >
@@ -27,27 +27,29 @@ const ActionsSection = () => {
             <Accordion.Content
                 className={cn(
                     "flex flex-col items-start justify-center space-y-4 overflow-hidden",
-                    "px-0 py-0 data-[state=open]:px-4 data-[state=open]:pb-4",
+                    "p-0 data-[state=open]:px-4 data-[state=open]:py-4",
                     "data-[state=closed]:animate-accordion-up",
                     "data-[state=open]:animate-accordion-down"
                 )}
             >
-                <div className={"flex w-full gap-2"}>
+                <div className={"items-between w-full gap-2"}>
                     <BasicButton
                         intent={"secondary"}
-                        className={"px-2 py-2 text-white"}
+                        className={"flex-1 p-2 font-light text-white"}
                     >
                         Mark Resolved
                     </BasicButton>
                     <BasicButton
                         intent={"secondary"}
-                        className={"bg-blue-900 px-2 py-2 text-white"}
+                        className={
+                            "flex-1 bg-blue-900 p-2 font-light text-white hover:bg-blue-800"
+                        }
                     >
                         Transfer to human
                     </BasicButton>
                 </div>
                 <div>
-                    <h3 className={"mb-2 text-xs font-medium"}>
+                    <h3 className={"mb-2 text-xs font-medium text-gray-500"}>
                         Assign to operator
                     </h3>
                     <div className={"flex justify-between"}>

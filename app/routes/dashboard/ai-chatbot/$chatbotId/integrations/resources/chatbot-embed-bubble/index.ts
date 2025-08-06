@@ -4,19 +4,19 @@ import { type LoaderFunctionArgs, useParams } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { z } from "zod";
 
-export const ChatbubbleSchema = ApiDetailsSchema(
+export const ChatBubbleSchema = ApiDetailsSchema(
     NoneEmptyStringSchema("chat bubble embed")
 );
-export type ChatbubbleType = z.infer<typeof ChatbubbleSchema>;
+export type ChatBubbleType = z.infer<typeof ChatBubbleSchema>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     const chatbotId = params.chatbotId;
 
-    return await apiRequest.get<ChatbubbleType>(
+    return await apiRequest.get<ChatBubbleType>(
         `/chatbot/integrations/${chatbotId}/embed`,
-        ChatbubbleSchema
+        ChatBubbleSchema
     );
 };
 
@@ -33,5 +33,5 @@ export const useGetChatBubbleScript = (
         resource: `/dashboard/ai-chatbot/${chatbotId}/integrations/resources/chatbot-embed-bubble`,
     });
 
-    return { chatbubbleDetails: data, isLoadingChatbubbleDetails: isLoading };
+    return { chatBubbleLink: data?.data, isLoadingChatBubbleLink: isLoading };
 };

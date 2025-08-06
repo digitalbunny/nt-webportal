@@ -21,6 +21,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const conversationId = params.conversationId;
     const chatbotId = params.chatbotId;
+
     return await apiRequest.get<MessageListType>(
         `/sessions/${chatbotId}/${conversationId}/messages`,
         MessageListSchema
@@ -36,7 +37,7 @@ export const useGetMessageList = (options?: MessageOptions) => {
 
     const { chatbotId } = useParams();
 
-    const { data, isLoading } = useFetch<typeof loader>({
+    const { data, isLoading, ...rest } = useFetch<typeof loader>({
         ...fetchOptions,
         resource: `/dashboard/ai-chatbot/${chatbotId}/conversations/${conversationId}/resources`,
     });
@@ -44,5 +45,6 @@ export const useGetMessageList = (options?: MessageOptions) => {
     return {
         isLoadingMessages: isLoading,
         messageList: data,
+        ...rest,
     };
 };

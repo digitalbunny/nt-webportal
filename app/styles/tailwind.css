@@ -7,80 +7,101 @@
 @plugin "@tailwindcss/forms";
 
 @theme {
-  /*region Font Config*/
-  --font-plus-jakarta-sans:
-    'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    /*region Font Config*/
+    --font-plus-jakarta-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-  /*endregion */
-
-  /*region Color config */
-  --color-primary-50: #f3f6f8;
-  --color-primary-100: #e1e9ec;
-  --color-primary-200: #c6d6db;
-  --color-primary-300: #9fb8c1;
-  --color-primary-400: #7093a0;
-  --color-primary-500: #557785;
-  --color-primary-600: #496371;
-  --color-primary-700: #40545e;
-  --color-primary-800: #3a4850;
-  --color-primary-900: #343f45;
-  --color-primary-950: #1f272d;
-  /*endregion */
-
-  /*region Color config */
-  --color-secondary-50: #f0fdf0;
-  --color-secondary-100: #dbfddd;
-  --color-secondary-200: #b9f9bd;
-  --color-secondary-300: #82f38b;
-  --color-secondary-400: #44e451;
-  --color-secondary-500: #1ccb2a;
-  --color-secondary-600: #12b620;
-  --color-secondary-700: #11841b;
-  --color-secondary-800: #13681b;
-  --color-secondary-900: #12551a;
-  --color-secondary-950: #033009;
-  /*endregion */
+    /*endregion */
+    /*region Color config */
+    --color-primary-50: #f3f6f8;
+    --color-primary-100: #e1e9ec;
+    --color-primary-200: #c6d6db;
+    --color-primary-300: #9fb8c1;
+    --color-primary-400: #7093a0;
+    --color-primary-500: #557785;
+    --color-primary-600: #496371;
+    --color-primary-700: #40545e;
+    --color-primary-800: #3a4850;
+    --color-primary-900: #343f45;
+    --color-primary-950: #1f272d;
+    /*endregion */
+    /*region Color config */
+    --color-secondary-50: #f0fdf0;
+    --color-secondary-100: #dbfddd;
+    --color-secondary-200: #b9f9bd;
+    --color-secondary-300: #82f38b;
+    --color-secondary-400: #44e451;
+    --color-secondary-500: #1ccb2a;
+    --color-secondary-600: #12b620;
+    --color-secondary-700: #11841b;
+    --color-secondary-800: #13681b;
+    --color-secondary-900: #12551a;
+    --color-secondary-950: #033009;
+    /*endregion */
 
 }
 
 
 @utility center {
-  @apply flex justify-center items-center;
+    @apply flex justify-center items-center;
 }
 
 @utility items-between {
-  @apply flex justify-between items-center;
+    @apply flex justify-between items-center;
 }
 
 @layer base {
-  /* Hide scrollbar for Chrome, Safari and Opera */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
 
 
-  body {
-    @apply font-plus-jakarta-sans;
-  }
+    body {
+        @apply font-plus-jakarta-sans;
+    }
 
-  input[type="checkbox"]  {
-    @apply rounded-md
-  }
+    input[type="checkbox"] {
+        @apply rounded-md
+    }
 
-  input[type="radio"], input[type="checkbox"] {
-    @apply border-gray-300 ring-transparent outline-none focus:ring-secondary-500 size-5
-  }
+    input[type="radio"], input[type="checkbox"] {
+        @apply border-gray-300 ring-transparent outline-none focus:ring-secondary-500 size-5
+    }
 
-  input[type="radio"]:checked, input[type="checkbox"]:checked {
-    @apply border-secondary-600 bg-secondary-500 hover:bg-secondary-500 focus:bg-secondary-500 focus:ring-secondary-500
-  }
+    input[type="radio"]:checked, input[type="checkbox"]:checked {
+        @apply border-secondary-600 bg-secondary-500 hover:bg-secondary-500 focus:bg-secondary-500 focus:ring-secondary-500
+    }
 }
 
 .tiptap {
-  outline: none;
+    outline: none;
 }
 
 .tiptap {
-  transition: height 100ms ease;
+    transition: height 100ms ease;
+}
+
+
+@keyframes typingBounce {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+.dot-animation {
+    @apply size-2 rounded-full inline-block animate-[typingBounce_1.2s_infinite];
+}
+
+.animation-delay-200 {
+    animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+    animation-delay: 0.4s;
 }

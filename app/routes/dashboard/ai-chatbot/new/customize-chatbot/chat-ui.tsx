@@ -109,8 +109,6 @@ const ChatUi = () => {
                 >
                     <div className={"mb-4 flex w-full justify-start"}>
                         <MessageCard
-                            name={"John Doe"}
-                            url="/images/ai-image-1.png"
                             text={"Hello"}
                             textClassName={`text-xs border bg-transparent `}
                             style={{
@@ -132,8 +130,6 @@ const ChatUi = () => {
                     </div>
                     <div className={"mb-4 flex w-full justify-end"}>
                         <MessageCard
-                            name={chatbotName ?? "AI Chatbot"}
-                            url={actualLogoUrl}
                             text={actualWelcomeMessage}
                             textClassName={`text-xs border-none`}
                             style={{

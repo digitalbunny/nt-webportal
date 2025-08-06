@@ -8,24 +8,20 @@ import { Fragment, useEffect, useState } from "react";
 import {
     useManageWhatsappIntegration,
     type WhatsappIntegrationFormType,
-} from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/whatsapp/index/manage-whatsapp-integration";
+} from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/$platformId/index/manage-whatsapp-integration";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import Card from "~/components/card";
-// import { fakeNetwork } from "r3-utils/utils";
 import Hide from "~/components/hide";
 import Modal from "~/components/modal";
 import renderFormField from "~/utils/render-form-field";
 
-export const action = async ({ request }: ActionFunctionArgs) => {
+export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
+    const chatbotId = params.chatbotId;
+    const platformId = params.platformId;
 
-    // await fakeNetwork(2000);
-    // return data({
-    //     message: "Whatsapp integration set up successfully.",
-    //     status: 201,
-    // });
-    return apiRequest.post("/chatbot/integration/whatsapp");
+    return apiRequest.post(`/chatbot/integrations/${chatbotId}/${platformId}`);
 };
 
 const WhatsappIntegration = () => {

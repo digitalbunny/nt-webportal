@@ -1,9 +1,8 @@
-import Avatar, { type AvatarProps } from "~/components/avatar";
 import Markdown from "react-markdown";
 import type { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
-type MessageCardProps = AvatarProps & {
+type MessageCardProps = {
     className?: string;
     text: string;
     textClassName?: string;
@@ -13,17 +12,7 @@ type MessageCardProps = AvatarProps & {
 };
 
 const MessageCard = (props: MessageCardProps) => {
-    const {
-        reverse,
-        className,
-        textClassName,
-        text,
-        children,
-        name,
-        url,
-        size,
-        style,
-    } = props; // Destructure style
+    const { reverse, className, textClassName, text, children, style } = props; // Destructure style
 
     const bubbleClass = twMerge(
         "rounded-xl border border-gray-200 p-3 font-sans text-sm text-gray-800",
@@ -39,11 +28,8 @@ const MessageCard = (props: MessageCardProps) => {
                 className
             )}
         >
-            <Avatar name={name} url={url} size={size} className="size-5" />
             <div className="flex-1 space-y-2">
                 <div className={bubbleClass} style={style}>
-                    {" "}
-                    {/* Apply the style prop here */}
                     <Markdown>{text}</Markdown>
                 </div>
                 {children}

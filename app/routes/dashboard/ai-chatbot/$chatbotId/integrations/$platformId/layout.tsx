@@ -6,9 +6,10 @@ const WhatsappIntegrationLayout = () => {
     const { chatbotId } = useParams();
     const { open, closeModal } = useRouteModal({
         navigateTo: {
-            url: `/dashboard/ai-chatbot/${chatbotId}/integrations/whatsapp`,
+            url: `/dashboard/ai-chatbot/${chatbotId}/integrations`,
         },
     });
+
     return (
         <Modal onClose={closeModal} isOpen={open}>
             <Modal.Panel>

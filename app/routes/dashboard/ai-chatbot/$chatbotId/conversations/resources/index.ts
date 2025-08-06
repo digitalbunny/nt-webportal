@@ -5,9 +5,9 @@ import {
     NoneEmptyStringSchema,
     PositiveNumberSchema,
 } from "r3-utils/zod-common";
+import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { QueryOptions } from "~/types";
-import { serializeQueryParams } from "r3-utils/utils";
 import { z } from "zod";
 
 export const ConversationSchema = z.object({
@@ -25,20 +25,26 @@ export type ConversationListType = z.infer<typeof ConversationListSchema>;
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const chatbotId = params.chatbotId;
+    const queryParams = parseSearchParams(request.url);
+
+    console.log(queryParams);
     return await apiRequest.get<ConversationListType>(
         `/sessions/${chatbotId}`,
-        ConversationListSchema
+        ConversationListSchema,
+        queryParams
     );
 };
 
 export type ConversationOptions = {
+    session_type?: string;
     status?: string;
-};
+} & QueryOptions;
 
 export const useGetConversationList = (
-    options?: ConversationOptions & QueryOptions & FetchOptionsWithoutResource
+    options?: ConversationOptions & FetchOptionsWithoutResource
 ) => {
-    const { q, page, page_size, status, ...fetchOptions } = options ?? {};
+    const { q, page, page_size, session_type, status, ...fetchOptions } =
+        options ?? {};
 
     const { chatbotId } = useParams();
 
@@ -46,6 +52,7 @@ export const useGetConversationList = (
         page,
         page_size,
         q,
+        session_type,
         status,
     });
 

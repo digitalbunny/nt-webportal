@@ -1,63 +1,98 @@
-import React, { type FC, useState } from "react";
-import BasicButton from "~/components/buttons/basic-button";
 import CodeBlock from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/code-block";
-import type { IntegrationsType } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
+import InsureData from "~/components/insure-data";
+import PageHeader from "~/components/page-header";
+import { SkeletonLoader } from "~/components/loaders";
+import { Tab } from "@headlessui/react";
+import { useGetChatbotDirectLink } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
 import { useGetChatBubbleScript } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/chatbot-embed-bubble";
 
-const IntegrateChatbotWidget: FC<IntegrationsType> = (integration) => {
-    const [method, setMethod] = useState<"chatbubble" | "direct">("chatbubble");
+const integrationMethods = [
+    { label: "ChatBubble", value: "chat-bubble" },
+    { label: "Direct Link", value: "direct" },
+];
 
-    const { chatbubbleDetails } = useGetChatBubbleScript();
+const IntegrateChatbotWidget = () => {
+    const { chatBubbleLink, isLoadingChatBubbleLink } =
+        useGetChatBubbleScript();
+    const { chatbotDirectLink, isLoadingChatbotDirectLink } =
+        useGetChatbotDirectLink();
 
     return (
         <div className={"space-y-8"}>
-            <div className={"flex flex-col gap-1"}>
-                <h1 className={"font-medium"}>Integrate Chatbot Widget</h1>
-                <p className={"text-sm font-light text-zinc-500"}>
-                    You can integrate your chatbot widget in your website using
-                    the following methods.
-                </p>
-            </div>
+            <PageHeader
+                title={"Integrate Chatbot Widget"}
+                description={`You can integrate your chatbot widget in your website using
+                    the following methods.`}
+            />
 
-            <div className="flex gap-2">
-                <BasicButton
-                    intent={"ghost"}
-                    className={`rounded-full border-gray-200 ${
-                        method === "chatbubble" ? "bg-gray-100" : ""
-                    }`}
-                    onClick={() => setMethod("chatbubble")}
-                >
-                    ChatBubble
-                </BasicButton>
-
-                <BasicButton
-                    intent={"ghost"}
-                    className={`rounded-full border-gray-200 ${
-                        method === "direct" ? "bg-gray-100" : ""
-                    }`}
-                    onClick={() => setMethod("direct")}
-                >
-                    Direct Link
-                </BasicButton>
-            </div>
-
-            <div className="mt-6">
-                {method === "chatbubble" && (
-                    <CodeBlock
-                        language="JavaScript"
-                        code={chatbubbleDetails?.data ?? ""}
-                    />
-                )}
-
-                {method === "direct" && (
-                    <CodeBlock
-                        language="typescript"
-                        code={integration.directLink}
-                    />
-                )}
-            </div>
+            <Tab.Group>
+                <Tab.List className={"flex gap-2"}>
+                    {integrationMethods.map(({ label, value }) => (
+                        <Tab
+                            key={value}
+                            value={value}
+                            className={({ selected }) =>
+                                `rounded-full border border-gray-200 px-4 py-2 text-sm ${
+                                    selected ? "bg-gray-100" : ""
+                                }`
+                            }
+                        >
+                            {label}
+                        </Tab>
+                    ))}
+                </Tab.List>
+                <Tab.Panels>
+                    <Tab.Panel>
+                        <InsureData
+                            data={chatBubbleLink}
+                            loading={isLoadingChatBubbleLink}
+                            loadingElement={<LoadingIntegrationCodeBlock />}
+                        >
+                            <CodeBlock
+                                language="JavaScript"
+                                code={String(chatBubbleLink)}
+                            />
+                        </InsureData>
+                    </Tab.Panel>
+                    <Tab.Panel>
+                        <InsureData
+                            data={chatbotDirectLink}
+                            loading={isLoadingChatbotDirectLink}
+                            loadingElement={<LoadingIntegrationCodeBlock />}
+                        >
+                            <CodeBlock
+                                language="typescript"
+                                code={String(chatbotDirectLink)}
+                            />
+                        </InsureData>
+                    </Tab.Panel>
+                </Tab.Panels>
+            </Tab.Group>
         </div>
     );
 };
 
 export default IntegrateChatbotWidget;
+
+export const LoadingIntegrationCodeBlock = () => {
+    return (
+        <div className="mt-6">
+            <div className={"relative w-96 rounded-2xl bg-zinc-100 p-1"}>
+                <div className={"flex items-center justify-between p-2"}>
+                    <SkeletonLoader className={"h-4 w-48"} />
+                    <SkeletonLoader className={"size-4"} />
+                </div>
+
+                <div
+                    className={
+                        "flex h-36 flex-col justify-center space-y-1 rounded-b-2xl bg-white p-4"
+                    }
+                >
+                    <SkeletonLoader className={"h-4 w-full"} />
+                    <SkeletonLoader className={"h-4 w-full"} />
+                    <SkeletonLoader className={"h-4 w-24"} />
+                </div>
+            </div>
+        </div>
+    );
+};

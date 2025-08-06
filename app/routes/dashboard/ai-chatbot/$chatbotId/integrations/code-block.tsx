@@ -16,7 +16,11 @@ const CodeBlock = ({ code }: { code: string; language?: string }) => {
     };
 
     return (
-        <div className={"relative w-96 rounded-2xl bg-zinc-100 p-2"}>
+        <div
+            className={
+                "relative w-96 overflow-hidden rounded-2xl bg-zinc-100 p-2"
+            }
+        >
             <div
                 className={
                     "flex items-center justify-between text-xs font-light"
@@ -28,7 +32,13 @@ const CodeBlock = ({ code }: { code: string; language?: string }) => {
                     onClick={handleCopy}
                 />
             </div>
-            <div className={"rounded-md bg-[#ffffff] p-2 text-xs"}>{code}</div>
+            <div
+                className={
+                    "flex-1 overflow-hidden rounded-md bg-[#ffffff] p-2 text-xs text-wrap break-all"
+                }
+            >
+                {code}
+            </div>
             {copied && (
                 <div className="absolute -top-4 right-2 text-xs">Copied!</div>
             )}
