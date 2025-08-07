@@ -3,7 +3,7 @@ import InsureData from "~/components/insure-data";
 import PageHeader from "~/components/page-header";
 import { SkeletonLoader } from "~/components/loaders";
 import { Tab } from "@headlessui/react";
-import { useGetChatbotDirectLink } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
+import { useGetChatbotDirectLink } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/direct-link";
 import { useGetChatBubbleScript } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/chatbot-embed-bubble";
 
 const integrationMethods = [

@@ -15,6 +15,7 @@ import Card from "~/components/card";
 import Hide from "~/components/hide";
 import Modal from "~/components/modal";
 import renderFormField from "~/utils/render-form-field";
+import { toast } from "sonner";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
@@ -41,7 +42,11 @@ const WhatsappIntegration = () => {
     };
 
     useEffect(() => {
-        if (actionData && actionData.status == 201) setConfirmed(true);
+        console.log(["===> Action Data"], actionData);
+        if (actionData) {
+            if (actionData.status == 201) setConfirmed(true);
+            else toast.error(actionData?.data.detail);
+        }
     }, [actionData]);
 
     return (

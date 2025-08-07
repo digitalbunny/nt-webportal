@@ -475,6 +475,7 @@ export class ApiRequest {
             `${url}?${urlSearchParams}`,
             { token: this.#token }
         );
+        console.log(data);
         if (error) throwError(error);
 
         return validateApiResponse<TData>(data, validationSchema);
