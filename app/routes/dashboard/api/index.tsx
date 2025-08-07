@@ -1,67 +1,105 @@
+import { type ColumnHeader, createTable } from "~/components/table-v2";
+import { FolderSearchIcon, PlusIcon } from "~/components/icons";
+import ApiListItem from "~/routes/dashboard/api/api-list-item";
+import ApiListLoading from "~/routes/dashboard/api/api-list-loading";
+import type { ApiTokenType } from "~/routes/dashboard/api/resources";
 import Card from "~/components/card";
-import CopyButton from "~/components/buttons/copy-button";
-import { Link } from "react-router";
+import { GeneralErrorBoundary } from "~/components/error-boundary";
+import InsureData from "~/components/insure-data";
+import LinkButton from "~/components/buttons/link-button";
+import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
-import { useAppContext } from "~/providers/app-provider";
+//import Pagination from "~/components/pagination";
+import SearchBox from "~/components/search-box";
+import { useEmptyState } from "~/hooks/useEmptyState";
+
+const columnHeaders: ColumnHeader[] = [
+    { id: "token", label: "API Token" },
+    { id: "createdAt", label: "Created At" },
+    { id: "lastUsed", label: "Last Used" },
+    { id: "createdBy", label: "Created By" },
+    { id: "actions", label: "Actions" },
+];
+
+const Table = createTable<ApiTokenType>();
 
 const ApiKeys = () => {
-    const { authUser } = useAppContext();
+    const fakeApiKeys: ApiTokenType[] = [
+        {
+            createdAt: "2025-07-15T10:30:00Z",
+            createdBy: "John Doe",
+            id: 1,
+            lastUsed: "2025-08-01T14:00:00Z",
+            name: "JAPI12",
+        },
+        {
+            createdAt: "2025-07-20T09:00:00Z",
+            createdBy: "Jane Smith",
+            id: 2,
+            lastUsed: "2025-08-01T14:00:00Z",
+            name: "JAPI2",
+        },
+    ];
+
+    const EmptyState = useEmptyState({
+        NoDataIcon: FolderSearchIcon,
+        noDataText: `There are no API Keys at the moment. 
+        This section will populate after creating API Keys.`,
+        noDataTitle: "No API Keys Available!",
+        shouldShow: false,
+    });
 
     return (
-        <div className="space-y-8 p-8">
-            <PageHeader
-                title={"API Token"}
-                description={
-                    "Keys to authorize access and ensure smooth integration with Notify Services"
-                }
-            />
-            <Card className={"w-fit py-0"}>
-                <div
-                    className={
-                        "flex items-center justify-between rounded-t-xl bg-gray-50 p-2"
+        <>
+            <Outlet />
+            <div className="space-y-8 p-8">
+                <PageHeader
+                    title={"Generated Keys"}
+                    description={
+                        "As a developer, you have full control over your API keys. Generate, view, and revoke API keys securely. Protect your keys to prevent unauthorized access and ensure smooth integration with Notify services."
                     }
                 >
-                    <h1 className={"text-sm font-semibold"}>API Token</h1>
-                    <CopyButton textToCopy={authUser?.token ?? ""} />
-                </div>
-                <div className={"p-4 text-sm text-gray-500"}>
-                    {authUser?.token}
-                </div>
-            </Card>
-            <Card className={"w-fit py-0"}>
-                <div
-                    className={
-                        "flex items-center justify-between rounded-t-xl bg-gray-50 p-2"
-                    }
-                >
-                    <h1 className={"text-sm font-semibold"}>Base URL</h1>
-                    <CopyButton textToCopy={"https://api.notify.africa/v2"} />
-                </div>
-                <div className={"p-4 text-sm text-gray-500"}>
-                    <Link
-                        to={"https://api.notify.africa/v2"}
-                        className={"hover:text-secondary-500 underline"}
+                    <LinkButton
+                        href={"new"}
+                        intent={"primary"}
+                        leftIcon={<PlusIcon className="size-4" />}
                     >
-                        https://api.notify.africa/v2
-                    </Link>
-                </div>
-            </Card>
+                        Create New API key
+                    </LinkButton>
+                </PageHeader>
+                <Card className="space-y-4">
+                    <div className="flex flex-wrap justify-between gap-4 px-5">
+                        <SearchBox />
+                    </div>
 
-            <div className={"space-y-2"}>
-                <h1 className={"text-sm font-semibold"}>Documentation:</h1>
-                <Link
-                    to={
-                        "https://docs.notify.africa/docs/api-token/obtain-api-token"
-                    }
-                    className={
-                        "hover:text-secondary-500 text-sm font-light text-gray-500 underline"
-                    }
-                >
-                    https://docs.notify.africa/docs/api-token/obtain-api-token
-                </Link>
+                    <Table data={fakeApiKeys ?? []} disableRowSelection={true}>
+                        <Table.Header headers={columnHeaders} />
+                        <InsureData
+                            data={fakeApiKeys}
+                            loading={false}
+                            loadingElement={<ApiListLoading />}
+                        >
+                            <Table.Body>
+                                {(apiToken) => <ApiListItem {...apiToken} />}
+                            </Table.Body>
+                        </InsureData>
+                    </Table>
+
+                    <EmptyState />
+
+                    {/*<Pagination totalCount={totalRecords} pageSize={10} />*/}
+                </Card>
             </div>
-        </div>
+        </>
     );
 };
 
 export default ApiKeys;
+
+export const ErrorBoundary = () => {
+    return (
+        <GeneralErrorBoundary
+            className={"h-auto w-full rounded-xl px-10 py-4"}
+        />
+    );
+};

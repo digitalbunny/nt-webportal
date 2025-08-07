@@ -17,7 +17,7 @@ const PageHeader = (props: PageHeaderProps) => {
                 props.className
             )}
         >
-            <div className="w-3/5 space-y-2 md:w-1/2 xl:w-2/5">
+            <div className="w-3/5 space-y-2 md:w-1/2 xl:w-3/5">
                 <h2
                     className={twMerge(
                         "text-primary-950 text-lg font-medium lg:text-xl",
