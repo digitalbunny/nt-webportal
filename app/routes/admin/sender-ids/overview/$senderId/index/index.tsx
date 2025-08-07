@@ -45,7 +45,7 @@ const SenderIdOverviewDetails = () => {
         },
         {
             label: "Use Case",
-            value: `${senderIdDetail?.purpose}`,
+            value: `${senderIdDetail?.description}`,
         },
     ];
 

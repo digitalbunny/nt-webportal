@@ -13,7 +13,7 @@ const CampaignListItem = ({ campaign }: CampaignListItemProps) => {
 
     return (
         <TableRow rowId={String(campaign.id)}>
-            <TableCell>{campaign.created_by}</TableCell>
+            <TableCell>{campaign.createdBy}</TableCell>
             <TableCell className="font-semibold">{campaign.name}</TableCell>
             <TableCell>
                 <div className="flex items-center gap-3">
@@ -29,10 +29,10 @@ const CampaignListItem = ({ campaign }: CampaignListItemProps) => {
                 </div>
             </TableCell>
             <TableCell className="text-neutral-500">
-                {campaign.total_messages.toLocaleString()}
+                {campaign.totalMessages.toLocaleString()}
             </TableCell>
             <TableCell className="text-neutral-500">
-                {campaign.delivery_rate}
+                {campaign.deliveryRate}
             </TableCell>
             <TableCell>
                 <LinkButton

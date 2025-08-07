@@ -12,7 +12,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.remove(`/templates/delete/${templateId}`, {
+    return await apiRequest.remove(`/templates/${templateId}`, {
         onErrorRedirectUrl: "/dashboard/campaigns/templates",
         onSuccessRedirectUrl: "/dashboard/campaigns/templates",
         successMessage: "Successfully deleted the template",

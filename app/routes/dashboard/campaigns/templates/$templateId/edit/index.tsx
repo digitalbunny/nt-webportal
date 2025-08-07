@@ -6,7 +6,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const templateId = String(params.templateId);
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.put(`/templates/update/${templateId}`, {
+    return await apiRequest.patch(`/templates/${templateId}`, {
         onSuccessRedirectUrl: "/dashboard/campaigns/templates",
         successMessage: "Successfully updated template",
     });

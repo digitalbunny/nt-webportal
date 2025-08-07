@@ -1,30 +1,26 @@
+import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
-import {
-    ListSchema,
-    SystemStatusSchema,
-    TimestampSchema,
-} from "~/utils/zod-common";
 import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
+import { SystemStatusSchema, TimestampSchema } from "~/utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
-import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import type { QueryOptions } from "~/types";
 import { z } from "zod";
 
 export const SenderIdSchema = TimestampSchema.extend({
-    access: NoneEmptyStringSchema("access"),
+    access: z.number().optional(),
+    description: NoneEmptyStringSchema("description"),
     id: z.coerce.number({
         message: "id must be a number",
     }),
     name: NoneEmptyStringSchema("name"),
-    purpose: NoneEmptyStringSchema("purpose"),
-    sample: NoneEmptyStringSchema("sample"),
+    ownerId: z.number({ message: "owner id must be a number" }).optional(),
+    sample: NoneEmptyStringSchema("sample").optional(),
     statusId: SystemStatusSchema,
-    user_id: NoneEmptyStringSchema("sender_id"),
 });
 
 export type TypeSenderId = z.infer<typeof SenderIdSchema>;
-export const SenderIdListSchema = ListSchema(SenderIdSchema);
+export const SenderIdListSchema = ApiListSchema(SenderIdSchema);
 
 export type TypeSenderIdList = z.infer<typeof SenderIdListSchema>;
 
@@ -34,7 +30,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const queryParams = parseSearchParams(request.url);
 
     return await apiRequest.get<TypeSenderIdList>(
-        "/sender-ids/list",
+        "/sms/sender-ids",
         SenderIdListSchema,
         queryParams
     );

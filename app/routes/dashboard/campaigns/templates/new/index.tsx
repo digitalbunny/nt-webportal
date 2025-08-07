@@ -14,7 +14,7 @@ import useRouteModal from "~/hooks/useRouteModal";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.post("/templates/create", {
+    return await apiRequest.post("/templates", {
         onSuccessRedirectUrl: "/dashboard/campaigns/templates",
         successMessage: "Successfully created a template",
     });

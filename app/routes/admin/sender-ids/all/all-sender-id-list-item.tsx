@@ -10,9 +10,9 @@ export type AllSenderIdListItemProps = {
 const AllSenderIdListItem = ({ senderId }: AllSenderIdListItemProps) => {
     return (
         <TableRow rowId={String(senderId.id)}>
-            <TableCell className="w-56">{senderId.user_id}</TableCell>
+            <TableCell className="w-56">{senderId.ownerId}</TableCell>
             <TableCell className="w-56">{senderId.name}</TableCell>
-            <TableCell className="w-56">{senderId.purpose}</TableCell>
+            <TableCell className="w-56">{senderId.description}</TableCell>
             <TableCell className="w-40">
                 {new Date(senderId.createdAt).toLocaleDateString()}
             </TableCell>

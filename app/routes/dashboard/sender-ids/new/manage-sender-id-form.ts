@@ -9,10 +9,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const SenderIdFormSchema = z.object({
-    access: z.string().default("private").optional(),
+    access: NoneEmptyStringSchema("access"),
+    description: NoneEmptyStringSchema("description"),
     name: NoneEmptyStringSchema("name").min(4).max(11),
-    purpose: NoneEmptyStringSchema("purpose"),
-    sample: NoneEmptyStringSchema("sample"),
+    sampleText: NoneEmptyStringSchema("sampleText"),
 });
 
 export type TypeSenderIdForm = z.infer<typeof SenderIdFormSchema>;
@@ -28,18 +28,16 @@ export default function useManageSenderIdForm() {
         register,
         formState: { errors },
     } = useForm<TypeSenderIdForm>({
-        defaultValues: activeSenderId
-            ? {
-                  access: activeSenderId.access,
-                  name: activeSenderId.name,
-                  purpose: activeSenderId.purpose,
-                  sample: activeSenderId.sample,
-              }
-            : {
-                  access: "private",
-              },
+        defaultValues: {
+            access: String(activeSenderId?.access),
+            description: activeSenderId?.description,
+            name: activeSenderId?.name,
+            sampleText: activeSenderId?.sample,
+        },
         resolver: zodResolver(SenderIdFormSchema),
     });
+
+    console.log(errors);
 
     const fields: FormField<TypeSenderIdForm>[] = [
         {
@@ -51,9 +49,9 @@ export default function useManageSenderIdForm() {
             type: "text",
         },
         {
-            hasError: !!errors.purpose?.message,
-            label: "Purpose",
-            name: "purpose",
+            hasError: !!errors.description?.message,
+            label: "Description",
+            name: "description",
             placeholder: "e.g. For news and updates about our platform",
             register,
         },
@@ -64,16 +62,17 @@ export default function useManageSenderIdForm() {
             label: "Access",
             name: "access",
             options: [
-                { label: "Public", value: "public" },
-                { label: "Private", value: "private" },
+                { label: "Public", value: "1" },
+                { label: "Private", value: "2" },
             ],
             placeholder: "Select sender id access type",
+            register,
         },
         {
-            hasError: !!errors.sample?.message,
+            hasError: !!errors.sampleText?.message,
             inputType: "textarea",
             label: "Sample Text",
-            name: "sample",
+            name: "sampleText",
             register,
         },
     ];

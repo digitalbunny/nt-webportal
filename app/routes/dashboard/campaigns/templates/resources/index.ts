@@ -1,16 +1,13 @@
+import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
-import { ListSchema, TimestampSchema } from "~/utils/zod-common";
-import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
-import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import type { QueryOptions } from "~/types";
+import { serializeQueryParams } from "r3-utils/utils";
+import { TimestampSchema } from "~/utils/zod-common";
 import { z } from "zod";
 
 export const TemplateSchema = TimestampSchema.extend({
-    added_by: z.coerce.number({
-        message: "added_by must be a number",
-    }),
     id: z.coerce.number({
         message: "id must be a number",
     }),
@@ -20,19 +17,22 @@ export const TemplateSchema = TimestampSchema.extend({
 
 export type TypeTemplate = z.infer<typeof TemplateSchema>;
 
-export const TemplateResponseSchema = ListSchema(TemplateSchema);
+export const TemplateResponseSchema = ApiListSchema(TemplateSchema);
 export type TypeTemplateResponse = z.infer<typeof TemplateResponseSchema>;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    const queryParams = parseSearchParams(request.url);
+    //const queryParams = parseSearchParams(request.url);
 
-    return await apiRequest.get<TypeTemplateResponse>(
-        `/templates/list`,
-        TemplateResponseSchema,
-        queryParams
+    const response = await apiRequest.get<TypeTemplateResponse>(
+        `/templates`,
+        TemplateResponseSchema
+        //queryParams
     );
+
+    console.log(["=========templates"], response);
+    return response;
 };
 
 export type useGetTemplateOptions = QueryOptions & FetchOptionsWithoutResource;

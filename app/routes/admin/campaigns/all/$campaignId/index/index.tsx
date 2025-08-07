@@ -23,7 +23,7 @@ const CampaignDetails = () => {
     const basicDetails: DataListItemProps[] = [
         {
             label: "Customer Name",
-            value: `${campaign?.created_by}`,
+            value: `${campaign?.createdBy}`,
         },
         {
             label: "Campaign Name",
@@ -36,14 +36,14 @@ const CampaignDetails = () => {
         },
         {
             label: "Start Date",
-            value: campaign?.start_date
-                ? new Date(campaign?.start_date).toDateString()
+            value: campaign?.startDate
+                ? new Date(campaign?.startDate).toDateString()
                 : "N/A",
         },
         {
             label: "End Date",
-            value: campaign?.end_date
-                ? new Date(campaign?.end_date).toDateString()
+            value: campaign?.endDate
+                ? new Date(campaign?.endDate).toDateString()
                 : "N/A",
         },
         {
@@ -52,7 +52,7 @@ const CampaignDetails = () => {
         },
         {
             label: "Sender ID",
-            value: `${campaign?.sender_id}`,
+            value: `${campaign?.senderId}`,
         },
         {
             label: "Groups",
@@ -72,15 +72,15 @@ const CampaignDetails = () => {
     const metricDetails: DataListItemProps[] = [
         {
             label: "Total Recipients",
-            value: `${statistics?.total_messages.toLocaleString()}`,
+            value: `${statistics?.totalMessages.toLocaleString()}`,
         },
         {
             label: "Message Delievered",
-            value: `${statistics?.delivered_messages}`,
+            value: `${statistics?.deliveredMessages}`,
         },
         {
             label: "Delivery Rate (%)",
-            value: `${statistics?.delivery_rate}`,
+            value: `${statistics?.deliveryRate}`,
         },
     ];
 

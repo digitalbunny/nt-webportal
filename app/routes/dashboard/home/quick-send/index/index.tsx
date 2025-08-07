@@ -50,12 +50,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     const isFormData = contentType?.includes("form-data");
     if (isFormData)
-        return await apiRequest.post("/smses/file/send", {
+        return await apiRequest.post("/sms/file-upload", {
             isFormData: true,
             onErrorRedirectUrl: "/dashboard/home/quick-send?tab=multiple",
         });
 
-    return await apiRequest.post("/send-sms", {
+    return await apiRequest.post("/sms/messages", {
         isFormData: false,
         onErrorRedirectUrl: "/dashboard/home",
         onSuccessRedirectUrl: "/dashboard/home",
@@ -85,7 +85,7 @@ const QuickSend = () => {
         fields,
         setError,
         message,
-        recipients,
+        recipient,
         inputMessageCount,
         setValue,
     } = useManageQuickSendForm({
@@ -105,7 +105,7 @@ const QuickSend = () => {
     const handleTabChange = (id: string) => {
         setSearchParam({ tab: id });
         setExcelFile(undefined);
-        setValue("recipients", "");
+        setValue("recipient", "");
     };
 
     const handleFileChange = (file: File) => {
@@ -119,8 +119,8 @@ const QuickSend = () => {
 
     const onSubmit = (values: TypeQuickSendForm) => {
         setIsSingleSendMode(false);
-        if (excelFile == undefined && recipients == "") {
-            setError("recipients", {
+        if (excelFile == undefined && recipient == "") {
+            setError("recipient", {
                 message: `receipients must be provided either by 
                 uploading file with contacts or writing them manually`,
             });
@@ -128,20 +128,20 @@ const QuickSend = () => {
         if (excelFile) {
             const formData = new FormData();
 
-            formData.append("schedule", values.schedule);
-            formData.append("sender_id", values.sender_id);
-            formData.append("message", values.sms);
-            formData.append("sms_file", excelFile);
+            formData.append("senderId", values.senderId);
+            formData.append("content", values.content);
+            formData.append("file", excelFile);
 
             submit(formData, { encType: "multipart/form-data" });
         } else {
             submit({
                 ...values,
-                recipients: values?.recipients
-                    ?.split(",")
-                    .map((el: string) => ({
-                        number: Number(el),
-                    })),
+                scheduledAt: null,
+                // recipients: values?.recipient
+                //     ?.split(",")
+                //     .map((el: string) => ({
+                //         number: Number(el),
+                //     })),
             });
         }
     };

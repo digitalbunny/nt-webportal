@@ -29,7 +29,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     return await apiRequest.post("/campaigns/create", {
         onSuccessRedirectUrl: "/dashboard/campaigns/all",
-        successMessage: "Successfully created a the campaign",
+        successMessage: "Successfully created the campaign",
     });
 };
 
@@ -73,7 +73,7 @@ const ComposeCampaign = () => {
         senderIds: senderIds?.data ?? [],
     });
 
-    const selectedSenderId = watch("sender_id");
+    const selectedSenderId = watch("senderId");
 
     const isTaarifaSelected =
         senderIds?.data?.find((s) => s.id === Number(selectedSenderId))
@@ -102,7 +102,7 @@ const ComposeCampaign = () => {
     const onSubmit = (values: TypeCompaignFormForm) => {
         const data = {
             ...values,
-            group_ids: values.group_ids.map((group) => group.value),
+            groupIds: values.groupIds.map((group) => group.value),
         };
         submit(data);
     };

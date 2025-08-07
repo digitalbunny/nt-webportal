@@ -28,8 +28,8 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
     };
 
     const canShowActionDropdown =
-        (senderId.access === "public" && authUser?.roleId === 1) ||
-        senderId.access === "private";
+        (senderId.access === 1 && authUser?.roleId === 1) ||
+        senderId.access === 2;
 
     return (
         <TableRow
@@ -37,7 +37,7 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
             className="group hover:bg-secondary-100/10 transition-colors duration-200"
         >
             <TableCell className="w-56">{senderId.name}</TableCell>
-            <TableCell className="w-56">{senderId.purpose}</TableCell>
+            <TableCell className="w-56">{senderId.description}</TableCell>
             <TableCell className="w-40">
                 {new Date(senderId.createdAt).toLocaleDateString()}
             </TableCell>

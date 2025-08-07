@@ -15,7 +15,7 @@ import useRouteModal from "~/hooks/useRouteModal";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.post("/sender-ids/create", {
+    return await apiRequest.post("/sms/sender-ids", {
         onSuccessRedirectUrl: "/dashboard/sender-ids",
         successMessage: "Successfully created sender id",
     });
@@ -30,7 +30,12 @@ const NewSenderId = () => {
     const { handleSubmit, fields } = useManageSenderIdForm();
 
     const onSubmit = (values: TypeSenderIdForm) => {
-        submit(values);
+        const payload = {
+            ...values,
+            access: Number(values.access),
+        };
+
+        submit(payload);
     };
 
     return (
