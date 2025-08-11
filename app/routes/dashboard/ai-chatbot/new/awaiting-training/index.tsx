@@ -1,6 +1,7 @@
 import { data, useLoaderData, useSearchParams } from "react-router";
 import { PaintBoardIcon, RobotIcon } from "~/components/icons";
 import React, { useEffect, useRef, useState } from "react";
+import { CHATBOT_STATUS } from "~/constants";
 import { env } from "~/utils/env.server";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import LinkButton from "~/components/buttons/link-button";
@@ -37,7 +38,7 @@ const AwaitingTraining = () => {
     useEffect(() => {
         setTrainingProgress(currentTrainingStatus);
 
-        if (currentTrainingStatus === "SUCCESS") {
+        if (currentTrainingStatus?.value === CHATBOT_STATUS.SUCCESS) {
             setShowSuccess(true);
             audioRef.current = new Audio(SUCCESS_SOUND);
             audioRef.current.volume = 0.5;
@@ -48,15 +49,15 @@ const AwaitingTraining = () => {
                     console.error("Audio playback failed:", error);
                 });
             }
-        } else if (currentTrainingStatus === "FAILED") {
+        } else if (currentTrainingStatus?.value === CHATBOT_STATUS.FAILED) {
             setShowSuccess(false);
         }
 
         console.log(["Current training status --->", currentTrainingStatus]);
         let messageInterval: NodeJS.Timeout | undefined = undefined;
         if (
-            currentTrainingStatus !== "SUCCESS" &&
-            currentTrainingStatus !== "FAILED"
+            currentTrainingStatus?.value !== CHATBOT_STATUS.SUCCESS &&
+            currentTrainingStatus?.value !== CHATBOT_STATUS.FAILED
         ) {
             messageInterval = setInterval(() => {
                 setCurrentMessageIndex(
@@ -84,24 +85,27 @@ const AwaitingTraining = () => {
             >
                 <img src={"/images/chatbot-bg.png"} alt={"chatbot"} />
 
-                {!showSuccess && currentTrainingStatus !== "FAILED" && (
-                    <div className={"text-center"}>
-                        <h1 className={"text-xl font-semibold"}>
-                            Training Your Assistant
-                        </h1>
-                        <p className={"text-sm font-light text-gray-500"}>
-                            Hang tight, we&apos;re making your assistant
-                            smarter...
-                        </p>
-                    </div>
-                )}
+                {!showSuccess &&
+                    currentTrainingStatus?.value !== CHATBOT_STATUS.FAILED && (
+                        <div className={"text-center"}>
+                            <h1 className={"text-xl font-semibold"}>
+                                Training Your Assistant
+                            </h1>
+                            <p className={"text-sm font-light text-gray-500"}>
+                                Hang tight, we&apos;re making your assistant
+                                smarter...
+                            </p>
+                        </div>
+                    )}
 
                 <div className={"w-full space-y-4 text-center"}>
-                    {!showSuccess && currentTrainingStatus !== "FAILED" && (
-                        <p className={"text-secondary-500 text-sm"}>
-                            {trainingMessages[currentMessageIndex]}
-                        </p>
-                    )}
+                    {!showSuccess &&
+                        currentTrainingStatus?.value !==
+                            CHATBOT_STATUS.FAILED && (
+                            <p className={"text-secondary-500 text-sm"}>
+                                {trainingMessages[currentMessageIndex]}
+                            </p>
+                        )}
 
                     {showSuccess && (
                         <div className={"flex flex-col items-center space-y-4"}>
@@ -115,7 +119,7 @@ const AwaitingTraining = () => {
                         </div>
                     )}
 
-                    {currentTrainingStatus === "FAILED" && (
+                    {currentTrainingStatus?.value === CHATBOT_STATUS.FAILED && (
                         <div className={"flex flex-col items-center space-y-4"}>
                             <h1 className={"text-xl font-medium text-red-600"}>
                                 Training Failed!
@@ -150,7 +154,7 @@ const AwaitingTraining = () => {
                             View Chatbot
                         </LinkButton>
                     )}
-                    {currentTrainingStatus === "FAILED" && (
+                    {currentTrainingStatus?.value === CHATBOT_STATUS.FAILED && (
                         <LinkButton
                             href={`/dashboard/ai-chatbot/new/customize-chatbot${chatbotId ? `?chatbot_id=${chatbotId}` : ""}`}
                             leftIcon={

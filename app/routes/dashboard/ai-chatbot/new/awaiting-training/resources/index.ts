@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { ApiDetailsSchema } from "r3-utils/zod-common";
+import { CHATBOT_STATUS } from "~/constants";
+import type { EnumLabelValueMap } from "~/types";
 import { z } from "zod";
 
 interface UseTrainingStatusSSEResult {
@@ -8,12 +10,39 @@ interface UseTrainingStatusSSEResult {
     isLoadingSSE: boolean;
 }
 
+const trainingStatusSSEMap: EnumLabelValueMap = {
+    [CHATBOT_STATUS.SUCCESS]: {
+        badgeType: "success",
+        label: "Success",
+        value: CHATBOT_STATUS.SUCCESS,
+    },
+    [CHATBOT_STATUS.FAILED]: {
+        badgeType: "danger",
+        label: "Failed",
+        value: CHATBOT_STATUS.FAILED,
+    },
+    [CHATBOT_STATUS.PENDING]: {
+        badgeType: "warning",
+        label: "Pending",
+        value: CHATBOT_STATUS.PENDING,
+    },
+    [CHATBOT_STATUS.STARTED]: {
+        badgeType: "info",
+        label: "Started",
+        value: CHATBOT_STATUS.STARTED,
+    },
+};
+
+export const TrainingStatusSSESchema = z.coerce
+    .number({ message: "training status must be a number" })
+    .transform((status) => trainingStatusSSEMap[status]);
+
 export const AwaitingTrainingStatusSchema = z
     .object({
         knowledge_id: z.string(),
         sitemap_url: z.string().nullable().optional(),
         source_url: z.string(),
-        status: z.enum(["FAILED", "PENDING", "SUCCESS"]),
+        status: TrainingStatusSSESchema,
         summary_url: z.string().nullable().optional(),
     })
     .passthrough();

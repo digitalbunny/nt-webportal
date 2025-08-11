@@ -1,5 +1,6 @@
 import React, { type FC, useEffect, useRef, useState } from "react";
 import { RobotIcon, ShareIcon2 } from "~/components/icons";
+import { CHATBOT_STATUS } from "~/constants";
 import IconButton from "~/components/buttons/icon-button";
 import LinkButton from "~/components/buttons/link-button";
 import { toast as sonnerToast } from "sonner";
@@ -18,7 +19,7 @@ export function ProgressToast() {
     useEffect(() => {
         let messageInterval: NodeJS.Timeout | undefined;
 
-        if (trainingProgress === "PENDING") {
+        if (trainingProgress?.value === CHATBOT_STATUS.STARTED) {
             messageInterval = setInterval(() => {
                 setCurrentMessageIndex(
                     (prevIndex) => (prevIndex + 1) % trainingMessages.length
@@ -26,7 +27,7 @@ export function ProgressToast() {
             }, 3000);
         }
 
-        if (trainingProgress === "SUCCESS") {
+        if (trainingProgress?.value === CHATBOT_STATUS.SUCCESS) {
             audioRef.current = new Audio(SUCCESS_SOUND);
             audioRef.current.volume = 0.5;
 
@@ -62,7 +63,7 @@ export function ProgressToast() {
             />
             <div className="flex flex-1 items-center">
                 <ProgressModalContent
-                    trainingProgress={trainingProgress}
+                    trainingProgress={trainingProgress?.value}
                     currentMessageIndex={currentMessageIndex}
                 />
             </div>
@@ -71,30 +72,30 @@ export function ProgressToast() {
 }
 
 export const ProgressModalContent: FC<{
-    trainingProgress: string | null | undefined;
+    trainingProgress?: number;
     currentMessageIndex: number;
 }> = ({ trainingProgress, currentMessageIndex }) => {
     const progressModalInfo = () => {
         switch (trainingProgress) {
-            case "PENDING":
+            case CHATBOT_STATUS.STARTED:
                 return {
                     description: "",
-                    status: "PENDING",
+                    status: CHATBOT_STATUS.PENDING,
                     title: "Your chatbot is training",
                 };
-            case "SUCCESS":
+            case CHATBOT_STATUS.SUCCESS:
                 return {
                     description: `Your assistant has been
                         successfully trained and is now
                         ready to start handling
                         conversations.`,
-                    status: "SUCCESS",
+                    status: CHATBOT_STATUS.SUCCESS,
                     title: "Your chatbot is ready!",
                 };
-            case "FAILED":
+            case CHATBOT_STATUS.FAILED:
                 return {
                     description: "Please try again or check logs.",
-                    status: "FAILED",
+                    status: CHATBOT_STATUS.FAILED,
                     title: "Training Failed!",
                 };
             default:
@@ -119,7 +120,7 @@ export const ProgressModalContent: FC<{
                     onClick={() => sonnerToast.dismiss()}
                 />
             </div>
-            {progressModalInfo().status === "PENDING" ? (
+            {progressModalInfo().status === CHATBOT_STATUS.STARTED ? (
                 <div className={"text-secondary-500 flex max-w-[90%] gap-2"}>
                     <span className="text-xs">
                         {trainingMessages[currentMessageIndex]}
@@ -130,7 +131,7 @@ export const ProgressModalContent: FC<{
                     {progressModalInfo().description}
                 </p>
             )}
-            {trainingProgress === "SUCCESS" && (
+            {trainingProgress === CHATBOT_STATUS.SUCCESS && (
                 <div className={"mt-2 flex gap-2"}>
                     <LinkButton
                         leftIcon={

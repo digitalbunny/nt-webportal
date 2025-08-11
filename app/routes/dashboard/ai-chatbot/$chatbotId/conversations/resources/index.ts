@@ -37,7 +37,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 
 export type ConversationOptions = {
     session_type?: string;
-    status?: string;
+    status?: "chatbubble" | "whatsapp";
 } & QueryOptions;
 
 export const useGetConversationList = (

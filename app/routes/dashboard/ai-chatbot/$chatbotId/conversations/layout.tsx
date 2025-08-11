@@ -7,12 +7,14 @@ import { useSearchParamsState } from "r3-utils/hooks";
 
 const conversationTabs = [
     { label: "Chat Bubble", value: "chatbubble" },
-    { label: "Whatsapp", value: "Whatsapp" },
+    { label: "Whatsapp", value: "whatsapp" },
 ];
 
 const ConversationsLayout = () => {
     const [searchParams, setSearchParams] =
-        useSearchParamsState<ConversationOptions>();
+        useSearchParamsState<ConversationOptions>({
+            session_type: "chatbubble",
+        });
 
     return (
         <section className="grid h-full grid-cols-4 overflow-hidden">

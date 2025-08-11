@@ -1,6 +1,7 @@
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
 import { toast as notify, Toaster } from "sonner";
 import React, { type FC, useEffect } from "react";
+import { CHATBOT_STATUS } from "~/constants";
 import { ProgressToast } from "~/components/progress-toast";
 import type { ToastMessage } from "remix-toast";
 import { useLocation } from "react-router";
@@ -22,7 +23,10 @@ const Notify: FC<{ toast?: ToastMessage }> = ({ toast }) => {
         }
         if (trainingProgress && shouldRenderProgressModal)
             notify.custom(() => <ProgressToast />, {
-                duration: trainingProgress == "PENDING" ? Infinity : 3000,
+                duration:
+                    trainingProgress?.value == CHATBOT_STATUS.STARTED
+                        ? Infinity
+                        : 3000,
                 onAutoClose: () => setTrainingProgress(undefined),
                 onDismiss: () => setTrainingProgress(undefined),
                 position: "top-right",
