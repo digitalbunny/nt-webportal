@@ -1,8 +1,8 @@
-import { type FC, useEffect, useRef } from "react";
 import {
-    type MessageType,
+    type ConversationMessageType,
     useGetMessageList,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/resources";
+import { type FC, useEffect, useRef } from "react";
 import ChatbotInput from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/chat-message-input";
 import MessageCard from "~/components/cards/message-card";
 import { RingSpinnerIcon } from "~/components/icons";
@@ -69,7 +69,7 @@ const ChatPage = () => {
 
 export default ChatPage;
 
-export const MessageContentCard: FC<MessageType> = (message) => {
+export const MessageContentCard: FC<ConversationMessageType> = (message) => {
     return (
         <div
             key={message.id}

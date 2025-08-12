@@ -15,7 +15,7 @@ export const ImagePreview = () => {
                 className={""}
                 url={imageUrl}
                 name={"profile image"}
-                size={80}
+                size={60}
             ></Avatar>
 
             {isUploading && <UploadingFileLoading />}

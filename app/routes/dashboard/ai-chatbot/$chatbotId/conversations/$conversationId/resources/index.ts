@@ -5,26 +5,30 @@ import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
-const MessageSchema = z.object({
+export const ConversationMessageSchema = z.object({
     content: NoneEmptyStringSchema("content"),
     id: NoneEmptyStringSchema("id"),
     sender: NoneEmptyStringSchema("sender"),
     sender_type: NoneEmptyStringSchema("sender_type"),
     timestamp: DateTimeSchema("timestamp"),
 });
-export type MessageType = z.infer<typeof MessageSchema>;
+export type ConversationMessageType = z.infer<typeof ConversationMessageSchema>;
 
-export const MessageListSchema = PaginatedListSchema(MessageSchema);
-export type MessageListType = z.infer<typeof MessageListSchema>;
+export const ConversationMessageListSchema = PaginatedListSchema(
+    ConversationMessageSchema
+);
+export type ConversationMessageListType = z.infer<
+    typeof ConversationMessageListSchema
+>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const conversationId = params.conversationId;
     const chatbotId = params.chatbotId;
 
-    return await apiRequest.get<MessageListType>(
+    return await apiRequest.get<ConversationMessageListType>(
         `/sessions/${chatbotId}/${conversationId}/messages`,
-        MessageListSchema
+        ConversationMessageListSchema
     );
 };
 

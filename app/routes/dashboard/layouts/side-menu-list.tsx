@@ -13,7 +13,6 @@ export const menu: Menu[] = [
         link: "/dashboard/bulk-sms",
         pattern: new RegExp("^/dashboard/bulk-sms*"),
     },
-
     {
         icon: <AiChatIcon className="size-5" />,
         link: "/dashboard/ai-chatbot",
@@ -26,8 +25,8 @@ export const menu: Menu[] = [
     },
     {
         icon: <WhatsappBusinessIcon className="size-5" />,
-        link: "/dashboard/whatsapp",
-        pattern: new RegExp("^/dashboard/whatsapp*"),
+        link: "/dashboard/whatsapp-business",
+        pattern: new RegExp("^/dashboard/whatsapp-business*"),
     },
     {
         icon: <TablerMessageChatbotIcon className="size-5" />,

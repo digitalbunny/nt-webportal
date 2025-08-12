@@ -5,10 +5,11 @@ import { Outlet } from "react-router";
 import { Tab } from "@headlessui/react";
 import { useSearchParamsState } from "r3-utils/hooks";
 
-const conversationTabs = [
-    { label: "Chat Bubble", value: "chatbubble" },
-    { label: "Whatsapp", value: "whatsapp" },
-];
+const conversationTabs: { label: string; value: "chatbubble" | "whatsapp" }[] =
+    [
+        { label: "Chat Bubble", value: "chatbubble" },
+        { label: "Whatsapp", value: "whatsapp" },
+    ];
 
 const ConversationsLayout = () => {
     const [searchParams, setSearchParams] =

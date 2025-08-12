@@ -27,7 +27,6 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const chatbotId = params.chatbotId;
     const queryParams = parseSearchParams(request.url);
 
-    console.log(queryParams);
     return await apiRequest.get<ConversationListType>(
         `/sessions/${chatbotId}`,
         ConversationListSchema,
@@ -36,8 +35,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 };
 
 export type ConversationOptions = {
-    session_type?: string;
-    status?: "chatbubble" | "whatsapp";
+    session_type?: "chatbubble" | "whatsapp";
+    status?: string;
 } & QueryOptions;
 
 export const useGetConversationList = (
