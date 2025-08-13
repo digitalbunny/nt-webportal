@@ -1,9 +1,10 @@
 import VisitorLocations from "~/components/visitors-location";
-import VisitorLocationsMap from "~/components/world-map";
+import VisitorLocationsMapEnhanced from "~/components/world-map";
 
 import StatisticsCard from "~/components/cards/statistics-card";
 
 import { BarChart, LineChart } from "~/components/charts";
+import BasicButton from "~/components/buttons/basic-button";
 
 import {
     AiChatIcon,
@@ -11,7 +12,6 @@ import {
     MessageIcon2,
     UserCheckIcon,
 } from "~/components/icons";
-import LinkButton from "~/components/buttons/link-button";
 
 const Analysis = () => {
     const visitorData = [
@@ -38,10 +38,8 @@ const Analysis = () => {
                 point: {
                     pointBackground: { color: "#4ade80" },
                     pointBorder: { color: "#4ade80" },
-                    pointHoverBackground: { color: "transparent" },
-                    pointHoverBorder: { color: "transparent" },
-                    pointHoverBorderWidth: 0,
-                    style: false as const,
+                    pointHoverRadius: 4,
+                    pointRadius: 0,
                 },
                 smoothCorner: true,
             },
@@ -66,17 +64,16 @@ const Analysis = () => {
             <header className="sticky top-0 z-10 border-b border-gray-300 bg-white px-6 py-4">
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-semibold">Dashboard</h1>
-                    <LinkButton
+                    <BasicButton
                         className="flex items-center gap-2 rounded-full border-none bg-green-500 px-6 py-2 text-sm font-medium text-white hover:bg-green-600"
                         intent="secondary"
-                        href=""
                     >
                         Test Chatbot
-                    </LinkButton>
+                    </BasicButton>
                 </div>
             </header>
 
-            <main className="overflow-y-auto bg-white p-6">
+            <main className="overflow-y-auto p-6">
                 <div className="space-y-6 pb-6">
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                         <StatisticsCard
@@ -131,13 +128,14 @@ const Analysis = () => {
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                         <VisitorLocations data={visitorData} />
                         <div className="lg:col-span-2">
-                            <VisitorLocationsMap
+                            <VisitorLocationsMapEnhanced
                                 data={visitorData}
                                 height="h-[500px]"
                             />
                         </div>
                     </div>
 
+                    {/* Charts */}
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                         <div className="rounded-lg bg-white p-6 shadow-sm">
                             <div className="mb-4 flex items-center justify-between">
@@ -152,17 +150,7 @@ const Analysis = () => {
                                 </select>
                             </div>
                             <div className="h-48">
-                                <LineChart
-                                    {...aiResolutionData}
-                                    xAxes={{
-                                        drawBorder: false,
-                                        showGridLines: false,
-                                    }}
-                                    yAxes={{
-                                        drawBorder: false,
-                                        show: true,
-                                    }}
-                                />
+                                <LineChart {...aiResolutionData} />
                             </div>
                         </div>
 
