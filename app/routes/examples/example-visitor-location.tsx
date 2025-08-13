@@ -1,7 +1,9 @@
+// example-visitor-locations-complete.tsx
 import VisitorLocations from "~/components/visitors-location";
-import VisitorLocationsMap from "~/components/world-map";
+import VisitorLocationsMapEnhanced from "~/components/world-map";
 
-const ExampleVisitorLocations = () => {
+const ExampleVisitorLocationsComplete = () => {
+    // Single data source for both list and map
     const visitorData = [
         { country: "United Republic of Tanzania", percentage: 45 },
         { country: "Kenya", percentage: 25 },
@@ -17,10 +19,13 @@ const ExampleVisitorLocations = () => {
 
     return (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {/* List view */}
             <VisitorLocations data={visitorData} />
-            <VisitorLocationsMap data={visitorData} height="h-150" />
+
+            {/* Map view - same data, countries will be green */}
+            <VisitorLocationsMapEnhanced data={visitorData} height="h-96" />
         </div>
     );
 };
 
-export default ExampleVisitorLocations;
+export default ExampleVisitorLocationsComplete;

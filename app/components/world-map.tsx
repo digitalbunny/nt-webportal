@@ -15,7 +15,7 @@ interface LocationData {
     percentage: number;
 }
 
-export interface VisitorLocationsMapProps {
+export interface VisitorLocationsMapEnhancedProps {
     data: LocationData[];
     highlightColor?: string;
     baseColor?: string;
@@ -33,7 +33,6 @@ const countryToISO: Record<string, string> = {
     Egypt: "EG",
     Ethiopia: "ET",
     France: "FR",
-    Gabon: "GA",
     Germany: "DE",
     Ghana: "GH",
     Italy: "IT",
@@ -41,18 +40,16 @@ const countryToISO: Record<string, string> = {
     Morocco: "MA",
     Nigeria: "NG",
     Norway: "NO",
-    Somalia: "SO",
     "South Africa": "ZA",
     Spain: "ES",
     Tanzania: "TZ",
-    Tunisia: "TN",
     Uganda: "UG",
-    "United Kingdom": "GB",
+    "United Kingdom": "UK",
     "United Republic of Tanzania": "TZ",
     "United States": "US",
 };
 
-const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
+const VisitorLocationsMapEnhanced: FC<VisitorLocationsMapEnhancedProps> = ({
     data,
     highlightColor = "#4ade80",
     baseColor = "#e5e7eb",
@@ -98,32 +95,10 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
                         <Geographies geography={geoUrl}>
                             {({ geographies }) =>
                                 geographies.map((geo) => {
-                                    if (geo.rsmKey === geographies[0].rsmKey) {
-                                        console.log(
-                                            "Geography properties:",
-                                            geo.properties
-                                        );
-                                    }
-
-                                    const countryISO =
-                                        geo.properties.ISO_A2 ||
-                                        geo.properties.ISO_A2_EH ||
-                                        geo.properties.ISO2 ||
-                                        geo.id;
-
+                                    const countryISO = geo.properties.ISO_A2;
                                     const visitorData =
                                         isoToDataMap[countryISO];
-
-                                    const countryName =
-                                        geo.properties.NAME ||
-                                        geo.properties.name;
-                                    const visitorDataByName = data.find(
-                                        (item) => item.country === countryName
-                                    );
-
-                                    const hasVisitors =
-                                        visitorData || visitorDataByName;
-                                    const fillColor = hasVisitors
+                                    const fillColor = visitorData
                                         ? highlightColor
                                         : baseColor;
 
@@ -139,28 +114,25 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
                                                     outline: "none",
                                                 },
                                                 hover: {
-                                                    cursor: hasVisitors
+                                                    cursor: visitorData
                                                         ? "pointer"
                                                         : "default",
-                                                    fill: hasVisitors
+                                                    fill: visitorData
                                                         ? highlightColor
                                                         : "#d1d5db",
                                                     outline: "none",
                                                 },
                                                 pressed: {
-                                                    fill: hasVisitors
+                                                    fill: visitorData
                                                         ? highlightColor
                                                         : baseColor,
                                                     outline: "none",
                                                 },
                                             }}
                                             onMouseEnter={() => {
-                                                const displayData =
-                                                    visitorData ||
-                                                    visitorDataByName;
-                                                if (displayData) {
+                                                if (visitorData) {
                                                     setTooltipContent(
-                                                        `${displayData.country}: ${displayData.percentage}%`
+                                                        `${visitorData.country}: ${visitorData.percentage}%`
                                                     );
                                                 }
                                             }}
@@ -175,6 +147,7 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
                     </ZoomableGroup>
                 </ComposableMap>
 
+                {/* Tooltip */}
                 {tooltipContent && (
                     <div className="pointer-events-none absolute top-4 left-1/2 z-10 -translate-x-1/2 transform rounded-lg bg-gray-900 px-3 py-2 text-sm text-white shadow-lg">
                         {tooltipContent}
@@ -185,4 +158,4 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
     );
 };
 
-export default VisitorLocationsMap;
+export default VisitorLocationsMapEnhanced;
