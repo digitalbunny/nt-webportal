@@ -1,5 +1,5 @@
 import VisitorLocations from "~/components/visitors-location";
-import VisitorLocationsMapEnhanced from "~/components/world-map";
+import VisitorLocationsMap from "~/components/world-map";
 
 import StatisticsCard from "~/components/cards/statistics-card";
 
@@ -38,8 +38,10 @@ const Analysis = () => {
                 point: {
                     pointBackground: { color: "#4ade80" },
                     pointBorder: { color: "#4ade80" },
-                    pointHoverRadius: 4,
-                    pointRadius: 0,
+                    pointHoverBackground: { color: "transparent" },
+                    pointHoverBorder: { color: "transparent" },
+                    pointHoverBorderWidth: 0,
+                    style: false as const,
                 },
                 smoothCorner: true,
             },
@@ -73,7 +75,7 @@ const Analysis = () => {
                 </div>
             </header>
 
-            <main className="overflow-y-auto p-6">
+            <main className="overflow-y-auto bg-white p-6">
                 <div className="space-y-6 pb-6">
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                         <StatisticsCard
@@ -128,14 +130,13 @@ const Analysis = () => {
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                         <VisitorLocations data={visitorData} />
                         <div className="lg:col-span-2">
-                            <VisitorLocationsMapEnhanced
+                            <VisitorLocationsMap
                                 data={visitorData}
                                 height="h-[500px]"
                             />
                         </div>
                     </div>
 
-                    {/* Charts */}
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                         <div className="rounded-lg bg-white p-6 shadow-sm">
                             <div className="mb-4 flex items-center justify-between">
@@ -150,7 +151,17 @@ const Analysis = () => {
                                 </select>
                             </div>
                             <div className="h-48">
-                                <LineChart {...aiResolutionData} />
+                                <LineChart
+                                    {...aiResolutionData}
+                                    xAxes={{
+                                        drawBorder: false,
+                                        showGridLines: false,
+                                    }}
+                                    yAxes={{
+                                        drawBorder: false,
+                                        show: true,
+                                    }}
+                                />
                             </div>
                         </div>
 
