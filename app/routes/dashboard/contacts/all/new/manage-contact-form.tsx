@@ -15,7 +15,7 @@ export const ContactFormSchema = z.object({
     groupIds: z.array(
         z.object({
             label: z.string(),
-            value: z.string(),
+            value: z.coerce.number(),
         })
     ),
     lastName: NoneEmptyStringSchema("last name"),
@@ -41,6 +41,7 @@ export default function useManageContactForm() {
         handleSubmit,
         register,
         control,
+        getValues,
         formState: { errors },
     } = useForm<TypeContactForm>({
         defaultValues: activeContact && {
@@ -107,5 +108,5 @@ export default function useManageContactForm() {
         },
     ];
 
-    return { fields, handleSubmit, isEditing: !!activeContact };
+    return { fields, getValues, handleSubmit, isEditing: !!activeContact };
 }

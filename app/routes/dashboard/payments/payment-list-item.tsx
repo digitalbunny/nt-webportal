@@ -10,8 +10,8 @@ export type PaymentColumnItemProps = {
 const PaymentColumnItem = ({ payment }: PaymentColumnItemProps) => {
     return (
         <TableRow rowId={String(payment.id)}>
-            <TableCell>{payment.reference}</TableCell>
-            <TableCell>{payment.quantity.toLocaleString()}</TableCell>
+            <TableCell>{payment.referenceNumber}</TableCell>
+            <TableCell>{payment.smsQuantity.toLocaleString()}</TableCell>
             <TableCell>{payment.amount.toLocaleString()}</TableCell>
 
             <TableCell>

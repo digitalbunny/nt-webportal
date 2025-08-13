@@ -153,11 +153,12 @@ export const SystemStatusMap: Record<SystemStatusEnum, SystemMapValue> = {
 };
 
 export enum PaymentStatusEnum {
-    PENDING = "pending",
-    SUCCESS = "success",
-    FAILED = "failed",
-    EXPIRED = "expired",
-    CANCELLED = "cancelled",
+    PENDING = 1,
+    SUCCESS = 2,
+    FAILED = 3,
+    EXPIRED = 4,
+    CANCELLED = 5,
+    REFUNDED = 6,
 }
 
 export const PaymentStatusMap: Record<PaymentStatusEnum, PaymentMapValue> = {
@@ -185,6 +186,11 @@ export const PaymentStatusMap: Record<PaymentStatusEnum, PaymentMapValue> = {
         intent: "danger",
         label: "Cancelled",
         value: "cancelled",
+    },
+    [PaymentStatusEnum.REFUNDED]: {
+        intent: "ghost",
+        label: "Refunded",
+        value: "refunded",
     },
 };
 

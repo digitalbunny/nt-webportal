@@ -11,13 +11,13 @@ export const RegisterFormSchema = z
         address: z.string(),
         confirmPassword: NoneEmptyStringSchema("confirm password"),
         email: NoneEmptyStringSchema("email").email(),
+        firstName: NoneEmptyStringSchema("firstName"),
         lastName: NoneEmptyStringSchema("last name"),
         password: NoneEmptyStringSchema("password").min(
             8,
             "Password must be at atleast 8 characters long"
         ),
         phone: NoneEmptyStringSchema("phone number"),
-        roleId: NoneEmptyStringSchema("first name"),
     })
     .refine((data) => data.password === data.confirmPassword, {
         message: "Passwords do not match",
@@ -39,19 +39,19 @@ const useManageRegisterForm = () => {
             address: "",
             confirmPassword: "",
             email: "",
+            firstName: "",
             lastName: "",
             password: "",
             phone: "",
-            roleId: "",
         },
         resolver: zodResolver(RegisterFormSchema),
     });
 
     const fields: FormField<TypeRegisterForm>[] = [
         {
-            hasError: !!errors.roleId?.message,
+            hasError: !!errors.firstName?.message,
             label: "First Name",
-            name: "roleId",
+            name: "firstName",
             placeholder: "e.g: Peter",
             register,
             type: "text",

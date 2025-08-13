@@ -11,7 +11,7 @@ export const ContactOwner = z.object({
     email: NoneEmptyStringSchema("email").email(),
     firstName: NoneEmptyStringSchema("first name"),
     gender: NoneEmptyStringSchema("gender"),
-    id: z.coerce.number({ message: "id must be a number" }),
+    id: z.string(),
     lastName: NoneEmptyStringSchema("last name"),
 });
 

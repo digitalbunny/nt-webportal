@@ -9,7 +9,7 @@ export type HistoryListItemProps = {
 const HistoryListItem = ({ history }: HistoryListItemProps) => {
     return (
         <TableRow rowId={String(history.id)}>
-            <TableCell>{history.sender_id}</TableCell>
+            <TableCell>{history.senderId}</TableCell>
             <TableCell>{history.recipient}</TableCell>
             <TableCell>
                 <p className="line-clamp-3">{history.message}</p>

@@ -1,4 +1,4 @@
-import { ApiDetailsSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
+import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
@@ -16,7 +16,7 @@ export const ApiTokenSchema = z.object({
 
 export type ApiTokenType = z.infer<typeof ApiTokenSchema>;
 
-export const ApiTokenListSchema = ApiDetailsSchema(ApiTokenSchema);
+export const ApiTokenListSchema = ApiListSchema(ApiTokenSchema);
 export type ApiTokenListType = z.infer<typeof ApiTokenListSchema>;
 
 // --------------------------------------------------
@@ -24,17 +24,21 @@ export type ApiTokenListType = z.infer<typeof ApiTokenListSchema>;
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.get<ApiTokenListType>(
-        `/smses/history/records/`,
-        ApiTokenListSchema
+    const response = await apiRequest.get<ApiTokenListType>(
+        `/api/api-key`,
+        //ApiTokenListSchema
+        z.any()
     );
+
+    console.log(response);
+    return response;
 };
 
 // --------------------------------------------------
 
 type useGetApiTokenOptions = QueryOptions & FetchOptionsWithoutResource;
 
-export const useGetSmsHistory = (options?: useGetApiTokenOptions) => {
+export const useGetApiKeys = (options?: useGetApiTokenOptions) => {
     const { q, page, ...fetchOptions } = options ?? {};
 
     const params = serializeQueryParams({
@@ -46,7 +50,7 @@ export const useGetSmsHistory = (options?: useGetApiTokenOptions) => {
         typeof loader
     >({
         ...fetchOptions,
-        resource: `/dashboard/history/resources?${params}`,
+        resource: `/dashboard/api/resources?${params}`,
     });
     return { apiTokenList, isLoadingApiTokens };
 };

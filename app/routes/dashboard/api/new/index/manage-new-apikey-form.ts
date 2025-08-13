@@ -9,8 +9,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const ApiKeyFormSchema = z.object({
+    description: NoneEmptyStringSchema("description"),
     name: NoneEmptyStringSchema("name"),
-    permission: z.coerce.number(),
 });
 
 export type ApiKeyFormType = z.infer<typeof ApiKeyFormSchema>;
@@ -41,6 +41,15 @@ export default function useManageApiKeyForm() {
             label: "Name",
             name: "name",
             placeholder: "My API Name",
+            register,
+            type: "text",
+        },
+        {
+            hasError: !!errors.name?.message,
+            inputType: "textarea",
+            label: "Description",
+            name: "description",
+            placeholder: "Short description about the API",
             register,
             type: "text",
         },

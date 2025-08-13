@@ -35,6 +35,8 @@ const ContactForm = () => {
             names: `${values.firstName} ${values.lastName}`,
             number: values.phoneNumber,
         };
+
+        console.log("Submitting:", JSON.stringify(contact));
         submit(contact);
     };
 

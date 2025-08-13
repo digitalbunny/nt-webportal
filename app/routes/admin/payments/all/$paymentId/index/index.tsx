@@ -18,7 +18,7 @@ const PaymentDetails = () => {
     const paymentDetails: DataListItemProps[] = [
         {
             label: "Transaction ID",
-            value: `${payment?.data.transaction_id}`,
+            value: `${payment?.data.transactionId}`,
         },
         {
             label: "Reference Number",
@@ -26,7 +26,7 @@ const PaymentDetails = () => {
         },
         {
             label: "Buyer",
-            value: `${payment?.data.user}`,
+            value: `${payment?.data.userId}`,
         },
         {
             label: "Status",
@@ -44,22 +44,22 @@ const PaymentDetails = () => {
         },
         {
             label: "Payment Method",
-            value: `${payment?.data.payment_method}`,
+            value: `${payment?.data.paymentMethod}`,
         },
         {
             label: "Phone Number",
-            value: `${payment?.data.phone_number}`,
+            value: `${payment?.data.phoneNumber}`,
         },
     ];
 
     const otherDetails: DataListItemProps[] = [
         {
             label: "Price per SMS",
-            value: `${payment?.data.price_per_sms}`,
+            value: `${payment?.data.pricePerSms}`,
         },
         {
             label: "Base Amount",
-            value: payment?.data.base_amount?.toLocaleString() ?? 0,
+            value: payment?.data.baseAmount?.toLocaleString() ?? 0,
         },
         {
             label: "Amount Paid",
@@ -71,7 +71,7 @@ const PaymentDetails = () => {
         },
         {
             label: "SMS Credit Received",
-            value: `${payment?.data.quantity}`,
+            value: `${payment?.data.smsQuantity}`,
         },
     ];
 

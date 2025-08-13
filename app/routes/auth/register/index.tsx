@@ -77,12 +77,6 @@ const Register = () => {
                             {renderFormField(field)}
                         </div>
                     ))}
-
-                    {/* {fields.slice(5).map((field) => (
-                        <Fragment key={field.name}>
-                            {renderFormField(field)}
-                        </Fragment>
-                    ))} */}
                 </div>
                 <ModalFormError />
                 <BasicButton

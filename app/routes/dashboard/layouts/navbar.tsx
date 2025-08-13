@@ -4,7 +4,7 @@ import { ActionDropdownMenu } from "~/components/dropdown-menus";
 import Avatar from "~/components/avatar";
 import Hide from "~/components/hide";
 import LinkButton from "~/components/buttons/link-button";
-//import { useGetBalance } from "~/routes/dashboard/campaigns/resources/balances";
+import { useGetBalance } from "~/routes/dashboard/campaigns/resources/balances";
 import { useNavigate } from "react-router";
 import type { UserType } from "~/api/auth/schemas";
 
@@ -14,7 +14,7 @@ type Props = {
 
 const Navbar = ({ user }: Props) => {
     const navigate = useNavigate();
-    // const { balance, isLoading } = useGetBalance();
+    const { balance, isLoading } = useGetBalance();
 
     const actionMenus = [
         {
@@ -39,16 +39,16 @@ const Navbar = ({ user }: Props) => {
 
                 <div className="flex items-center gap-2">
                     <span className="text-sm text-gray-500">Balance:</span>
-                    {/*{isLoading ? (*/}
-                    {/*    <div className="h-6 w-20 animate-pulse rounded-full bg-gray-200"></div>*/}
-                    {/*) : (*/}
-                    {/*    <div className="bg-primary-50 inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm">*/}
-                    {/*        <span className="text-primary-700 font-semibold">*/}
-                    {/*            {balance?.data.balance.toLocaleString() || 0}*/}
-                    {/*        </span>*/}
-                    {/*        <span className="text-primary-600">SMS</span>*/}
-                    {/*    </div>*/}
-                    {/*)}*/}
+                    {isLoading ? (
+                        <div className="h-6 w-20 animate-pulse rounded-full bg-gray-200"></div>
+                    ) : (
+                        <div className="bg-primary-50 inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm">
+                            <span className="text-primary-700 font-semibold">
+                                {balance?.data.balance.toLocaleString() || 0}
+                            </span>
+                            <span className="text-primary-600">SMS</span>
+                        </div>
+                    )}
                 </div>
             </header>
 

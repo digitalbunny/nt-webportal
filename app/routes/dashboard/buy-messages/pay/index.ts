@@ -6,7 +6,9 @@ import type { PaymentPayload } from "~/routes/dashboard/buy-messages/common";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    const response = await apiRequest.post("/payments/pay-it/buy-sms-credits");
+    const response = await apiRequest.post(
+        "/payments/sms-credits/confirm-payment"
+    );
     return response;
 };
 
@@ -17,7 +19,7 @@ export function usePaymentRequest() {
 
     async function pay(payload: PaymentPayload) {
         submit(payload, {
-            action: "/dashboard/home/buy-messages/pay",
+            action: "/dashboard/buy-messages/pay",
             method: "POST",
         });
     }

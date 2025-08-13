@@ -10,7 +10,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     return await apiRequest.post(`/groups/${groupId}/remove-contacts`, {
         onErrorRedirectUrl: `/dashboard/contacts/groups/${groupId}`,
         onSuccessRedirectUrl: `/dashboard/contacts/groups/${groupId}`,
-        successMessage: "Successfully deleted a contact",
+        successMessage: "Successfully removed contact from group!",
     });
 };
 

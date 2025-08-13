@@ -36,17 +36,19 @@ export const PaymentOptions = [
 ];
 
 export type PlanResponse = {
-    base_amount: number;
-    vat_amount: number;
-    vat_percentage: number;
-    value: number;
-    price_per_sms: number;
+    data: {
+        base_amount: number;
+        vat_amount: number;
+        vat_percentage: number;
+        value: number;
+        price_per_sms: number;
+    };
 };
 
 export type PaymentPayload = {
     quantity: number;
-    mobile_number: number;
-    operator: number;
+    phone_number: number;
+    provider: number;
 };
 
 // Calculate VAT amount from a subtotal

@@ -5,7 +5,6 @@ import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
-import Pagination from "~/components/pagination";
 import PaymentColumnItem from "~/routes/dashboard/payments/payment-list-item";
 import PaymentLoader from "~/routes/dashboard/payments/loading-elements";
 import SearchBox from "~/components/search-box";
@@ -32,14 +31,14 @@ const Payments = () => {
         ...searchParams,
     });
 
-    const totalRecords = payments?.pagination.total ?? 0;
+    // const totalRecords = payments?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
         noDataText: `There are no payment records at the moment. 
         This section will populate after purchasing bulk messages.`,
         noDataTitle: "No Payments Available!",
-        shouldShow: totalRecords == 0 && !isLoading,
+        shouldShow: payments?.data.length == 0 && !isLoading,
     });
 
     return (
@@ -72,7 +71,7 @@ const Payments = () => {
                 </Table>
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                {/*<Pagination totalCount={totalRecords} pageSize={10} />*/}
             </Card>
         </div>
     );

@@ -1,8 +1,11 @@
+import {
+    type ApiTokenType,
+    useGetApiKeys,
+} from "~/routes/dashboard/api/resources";
 import { type ColumnHeader, createTable } from "~/components/table-v2";
 import { FolderSearchIcon, PlusIcon } from "~/components/icons";
 import ApiListItem from "~/routes/dashboard/api/api-list-item";
 import ApiListLoading from "~/routes/dashboard/api/api-list-loading";
-import type { ApiTokenType } from "~/routes/dashboard/api/resources";
 import Card from "~/components/card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
@@ -24,29 +27,14 @@ const columnHeaders: ColumnHeader[] = [
 const Table = createTable<ApiTokenType>();
 
 const ApiKeys = () => {
-    const fakeApiKeys: ApiTokenType[] = [
-        {
-            createdAt: "2025-07-15T10:30:00Z",
-            createdBy: "John Doe",
-            id: 1,
-            lastUsed: "2025-08-01T14:00:00Z",
-            name: "JAPI12",
-        },
-        {
-            createdAt: "2025-07-20T09:00:00Z",
-            createdBy: "Jane Smith",
-            id: 2,
-            lastUsed: "2025-08-01T14:00:00Z",
-            name: "JAPI2",
-        },
-    ];
+    const { apiTokenList, isLoadingApiTokens } = useGetApiKeys();
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
         noDataText: `There are no API Keys at the moment. 
         This section will populate after creating API Keys.`,
         noDataTitle: "No API Keys Available!",
-        shouldShow: false,
+        shouldShow: apiTokenList?.data.length == 0 && !isLoadingApiTokens,
     });
 
     return (
@@ -72,10 +60,13 @@ const ApiKeys = () => {
                         <SearchBox />
                     </div>
 
-                    <Table data={fakeApiKeys ?? []} disableRowSelection={true}>
+                    <Table
+                        data={apiTokenList?.data ?? []}
+                        disableRowSelection={true}
+                    >
                         <Table.Header headers={columnHeaders} />
                         <InsureData
-                            data={fakeApiKeys}
+                            data={apiTokenList}
                             loading={false}
                             loadingElement={<ApiListLoading />}
                         >
