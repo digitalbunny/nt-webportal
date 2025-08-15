@@ -1,14 +1,20 @@
+import { Outlet, useNavigate } from "react-router";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import Modal from "~/components/modal";
-import { Outlet } from "react-router";
 import useRouteModal from "~/hooks/useRouteModal";
 
 const NewApiKeyFormLayout = () => {
     const { open, closeModal } = useRouteModal();
+    const navigate = useNavigate();
+
+    const handleClose = () => {
+        closeModal();
+        navigate(-1);
+    };
     return (
-        <Modal isOpen={open} onClose={closeModal}>
+        <Modal isOpen={open} onClose={handleClose}>
             <Modal.Panel className="w-full md:max-w-md">
-                <Outlet />
+                <Outlet context={{ handleClose }} />
             </Modal.Panel>
         </Modal>
     );

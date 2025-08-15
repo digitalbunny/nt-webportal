@@ -1,4 +1,8 @@
-import { type ActionFunctionArgs, useActionData } from "react-router";
+import {
+    type ActionFunctionArgs,
+    useActionData,
+    useOutletContext,
+} from "react-router";
 import useManageApiKeyForm, {
     type ApiKeyFormType,
 } from "~/routes/dashboard/api/new/index/manage-new-apikey-form";
@@ -11,49 +15,39 @@ import Modal from "~/components/modal";
 import { ModalFormError } from "~/components/modal/modal-form-error";
 import renderFormField from "~/utils/render-form-field";
 import SaveApiKey from "~/routes/dashboard/api/new/index/save-api-key";
-import useRouteModal from "~/hooks/useRouteModal";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
-    return await apiRequest.post(`/api/api-key`, {
+    const response = await apiRequest.post(`/api/api-key`, {
         onErrorRedirectUrl: `/dashboard/api/new`,
-        onSuccessRedirectUrl: `/dashboard/api/new`,
         successMessage: "Successfully Created API Key",
     });
+
+    return response;
 };
 
 const NewApiKeyForm = () => {
     const { handleSubmit, fields } = useManageApiKeyForm();
     const { isSubmitting } = useNavigationState();
     const submit = useSubmitData();
-    const { closeModal } = useRouteModal();
-
+    const { handleClose } = useOutletContext<{ handleClose: () => void }>();
     const actionData = useActionData<{ data: ApiKeyResponse }>();
 
-    console.log("actionData", actionData);
-
     const onSubmit = (values: ApiKeyFormType) => {
-        console.log("submit", values);
         submit(values);
     };
 
-    // useEffect(() => {
-    //     if (actionData?.data) {
-    //         setSaveAPIKey(actionData.data);
-    //     }
-    // }, [actionData]);
-
     return (
         <>
-            <Hide condition={!actionData}>
-                <>{actionData && <SaveApiKey data={actionData?.data} />}</>
+            <Hide condition={!actionData?.data}>
+                <SaveApiKey data={actionData?.data} onClose={handleClose} />
             </Hide>
-            <Hide condition={!!actionData}>
+            <Hide condition={!!actionData?.data}>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <Modal.Head
                         title={"Create API Key"}
                         description="Set a name and permissions to control its usage."
-                        onClose={closeModal}
+                        onClose={handleClose}
                     />
                     <Modal.Content className="space-y-6">
                         <ModalFormError />
@@ -68,7 +62,7 @@ const NewApiKeyForm = () => {
                     <Modal.Footer
                         submitLabel={"Create"}
                         isSubmitting={isSubmitting}
-                        onCancel={closeModal}
+                        onCancel={handleClose}
                     />
                 </form>
             </Hide>

@@ -8,10 +8,10 @@ import { z } from "zod";
 
 export const ApiTokenSchema = z.object({
     createdAt: NoneEmptyStringSchema("createdAt"),
-    createdBy: NoneEmptyStringSchema("createdBy"),
     id: NoneEmptyStringSchema("id"),
-    lastUsed: NoneEmptyStringSchema("lastUsed"),
+    isActive: z.boolean(),
     name: NoneEmptyStringSchema("name"),
+    updatedAt: NoneEmptyStringSchema("lastUsed"),
 });
 
 export type ApiTokenType = z.infer<typeof ApiTokenSchema>;
@@ -24,14 +24,10 @@ export type ApiTokenListType = z.infer<typeof ApiTokenListSchema>;
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    const response = await apiRequest.get<ApiTokenListType>(
+    return await apiRequest.get<ApiTokenListType>(
         `/api/api-key`,
-        //ApiTokenListSchema
-        z.any()
+        ApiTokenListSchema
     );
-
-    console.dir(response, { depth: null });
-    return response;
 };
 
 // --------------------------------------------------

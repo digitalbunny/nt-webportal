@@ -20,8 +20,7 @@ const columnHeaders: ColumnHeader[] = [
     { id: "token", label: "API Token" },
     { id: "createdAt", label: "Created At" },
     { id: "lastUsed", label: "Last Used" },
-    { id: "createdBy", label: "Created By" },
-    { id: "actions", label: "Actions" },
+    { id: "actions", label: "" },
 ];
 
 const Table = createTable<ApiTokenType>();
