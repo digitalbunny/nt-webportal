@@ -23,7 +23,7 @@ export const mockApiData = <TData>(
     data: Array.from({ length: counts }, (_, index) => generator(index)),
     pagination: {
         currentPage: 1,
-        per_page: 1,
+        perPage: 1,
         total: 1,
         totalPages: 1,
     },

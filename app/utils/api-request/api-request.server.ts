@@ -475,6 +475,8 @@ export class ApiRequest {
             `${url}?${urlSearchParams}`,
             { token: this.#token }
         );
+
+        console.log(url);
         console.log(data);
         if (error) throwError(error);
 

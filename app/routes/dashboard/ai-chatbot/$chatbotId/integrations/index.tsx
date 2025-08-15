@@ -1,3 +1,4 @@
+import ChatbotIntegrations from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/chatbot-integrations";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import IntegrateChatbotWidget from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/integrate-chatbot-widget";
 import OtherIntegrations from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/other-integrations";
@@ -13,6 +14,7 @@ const Integrations = () => {
                 }
             >
                 <IntegrateChatbotWidget />
+                <ChatbotIntegrations />
                 <OtherIntegrations />
             </div>
         </>

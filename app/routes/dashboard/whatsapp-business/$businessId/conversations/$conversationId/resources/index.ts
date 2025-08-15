@@ -11,7 +11,7 @@ export const sampleMessageList = (index: number) => ({
     content: faker.lorem.paragraph(),
     id: String(index),
     sender: faker.internet.username(),
-    sender_type: faker.number.int() % 2 == 0 ? "assistant" : "user",
+    senderType: faker.number.int() % 2 == 0 ? "assistant" : "user",
     timestamp: faker.date.recent().toISOString(),
 });
 

@@ -12,7 +12,7 @@ export const ModalFormError: FC<{ className?: string }> = ({ className }) => {
     const actionData = useActionData<ModalFormErrorType>();
 
     const getErrors = () => {
-        if (actionData) {
+        if (actionData && actionData.status > 300) {
             const errors = extractStrings(actionData.data?.errors);
 
             if (!errors.length) {

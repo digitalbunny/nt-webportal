@@ -29,10 +29,12 @@ const LinkListItem: FC<LinkType> = (link) => {
     return (
         <TableRow rowId={link.id}>
             <TableCell>{link.domainPath}</TableCell>
-            <TableCell className="text-neutral-500">
+            <TableCell className="text-sm whitespace-nowrap text-neutral-500">
                 {link.lastUpdate}
             </TableCell>
-            <TableCell className="text-neutral-500">{link.createdOn}</TableCell>
+            <TableCell className="text-sm whitespace-nowrap text-neutral-500">
+                {link.createdOn}
+            </TableCell>
             <TableCell className="text-neutral-500">
                 <Badge intent={link.status.intent}>{link.status.label}</Badge>
             </TableCell>

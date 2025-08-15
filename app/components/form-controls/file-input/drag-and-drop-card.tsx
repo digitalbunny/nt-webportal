@@ -51,7 +51,6 @@ const DragAndDropCard: FC<DragAndDropCardProps> = ({
                 onChange={handleInputChange}
                 {...getInputProps}
             />
-
             {renderFileCard({
                 props: {
                     className:

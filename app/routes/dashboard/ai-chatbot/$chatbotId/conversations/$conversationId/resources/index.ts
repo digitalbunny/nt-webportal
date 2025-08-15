@@ -9,7 +9,7 @@ export const ConversationMessageSchema = z.object({
     content: NoneEmptyStringSchema("content"),
     id: NoneEmptyStringSchema("id"),
     sender: NoneEmptyStringSchema("sender"),
-    sender_type: NoneEmptyStringSchema("sender_type"),
+    senderType: NoneEmptyStringSchema("sender type"),
     timestamp: DateTimeSchema("timestamp"),
 });
 export type ConversationMessageType = z.infer<typeof ConversationMessageSchema>;

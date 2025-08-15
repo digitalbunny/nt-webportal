@@ -1,5 +1,7 @@
+import BusinessCard, {
+    BusinessCardLoading,
+} from "~/routes/dashboard/whatsapp-business/index/business-card";
 import { AddIcon } from "~/components/icons";
-import BusinessCard from "~/routes/dashboard/whatsapp-business/index/business-card";
 import Card from "~/components/card";
 import InsureData from "~/components/insure-data";
 import { Link } from "react-router";
@@ -17,7 +19,11 @@ const WhatsappBusinessPage = () => {
                     "Manage your Whatsapp Business here in Notify Portal!"
                 }
             />
-            <InsureData data={businessList?.data} loading={isLoadingBusinesses}>
+            <InsureData
+                data={businessList?.data}
+                loading={isLoadingBusinesses}
+                loadingElement={<BusinessCardLoading />}
+            >
                 {(businesses) => (
                     <div className={"grid grid-cols-4 gap-8"}>
                         <Link to={"new"} className={"block"}>

@@ -1,28 +1,22 @@
 import Avatar from "~/components/avatar";
-import Badge from "~/components/badge";
 import Card from "~/components/card";
-import type { ChatbotPlatformType } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
 import { type FC } from "react";
 import LinkButton from "~/components/buttons/link-button";
+import type { PlatformTpe } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/platforms";
 import { SkeletonLoader } from "~/components/loaders";
 
-const PlatformCard: FC<
-    Omit<ChatbotPlatformType, "contactPhone" | "phoneNumber">
-> = ({ description, id, logoUrl, name, status }) => {
+const PlatformCard: FC<PlatformTpe> = ({ description, id, logoUrl, name }) => {
     return (
         <Card
             className={"flex flex-col justify-around space-y-2 rounded-lg p-4"}
         >
             <div className={"items-between"}>
                 <Avatar
+                    size={48}
                     url={logoUrl}
                     name={name}
-                    size={48}
                     avatarClassName="size-full rounded-full"
                 />
-                {status && (
-                    <Badge intent={status.badgeType}>{status.label}</Badge>
-                )}
             </div>
             <h1 className={"text-lg font-semibold"}>{name}</h1>
             <p className={"text-xs font-light"}>{description}</p>

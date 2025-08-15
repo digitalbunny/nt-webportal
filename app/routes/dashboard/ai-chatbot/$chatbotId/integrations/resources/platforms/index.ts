@@ -18,11 +18,12 @@ export const PlatformListSchema = z.object({
 });
 export type PlatformListType = z.infer<typeof PlatformListSchema>;
 
-export const loader = async ({ request }: LoaderFunctionArgs) => {
+export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
+    const chatbotId = params.chatbotId;
 
     return await apiRequest.get<PlatformListType>(
-        `/chatbot/platforms`,
+        `/chatbot/platforms/${chatbotId}`,
         PlatformListSchema
     );
 };

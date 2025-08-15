@@ -1,41 +1,16 @@
 import { useEffect, useState } from "react";
 import { ApiDetailsSchema } from "r3-utils/zod-common";
-import { CHATBOT_STATUS } from "~/constants";
-import type { EnumLabelValueMap } from "~/types";
 import { z } from "zod";
 
 interface UseTrainingStatusSSEResult {
-    trainingStatus: AwaitingTrainingStatusType["status"] | null;
+    trainingStatus: number | null;
     sseError: string | null;
     isLoadingSSE: boolean;
 }
 
-const trainingStatusSSEMap: EnumLabelValueMap = {
-    [CHATBOT_STATUS.SUCCESS]: {
-        badgeType: "success",
-        label: "Success",
-        value: CHATBOT_STATUS.SUCCESS,
-    },
-    [CHATBOT_STATUS.FAILED]: {
-        badgeType: "danger",
-        label: "Failed",
-        value: CHATBOT_STATUS.FAILED,
-    },
-    [CHATBOT_STATUS.PENDING]: {
-        badgeType: "warning",
-        label: "Pending",
-        value: CHATBOT_STATUS.PENDING,
-    },
-    [CHATBOT_STATUS.STARTED]: {
-        badgeType: "info",
-        label: "Started",
-        value: CHATBOT_STATUS.STARTED,
-    },
-};
-
-export const TrainingStatusSSESchema = z.coerce
-    .number({ message: "training status must be a number" })
-    .transform((status) => trainingStatusSSEMap[status]);
+export const TrainingStatusSSESchema = z.coerce.number({
+    message: "training status must be a number",
+});
 
 export const AwaitingTrainingStatusSchema = z
     .object({
@@ -62,9 +37,7 @@ export const useTrainingStatusSSE = (
     knowledgeId: string | null,
     apiBaseUrl: string
 ): UseTrainingStatusSSEResult => {
-    const [trainingStatus, setTrainingStatus] = useState<
-        AwaitingTrainingStatusType["status"] | null
-    >(null);
+    const [trainingStatus, setTrainingStatus] = useState<number | null>(null);
     const [sseError, setSseError] = useState<string | null>(null);
     const [isLoadingSSE, setIsLoadingSSE] = useState(true);
 
@@ -89,9 +62,12 @@ export const useTrainingStatusSSE = (
                     event.data.trim().startsWith("{") &&
                     event.data.trim().endsWith("}")
                 ) {
+                    console.log("Server Sent Event 2");
                     console.log("started checking for training status");
                     const parsedData = JSON.parse(event.data);
-                    if (parsedData && typeof parsedData.status === "string") {
+                    if (parsedData) {
+                        console.log(["parsedData"], parsedData);
+                        setTrainingStatus(null);
                         setTrainingStatus(parsedData.status);
                         setSseError(null);
                     } else {

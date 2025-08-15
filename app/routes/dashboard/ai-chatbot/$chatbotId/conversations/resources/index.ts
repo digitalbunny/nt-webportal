@@ -42,12 +42,11 @@ export type ConversationOptions = {
 export const useGetConversationList = (
     options?: ConversationOptions & FetchOptionsWithoutResource
 ) => {
+    const { chatbotId } = useParams();
     const { q, page, page_size, session_type, status, ...fetchOptions } =
         options ?? {};
 
-    const { chatbotId } = useParams();
-
-    const params = serializeQueryParams({
+    const queryParams = serializeQueryParams({
         page,
         page_size,
         q,
@@ -57,7 +56,7 @@ export const useGetConversationList = (
 
     const { data, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/ai-chatbot/${chatbotId}/conversations/resources?${params}`,
+        resource: `/dashboard/ai-chatbot/${chatbotId}/conversations/resources?${queryParams}`,
     });
 
     return { conversationList: data, isLoadingConversations: isLoading };

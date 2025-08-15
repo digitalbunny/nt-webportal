@@ -13,10 +13,12 @@ const DocumentListItem: FC<DocumentType> = (document) => {
     return (
         <TableRow rowId={document.id}>
             <TableCell>{document.fileName}</TableCell>
-            <TableCell className="text-neutral-500">
+            <TableCell className="text-xs whitespace-nowrap text-neutral-500">
                 {document.createdOn}
             </TableCell>
-            <TableCell>{document.lastUpdate}</TableCell>
+            <TableCell className={"text-xs whitespace-nowrap text-neutral-500"}>
+                {document.lastUpdate}
+            </TableCell>
             <TableCell className="text-neutral-500">
                 <Badge intent={document.status.intent}>
                     {document.status.label}

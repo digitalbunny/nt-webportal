@@ -3,6 +3,7 @@ import { useState } from "react";
 
 export const lStorage = new LocalStorage("NOTIFY_AFRICA");
 export const lStorageKeys = {
+    KNOWLEDGE_ID: "training-knowledge-id",
     TRAINING_PROGRESS: "training-progress",
 };
 

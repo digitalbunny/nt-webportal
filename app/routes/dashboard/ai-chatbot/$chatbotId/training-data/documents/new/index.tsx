@@ -30,12 +30,12 @@ const ContactGroupForm = () => {
     const { isSubmitting } = useNavigationState();
     const { control, handleSubmit } = useManageDocumentForm();
 
-    const onSubmit = (values: DocumentFormType) => {
+    const onSubmit = async (values: DocumentFormType) => {
         const formData = new FormData();
         if (values.files) {
             formData.append("files", values.files);
         }
-        submit(formData, { encType: "multipart/form-data" });
+        await submit(formData, { encType: "multipart/form-data" });
     };
 
     return (
@@ -58,6 +58,7 @@ const ContactGroupForm = () => {
                             control={control}
                             render={({ field: { onChange, value } }) => (
                                 <DragAndDropFileInput
+                                    loading={false}
                                     onChange={(file) => {
                                         onChange(file);
                                     }}

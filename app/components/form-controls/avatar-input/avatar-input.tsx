@@ -56,7 +56,7 @@ const AvatarInput: FC<AvatarInputProps> = ({
 
     useEffect(() => {
         if (data && onChange) {
-            onChange(data?.url);
+            onChange(data?.fileUrl);
         }
     }, [data, onChange]);
 

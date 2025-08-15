@@ -25,7 +25,7 @@ const ModalFooter = (props: ModalFooterProps) => {
                 {props.cancelLabel ?? "Cancel"}
             </BasicButton>
 
-            <Hide condition={props.hideSubmit}>
+            <Hide condition={!!props.hideSubmit}>
                 <BasicButton
                     type="submit"
                     intent="primary"

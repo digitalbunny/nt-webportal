@@ -56,7 +56,7 @@ export const DragAndDropFileInput: FC<DragAndDropFileInputProps> = ({
                 />
             )}
 
-            <Hide condition={selectedFile != undefined}>
+            <Hide condition={!!selectedFile && !loading}>
                 <DragAndDropCard
                     handleInputChange={handleInputChange}
                     loading={loading}
@@ -68,7 +68,7 @@ export const DragAndDropFileInput: FC<DragAndDropFileInputProps> = ({
             </Hide>
 
             {/* selected file */}
-            <Hide condition={!selectedFile}>
+            <Hide condition={!selectedFile || loading}>
                 <div
                     className={
                         "border-seashell relative rounded-lg border border-dashed border-gray-200 bg-white p-2"

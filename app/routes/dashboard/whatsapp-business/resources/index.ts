@@ -56,7 +56,7 @@ export const sampleBusinessList: BusinessListType = {
         },
     ],
     pagination: {
-        per_page: 1,
+        perPage: 1,
         total: 1,
     },
 };

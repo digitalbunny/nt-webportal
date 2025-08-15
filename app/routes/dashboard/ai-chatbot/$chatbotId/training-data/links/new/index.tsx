@@ -1,42 +1,59 @@
+import {
+    type ActionFunctionArgs,
+    useActionData,
+    useNavigate,
+} from "react-router";
+import { Fragment, useEffect } from "react";
 import useManageLinkForm, {
     type LinkFormType,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/new/manage-new-url-form";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
-import { type ActionFunctionArgs } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
-import { Fragment } from "react";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import Modal from "~/components/modal";
 import { ModalFormError } from "~/components/modal/modal-form-error";
 import renderFormField from "~/utils/render-form-field";
+import { toast } from "sonner";
 import useRouteModal from "~/hooks/useRouteModal";
+import { useTrainingProgressStatusContext } from "~/providers/progress-modal-provider";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const chatbotId = params.chatbotId;
-    return await apiRequest.post(`/knowledge/website/${chatbotId}`, {
-        onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links/new`,
-        onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links`,
-        successMessage: "Successfully added website url",
-    });
+    return await apiRequest.post(`/knowledge/website/${chatbotId}`);
 };
 
 const ContactGroupForm = () => {
+    const navigate = useNavigate();
+    const actionData = useActionData();
     const submit = useSubmitData();
+
     const { open, closeModal } = useRouteModal();
     const { isSubmitting } = useNavigationState();
     const { handleSubmit, fields } = useManageLinkForm();
 
-    const onSubmit = (values: LinkFormType) => {
+    const { setKnowledgeId } = useTrainingProgressStatusContext();
+
+    const onSubmit = async (values: LinkFormType) => {
         const jsonData = {
             urls: [values.urls],
         };
 
-        submit(JSON.stringify(jsonData), {
+        await submit(JSON.stringify(jsonData), {
             encType: "application/json",
             method: "POST",
         });
     };
+
+    useEffect(() => {
+        if (actionData) {
+            navigate(
+                `/dashboard/ai-chatbot/${actionData.data.chatbot_id}/training-data/links`
+            );
+            toast.success("Successfully added url");
+            setKnowledgeId(actionData.data.knowledge_id);
+        }
+    }, [actionData]);
 
     return (
         <Modal isOpen={open} onClose={closeModal}>

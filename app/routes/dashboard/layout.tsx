@@ -1,4 +1,9 @@
-import { type LoaderFunctionArgs, Outlet, useLoaderData } from "react-router";
+import {
+    data,
+    type LoaderFunctionArgs,
+    Outlet,
+    useLoaderData,
+} from "react-router";
 import { auth } from "~/utils/singletons";
 import AuthLayout from "~/routes/dashboard/auth-layout";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
@@ -7,7 +12,7 @@ import Sidebar from "~/routes/dashboard/layouts/sidebar";
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const user = await auth.requireUserOrRedirect(request);
 
-    return { request, user };
+    return data({ request, user });
 };
 
 const DashboardLayout = () => {

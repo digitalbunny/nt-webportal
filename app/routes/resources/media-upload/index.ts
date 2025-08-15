@@ -5,9 +5,9 @@ import { ApiRequest } from "~/utils/api-request/api-request.server";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.post("/files/upload", {
+    return await apiRequest.post("/upload", {
         isFormData: true,
-        successMessage: "Successfully updated avatar image",
+        successMessage: "Successfully uploaded image",
     });
 };
 

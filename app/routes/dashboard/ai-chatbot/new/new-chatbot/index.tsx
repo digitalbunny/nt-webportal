@@ -13,6 +13,7 @@ import { redirectWithError, redirectWithSuccess } from "remix-toast";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import { Controller } from "react-hook-form";
+import { GeneralErrorBoundary } from "~/components/error-boundary";
 import Hide from "~/components/hide";
 import LinkButton from "~/components/buttons/link-button";
 import { RadioInput } from "~/routes/dashboard/ai-chatbot/new/new-chatbot/radio-input";
@@ -47,6 +48,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         successMessage: "Successfully started training",
     });
 
+    console.log(response);
     if (response.knowledge_id && response.chatbot_id) {
         return redirectWithSuccess(
             `/dashboard/ai-chatbot/new/awaiting-training?knowledge_id=${response.knowledge_id}&&chatbot_id=${response.chatbot_id}`,
@@ -65,13 +67,13 @@ const NewChatbotForm = () => {
     const submit = useSubmit();
     const { isSubmitting } = useNavigationState();
 
-    const selectedRadio = watch("type");
+    const selectedRadio = watch("knowledge_type");
 
     const onsubmit = (formData: NewChatbotFormType) => {
         const jsonData = {
             chatbot_name: formData.chatbot_name,
             created_by: formData.created_by,
-            knowledge_type: formData.type,
+            knowledge_type: formData.knowledge_type,
             urls: [formData.urls],
         };
 
@@ -109,7 +111,7 @@ const NewChatbotForm = () => {
                             </h1>
                             <div>
                                 <Controller
-                                    name="type"
+                                    name="knowledge_type"
                                     control={control}
                                     render={({ field }) => (
                                         <RadioInput
@@ -187,3 +189,7 @@ const NewChatbotForm = () => {
 };
 
 export default NewChatbotForm;
+
+export const ErrorBoundary = () => (
+    <GeneralErrorBoundary className={"h-full"} />
+);

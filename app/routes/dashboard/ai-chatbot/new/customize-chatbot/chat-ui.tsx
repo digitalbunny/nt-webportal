@@ -4,11 +4,10 @@ import {
     FaceSmileIcon,
     MinusIcon,
 } from "@heroicons/react/24/outline";
-import { getContrastingTextColor, hexToRgba } from "~/utils/color-util";
 import { ImageIcon, SendMessageIcon } from "~/components/icons";
 import type { CustomizeChatbotFormType } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
+import { getContrastingTextColor } from "~/utils/color-util";
 import MessageCard from "~/components/cards/message-card";
-import React from "react";
 import { useFormContext } from "react-hook-form";
 
 const ChatUi = () => {
@@ -54,30 +53,39 @@ const ChatUi = () => {
     const defaultMessageTextColor = getContrastingTextColor(actualBrandColor);
     const actualDefaultQuestions = defaultQuestions || defaultMessages;
 
-    const gradientFromColor = hexToRgba(actualBrandColor, 0.4);
-    const gradientViaColor = hexToRgba(actualBrandColor, 0.7);
-    const gradientToColor = hexToRgba(actualBrandColor, 1.0);
-
-    const gradientStyle = {
-        backgroundImage: `linear-gradient(to right, ${gradientFromColor}, ${gradientViaColor}, ${gradientToColor})`,
-        color: defaultMessageTextColor,
-    };
-
     const actualWelcomeMessage = welcomeMessage || defaultWelcomeMessage;
     const actualLogoUrl = logoUrl || defaultLogoUrl;
     return (
         <div className={"rounded-2xl bg-gray-200 px-4 pt-8 pb-4"}>
-            <div className={"rounded-2xl px-1 pt-4 pb-1"} style={gradientStyle}>
-                <div className={"flex items-center justify-between px-4 pb-4"}>
+            <div
+                className={
+                    "relative overflow-hidden rounded-2xl bg-[#21292F] px-1 pt-4 pb-1"
+                }
+            >
+                <figure
+                    style={{ backgroundColor: actualBrandColor }}
+                    className="bg-secondary-500 absolute -top-14 -right-1/3 z-0 size-[28rem] rotate-45 rounded-full blur-3xl"
+                ></figure>
+                <figure
+                    style={{
+                        backgroundImage: `linear-gradient(90deg, ${userMessageBackground}, ${botMessageBackground})`,
+                    }}
+                    className="from-secondary-500 absolute -bottom-60 -left-60 z-0 size-[44rem] rounded-full bg-gradient-to-b to-[#F5841F] blur-3xl"
+                ></figure>
+                <div
+                    className={
+                        "relative z-10 flex items-center justify-between px-4 pb-4"
+                    }
+                >
                     <div className={"flex items-center gap-2"}>
-                        <div className={"rounded-full bg-white p-3"}>
-                            <img
-                                src={actualLogoUrl}
-                                alt={"notify-logo"}
-                                width={30}
-                            />
-                        </div>
-                        <div className={"flex flex-col"}>
+                        <img
+                            src={actualLogoUrl}
+                            alt={"notify-logo"}
+                            className={
+                                "max-h-12 w-16 object-contain object-center"
+                            }
+                        />
+                        <div className={"flex flex-col text-white"}>
                             <h1 className={"font-semibold"}>
                                 {chatbotName ?? "AI Chatbot"}
                             </h1>
@@ -104,10 +112,10 @@ const ChatUi = () => {
                 </div>
                 <div
                     className={
-                        "flex h-[60vh] flex-col items-center justify-end rounded-2xl bg-white px-2 pb-4"
+                        "relative z-10 flex h-[60vh] flex-col items-center justify-end rounded-2xl bg-white px-2 pb-4"
                     }
                 >
-                    <div className={"mb-4 flex w-full justify-start"}>
+                    <div className={"z-10 mb-4 flex w-full justify-start"}>
                         <MessageCard
                             text={"Hello"}
                             textClassName={`text-xs border bg-transparent `}

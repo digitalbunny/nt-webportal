@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 export const NewChatbotFormSchema = z.object({
     chatbot_name: NoneEmptyStringSchema("name"),
     created_by: NoneEmptyStringSchema("created_by"),
-    type: NoneEmptyStringSchema("type").optional(),
+    knowledge_type: NoneEmptyStringSchema("type").optional(),
     urls: z.string().optional(),
 });
 
@@ -24,7 +24,7 @@ export const useManageNewChatBotForm = () => {
         watch,
     } = useForm<NewChatbotFormType>({
         defaultValues: {
-            type: TRAINING_METHOD.URL,
+            knowledge_type: TRAINING_METHOD.URL,
         },
         resolver: zodResolver(NewChatbotFormSchema),
     });
@@ -55,6 +55,7 @@ export const useManageNewChatBotForm = () => {
             register,
         },
         {
+            accept: "application/pdf",
             control,
             errorMessage: errors.urls?.message,
             hasError: !!errors.urls?.message,

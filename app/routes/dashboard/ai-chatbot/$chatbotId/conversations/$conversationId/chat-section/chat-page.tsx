@@ -75,18 +75,18 @@ export const MessageContentCard: FC<ConversationMessageType> = (message) => {
             key={message.id}
             className={twMerge(
                 "flex w-full",
-                message.sender_type !== "user" ? "justify-end" : "justify-start"
+                message.senderType !== "user" ? "justify-end" : "justify-start"
             )}
         >
             <MessageCard
                 text={message.content}
                 textClassName={twMerge(
                     `text-xs border-none`,
-                    message.sender_type !== "user"
+                    message.senderType !== "user"
                         ? "bg-secondary-200"
                         : "bg-gray-200"
                 )}
-                {...(message.sender_type !== "user" && {
+                {...(message.senderType !== "user" && {
                     reverse: true,
                 })}
                 className={"w-fit max-w-[75%]"}
@@ -94,7 +94,7 @@ export const MessageContentCard: FC<ConversationMessageType> = (message) => {
                 <div
                     className={twMerge(
                         "flex items-center gap-2",
-                        message.sender_type !== "user"
+                        message.senderType !== "user"
                             ? "justify-end"
                             : "justify-start"
                     )}

@@ -1,6 +1,7 @@
 import Card from "~/components/card";
 import { cn } from "~/utils/cn";
 import type { FileCardProps } from "~/components/form-controls/file-input/file-cards/types";
+import { RingSpinnerIcon } from "~/components/icons";
 
 const AvatarFileCard = (props: FileCardProps) => {
     return (
@@ -15,9 +16,13 @@ const AvatarFileCard = (props: FileCardProps) => {
             )}
         >
             <div className={"center"}>
-                <div className="max-w-max rounded-3xl bg-gray-200 px-4 py-2 font-medium text-gray-600">
-                    Choose a file
-                </div>
+                {props.loading ? (
+                    <RingSpinnerIcon className={"size-4"} />
+                ) : (
+                    <div className="max-w-max rounded-3xl bg-gray-200 px-4 py-2 font-medium text-gray-600">
+                        Choose a file
+                    </div>
+                )}
             </div>
         </Card>
     );

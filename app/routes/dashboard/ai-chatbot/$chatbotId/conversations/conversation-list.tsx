@@ -12,7 +12,9 @@ import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { MessageIcon2 } from "~/components/icons";
 import SearchBox from "~/components/search-box";
+import { serializeQueryParams } from "r3-utils/utils";
 import { useEmptyState } from "~/hooks/useEmptyState";
+import { useSearchParamsState } from "r3-utils/hooks";
 
 const ConversationList: FC<{ searchParams: ConversationOptions }> = ({
     searchParams,
@@ -73,10 +75,13 @@ export default ConversationList;
 export const ErrorBoundary = () => <GeneralErrorBoundary />;
 
 export const ConversationCard: FC<ConversationType> = (conversation) => {
+    const [searchParams] = useSearchParamsState();
+    const queryParams = serializeQueryParams({ ...searchParams });
+
     return (
         <NavLink
             key={conversation.id}
-            to={conversation.sessionId}
+            to={`${conversation.sessionId}?${queryParams}`}
             className={({ isActive }) =>
                 cn(
                     "hover:bg-secondary-50 flex flex-shrink-0 cursor-pointer items-start gap-2 p-4",

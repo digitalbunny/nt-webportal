@@ -57,7 +57,7 @@ const CustomizeChatbotForm = () => {
             welcomeMessage: values.welcomeMessage,
         };
 
-        submit(JSON.stringify(transformedData), {
+        await submit(JSON.stringify(transformedData), {
             encType: "application/json",
             method: "put",
         });

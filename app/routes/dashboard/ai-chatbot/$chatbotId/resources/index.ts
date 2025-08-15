@@ -5,11 +5,11 @@ import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { z } from "zod";
 
 export const ChatbotSchema = z.object({
-    chatbot_id: NoneEmptyStringSchema("chabotId"),
-    chatbot_name: NoneEmptyStringSchema("chatbotName"),
+    chatbotId: NoneEmptyStringSchema("chabotId"),
+    chatbotName: NoneEmptyStringSchema("chatbotName"),
     language: NoneEmptyStringSchema("language"),
-    session_id: NoneEmptyStringSchema("sessionId"),
-    user_id: NoneEmptyStringSchema("userId"),
+    sessionId: NoneEmptyStringSchema("sessionId"),
+    userId: NoneEmptyStringSchema("userId"),
 });
 
 export type ChatbotType = z.infer<typeof ChatbotSchema>;

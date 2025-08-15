@@ -1,11 +1,8 @@
 import type { EnumLabelValueMap, EnumLabelValueType } from "~/types";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
-import {
-    NoneEmptyStringSchema,
-    PositiveNumberSchema,
-} from "r3-utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
+import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
 export enum PLATFORM_STATUS {
@@ -27,15 +24,16 @@ const platformStatusMap: EnumLabelValueMap = {
 };
 
 export const ChatbotPlatformSchema = z.object({
+    chatbotPhoneNumber: NoneEmptyStringSchema("contact phone"),
     contactPhone: NoneEmptyStringSchema("contactPhone"),
     description: NoneEmptyStringSchema("description"),
-    id: NoneEmptyStringSchema("id"),
     logoUrl: NoneEmptyStringSchema("logoUrl").optional(),
-    name: NoneEmptyStringSchema("platform"),
-    phoneNumber: NoneEmptyStringSchema("contact phone"),
-    status: PositiveNumberSchema.transform(
-        (status) => platformStatusMap[status]
-    ).optional(),
+    platformId: NoneEmptyStringSchema("id"),
+    platformName: NoneEmptyStringSchema("platform"),
+    status: z.coerce
+        .number({ message: "status must be a number" })
+        .transform((status) => platformStatusMap[status])
+        .optional(),
 });
 
 export type ChatbotPlatformType = z.infer<typeof ChatbotPlatformSchema>;
@@ -48,14 +46,14 @@ export type ChatbotPlatformListType = z.infer<typeof ChatbotPlatformListSchema>;
 export const integrationDetails: ChatbotPlatformListType = {
     data: [
         {
+            chatbotPhoneNumber: "+255671202101",
             contactPhone: "+255671202001",
             description:
                 "To access your chatbot using What’sApp Business, connect your What’sApp.",
-            id: "1",
             logoUrl:
                 "https://static.vecteezy.com/system/resources/previews/018/930/748/original/whatsapp-logo-whatsapp-icon-whatsapp-transparent-free-png.png",
-            name: "Whatsapp",
-            phoneNumber: "+255671202101",
+            platformId: "1",
+            platformName: "Whatsapp",
             status: 1 as unknown as EnumLabelValueType,
         },
     ],

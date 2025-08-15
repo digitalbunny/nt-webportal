@@ -11,6 +11,7 @@ import {
 } from "react-router";
 import React, { type ReactNode } from "react";
 import AlertProvider from "~/providers/alerts";
+import { env } from "~/utils/env.server";
 import { getToast } from "remix-toast";
 import Notify from "~/components/notify";
 import type { Route } from "./+types/root";
@@ -57,6 +58,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
     return data(
         {
+            apiBaseUrl: env.API_BASE_URL,
             toast,
         },
         { headers }
@@ -65,11 +67,11 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 const cacheClient = new CacheClient();
 export default function App({ loaderData }: Route.ComponentProps) {
-    const { toast } = loaderData;
+    const { apiBaseUrl, toast } = loaderData;
 
     return (
         <CacheProvider cacheClient={cacheClient}>
-            <TrainingProgressStatusProvider>
+            <TrainingProgressStatusProvider apiBaseUrl={apiBaseUrl}>
                 <AlertProvider>
                     <Outlet />
                     <Notify toast={toast} />

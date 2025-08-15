@@ -2,6 +2,7 @@ import type { BusinessType } from "~/routes/dashboard/whatsapp-business/resource
 import { type FC } from "react";
 import { generateAvatar } from "r3-utils/utils";
 import { Link } from "react-router";
+import { SkeletonLoader } from "~/components/loaders";
 
 const BusinessCard: FC<BusinessType> = (business) => {
     return (
@@ -49,3 +50,30 @@ const BusinessCard: FC<BusinessType> = (business) => {
 };
 
 export default BusinessCard;
+
+export const BusinessCardLoading = () => {
+    return (
+        <div className={"grid grid-cols-4 gap-8"}>
+            {Array.from({ length: 4 }).map((_, index) => (
+                <div
+                    key={index}
+                    className={
+                        "border-primary-100 space-y-2 rounded-lg border p-4"
+                    }
+                >
+                    <div className={"items-between items-start"}>
+                        <SkeletonLoader className={"size-10 rounded-full"} />
+                        <SkeletonLoader className={"h-6 w-12 rounded-full"} />
+                    </div>
+                    <div className={"space-y-2"}>
+                        <SkeletonLoader className={"w-44"} />
+                        <div className={"text-sm"}>
+                            <SkeletonLoader className={"w-32"} />
+                            <SkeletonLoader className={"w-32"} />
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+};
