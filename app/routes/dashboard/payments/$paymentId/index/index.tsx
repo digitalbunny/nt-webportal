@@ -17,7 +17,7 @@ const PaymentDetails = () => {
     const paymentDetails: DataListItemProps[] = [
         {
             label: "Transaction ID",
-            value: `${payment?.data.transactionId}`,
+            value: `${payment?.data.id}`,
         },
         {
             label: "Reference Number",

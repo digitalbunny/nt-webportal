@@ -36,6 +36,7 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
             rowId={String(senderId.id)}
             className="group hover:bg-secondary-100/10 transition-colors duration-200"
         >
+            <TableCell className="w-56">{senderId.id}</TableCell>
             <TableCell className="w-56">{senderId.name}</TableCell>
             <TableCell className="w-56">{senderId.description}</TableCell>
             <TableCell className="w-40">

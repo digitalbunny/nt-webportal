@@ -17,6 +17,7 @@ import { useEmptyState } from "~/hooks/useEmptyState";
 import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
+    { id: "id", label: "ID" },
     { id: "name", label: "Name" },
     { id: "description", label: "Purpose" },
     { id: "createdAt", label: "Requested Date" },

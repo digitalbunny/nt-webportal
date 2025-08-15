@@ -44,19 +44,15 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     //const queryParams = parseSearchParams<PaymentOptions>(request.url);
     //const { startDate, endDate, ...otherParams } = queryParams;
 
-    const response = await apiRequest.get<TypePaymentResponse>(
+    return await apiRequest.get<TypePaymentResponse>(
         `/payments`,
         PaymentResponseSchema
-        //z.any()
         // {
         //     ...otherParams,
         //     "end-date": startDate,
         //     "start-date": endDate,
         // }
     );
-
-    console.log(response);
-    return response;
 };
 
 type UseGetPaymentOptions = PaymentOptions & FetchOptionsWithoutResource;
