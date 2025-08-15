@@ -9,7 +9,7 @@ import { z } from "zod";
 export const ApiTokenSchema = z.object({
     createdAt: NoneEmptyStringSchema("createdAt"),
     createdBy: NoneEmptyStringSchema("createdBy"),
-    id: z.coerce.number(),
+    id: NoneEmptyStringSchema("id"),
     lastUsed: NoneEmptyStringSchema("lastUsed"),
     name: NoneEmptyStringSchema("name"),
 });
@@ -30,7 +30,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         z.any()
     );
 
-    console.log(response);
+    console.dir(response, { depth: null });
     return response;
 };
 

@@ -1,7 +1,8 @@
-import { EyeIcon, PencilEditIcon } from "~/components/icons";
+import { EyeIcon, PencilEditIcon, TrashIcon } from "~/components/icons";
 import { TableCell, TableRow } from "~/components/table-v2";
 import IconButton from "~/components/buttons/icon-button";
 import type { TypeContactGroup } from "~/routes/dashboard/contacts/groups/resources";
+import { useDeleteGroup } from "~/routes/dashboard/contacts/groups/delete";
 import { useNavigate } from "react-router";
 
 export type GroupItemProps = {
@@ -10,7 +11,7 @@ export type GroupItemProps = {
 
 const GroupColumnItem = ({ group }: GroupItemProps) => {
     const navigate = useNavigate();
-    // const { handleDelete } = useDeleteContact();
+    const { handleDelete } = useDeleteGroup();
 
     return (
         <TableRow
@@ -34,6 +35,10 @@ const GroupColumnItem = ({ group }: GroupItemProps) => {
                                 state: group,
                             })
                         }
+                    />
+                    <IconButton
+                        icon={<TrashIcon className="size-4" />}
+                        onClick={() => handleDelete([group.id])}
                     />
                 </div>
             </TableCell>

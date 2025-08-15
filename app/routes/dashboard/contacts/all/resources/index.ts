@@ -8,7 +8,7 @@ import { TimestampSchema } from "~/utils/zod-common";
 import { z } from "zod";
 
 const groupSchema = z.object({
-    id: NoneEmptyStringSchema("group id"),
+    id: z.coerce.number(),
     name: NoneEmptyStringSchema("name"),
 });
 
@@ -32,14 +32,11 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
     //const queryParams = parseSearchParams(request.url);
 
-    const response = await apiRequest.get<TypeContactList>(
+    return await apiRequest.get<TypeContactList>(
         `/contacts`,
         ContactListSchema
         //queryParams
     );
-
-    console.log(["=======response"], response);
-    return response;
 };
 
 // --------------------------------------------------

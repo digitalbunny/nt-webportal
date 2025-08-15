@@ -18,8 +18,9 @@ import { useState } from "react";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.post("/contacts/upload-file", {
+    return await apiRequest.post("/contacts/import", {
         isFormData: true,
+        onErrorRedirectUrl: "/dashboard/contacts/import",
         onSuccessRedirectUrl: "/dashboard/contacts/all",
         successMessage: "Successfully uploaded a contact",
     });
@@ -52,7 +53,7 @@ const ContactImportForm = () => {
         if (value.group_id) formData.append("group_id", String(value.group_id));
 
         if (excelFile) {
-            formData.append("contacts", excelFile);
+            formData.append("file", excelFile);
             submit(formData, { encType: "multipart/form-data" });
         }
     };

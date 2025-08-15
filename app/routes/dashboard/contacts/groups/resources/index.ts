@@ -22,7 +22,6 @@ export const ContactGroupSchema = TimestampSchema.extend({
     description: NoneEmptyStringSchema("description"),
     id: z.coerce.number({ message: "id must be a number" }),
     name: NoneEmptyStringSchema("name"),
-    //user: ContactOwner,
 });
 
 export type TypeContactGroup = z.infer<typeof ContactGroupSchema>;

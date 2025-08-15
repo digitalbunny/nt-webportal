@@ -1,10 +1,11 @@
 import { type ActionFunctionArgs, useActionData } from "react-router";
+import { Fragment, useEffect, useState } from "react";
 import useManageApiKeyForm, {
     type ApiKeyFormType,
 } from "~/routes/dashboard/api/new/index/manage-new-apikey-form";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
+import type { ApiKeyResponse } from "~/routes/dashboard/api/types";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
-import { Fragment } from "react";
 import Hide from "~/components/hide";
 import Modal from "~/components/modal";
 import { ModalFormError } from "~/components/modal/modal-form-error";
@@ -16,7 +17,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     return await apiRequest.post(`/api/api-key`, {
         onErrorRedirectUrl: `/dashboard/api/new`,
-        onSuccessRedirectUrl: `/dashboard/api`,
+        onSuccessRedirectUrl: `/dashboard/api/new`,
         successMessage: "Successfully Created API Key",
     });
 };
@@ -26,17 +27,27 @@ const NewApiKeyForm = () => {
     const { isSubmitting } = useNavigationState();
     const submit = useSubmitData();
     const { closeModal } = useRouteModal();
-    const actionData = useActionData();
+
+    const [saveAPIKey, setSaveAPIKey] = useState<ApiKeyResponse>();
+    const actionData = useActionData<{ data: ApiKeyResponse }>();
+
+    console.log("actionData", actionData);
 
     const onSubmit = (values: ApiKeyFormType) => {
         console.log("submit", values);
         submit(values);
     };
 
+    useEffect(() => {
+        if (actionData?.data) {
+            setSaveAPIKey(actionData.data);
+        }
+    }, [actionData]);
+
     return (
         <>
             <Hide condition={!actionData}>
-                <SaveApiKey />
+                <>{saveAPIKey && <SaveApiKey data={saveAPIKey} />}</>
             </Hide>
             <Hide condition={!!actionData}>
                 <form onSubmit={handleSubmit(onSubmit)}>

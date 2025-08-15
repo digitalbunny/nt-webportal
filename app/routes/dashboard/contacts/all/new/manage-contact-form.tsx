@@ -14,12 +14,12 @@ export const ContactFormSchema = z.object({
     firstName: NoneEmptyStringSchema("first name"),
     groupIds: z.array(
         z.object({
-            label: z.string(),
-            value: z.coerce.number(),
+            label: NoneEmptyStringSchema("label"),
+            value: z.number(),
         })
     ),
     lastName: NoneEmptyStringSchema("last name"),
-    phoneNumber: NoneEmptyStringSchema("last name"),
+    phoneNumber: NoneEmptyStringSchema("phone Number"),
 });
 
 export type TypeContactForm = z.infer<typeof ContactFormSchema>;
@@ -30,12 +30,12 @@ export default function useManageContactForm() {
     const activeContact = useLocationState<TypeContact>();
     const { groups, isLoading } = useGetContactGroups();
 
-    // const defaultGroups = activeContact?.groups?.map((group) => ({
-    //     label: group.name,
-    //     value: group.id,
-    // }));
+    const defaultGroups = activeContact?.groups?.map((group) => ({
+        label: group.name,
+        value: group.id,
+    }));
 
-    const defaultGroupIds = activeContact?.groups?.map((group) => group.id);
+    const defaultGroupValues = defaultGroups?.map((group) => group.value);
 
     const {
         handleSubmit,
@@ -45,8 +45,9 @@ export default function useManageContactForm() {
         formState: { errors },
     } = useForm<TypeContactForm>({
         defaultValues: activeContact && {
-            email: activeContact.email,
+            email: activeContact.email ?? "",
             firstName: activeContact.names.split(" ")[0],
+            groupIds: defaultGroups,
             lastName: activeContact.names.split(" ")[1] ?? "",
             phoneNumber: activeContact.number,
         },
@@ -60,6 +61,7 @@ export default function useManageContactForm() {
     }));
 
     console.log(errors);
+    console.log(["=====,values"], getValues());
 
     const fields: FormField<TypeContactForm>[] = [
         {
@@ -95,7 +97,7 @@ export default function useManageContactForm() {
         },
         {
             control,
-            defaultValue: defaultGroupIds,
+            defaultValue: defaultGroupValues,
             hasError: !!errors.groupIds?.message,
             inputType: "combobox",
             label: "Group",

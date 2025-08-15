@@ -11,7 +11,6 @@ import {
 } from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
-import Disclaimer from "~/routes/dashboard/buy-messages/index/disclaimer";
 import InputWithOptions from "~/routes/dashboard/buy-messages/index/input-with-options";
 import { parseSearchParams } from "r3-utils/utils";
 import PaymentMethod from "~/routes/dashboard/buy-messages/index/payment-method";
@@ -126,8 +125,6 @@ const BuyMessages = () => {
                         />
 
                         <PaymentMethod />
-
-                        <Disclaimer />
                     </div>
                 </SlideOver.Content>
 
