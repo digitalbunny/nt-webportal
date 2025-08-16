@@ -1,7 +1,7 @@
-import { type ActionFunctionArgs } from "react-router";
+import { type ActionFunctionArgs, useParams } from "react-router";
+import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { useAlerts } from "~/providers/alerts";
-import { useSubmitData } from "r3-utils/hooks";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiKey = params.apiKey;
@@ -22,6 +22,11 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 export function useDeleteAPIKey() {
     const { confirm } = useAlerts();
     const submit = useSubmitData();
+    const { headingLocation, isBusy } = useNavigationState();
+    const { apiKey } = useParams();
+
+    const currentLocation = `/dashboard/api/${apiKey}/delete`;
+    const isDeleting = currentLocation === headingLocation && isBusy;
 
     async function handleDelete(apiKey: string) {
         const confirmed = await confirm({
@@ -40,5 +45,5 @@ export function useDeleteAPIKey() {
         }
     }
 
-    return { handleDelete };
+    return { handleDelete, isDeleting };
 }

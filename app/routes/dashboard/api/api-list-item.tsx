@@ -4,11 +4,10 @@ import { type FC } from "react";
 import IconButton from "~/components/buttons/icon-button";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { useDeleteAPIKey } from "~/routes/dashboard/api/$apiKey/delete";
-import { useNavigationState } from "r3-utils/hooks";
 
 const ApiListItem: FC<ApiTokenType> = (apiToken) => {
-    const { handleDelete } = useDeleteAPIKey();
-    const { isBusy } = useNavigationState();
+    const { handleDelete, isDeleting } = useDeleteAPIKey();
+
     return (
         <TableRow
             rowId={apiToken.id}
@@ -26,7 +25,7 @@ const ApiListItem: FC<ApiTokenType> = (apiToken) => {
                     <IconButton
                         icon={<TrashIcon className={"size-4 text-red-600"} />}
                         onClick={() => handleDelete(apiToken.id)}
-                        loading={isBusy}
+                        loading={isDeleting}
                     />
                 </div>
             </TableCell>
