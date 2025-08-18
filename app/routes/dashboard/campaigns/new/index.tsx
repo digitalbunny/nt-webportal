@@ -75,7 +75,7 @@ const ComposeCampaign = () => {
 
     const selectedSenderId = watch("senderId");
 
-    const isTaarifaSelected =
+    const isPUNGUZOSelected =
         senderIds?.data?.find((s) => s.id === Number(selectedSenderId))
             ?.name === "PUNGUZO";
 
@@ -140,7 +140,7 @@ const ComposeCampaign = () => {
                                 <div className="space-y-2">
                                     {renderFormField(fields[2])}
 
-                                    {isTaarifaSelected && (
+                                    {isPUNGUZOSelected && (
                                         <div className="rounded-lg border border-green-200 bg-green-50 p-3">
                                             <p className="text-sm text-green-800">
                                                 <strong>Note:</strong> PUNGUZO

@@ -105,7 +105,7 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
     const inputMessageCount = Math.ceil(sms.length / 160);
     const totalMessages = getContactCount() * inputMessageCount;
 
-    const TAARIFA_MESSAGE = `Habari,
+    const PUNGUZO_MESSAGE = `Habari,
 
 This is a test message from Notify Africa, bulk SMS solution.
 
@@ -118,11 +118,11 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         );
 
         if (selectedSenderId && selectedSenderId.name === "PUNGUZO") {
-            setValue("template", TAARIFA_MESSAGE);
+            setValue("template", PUNGUZO_MESSAGE);
             setIsTemplateReadOnly(true);
         } else {
             setIsTemplateReadOnly(false);
-            if (getValues("template") === TAARIFA_MESSAGE) {
+            if (getValues("template") === PUNGUZO_MESSAGE) {
                 setValue("template", "");
             }
         }
