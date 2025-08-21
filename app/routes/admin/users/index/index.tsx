@@ -37,7 +37,7 @@ const Users = () => {
 
     const { users, isLoading } = useGetUserList({ ...searchParams });
 
-    const totalRecords = users?.pagination.total ?? 0;
+    //const totalRecords = users?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
@@ -114,7 +114,7 @@ const Users = () => {
                 </Table>
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                <Pagination totalPages={1} currentPage={1} />
             </Card>
         </div>
     );

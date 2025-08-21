@@ -137,6 +137,7 @@ const QuickSend = () => {
 
             submit(formData, { encType: "multipart/form-data" });
         } else {
+            console.log("values to be submitted", values);
             submit({
                 ...values,
                 recipients: values?.recipient?.split(",").map((el: string) => ({

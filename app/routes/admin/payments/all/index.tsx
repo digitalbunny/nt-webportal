@@ -75,7 +75,7 @@ const AllPayments = () => {
                 </Table>
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                <Pagination totalPages={1} currentPage={1} />
             </Card>
         </div>
     );

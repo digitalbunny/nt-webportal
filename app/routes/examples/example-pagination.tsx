@@ -6,7 +6,7 @@ const ExamplePagination = () => {
         <div className="space-y-4">
             <Table />
 
-            <Pagination totalCount={80} pageSize={10} />
+            <Pagination totalPages={0} currentPage={0} />
         </div>
     );
 };
