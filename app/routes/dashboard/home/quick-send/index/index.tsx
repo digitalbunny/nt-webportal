@@ -139,12 +139,10 @@ const QuickSend = () => {
         } else {
             submit({
                 ...values,
+                recipients: values?.recipient?.split(",").map((el: string) => ({
+                    number: Number(el),
+                })),
                 scheduledAt: null,
-                // recipients: values?.recipient
-                //     ?.split(",")
-                //     .map((el: string) => ({
-                //         number: Number(el),
-                //     })),
             });
         }
     };
@@ -198,19 +196,24 @@ const QuickSend = () => {
                                     {renderFormField(fields[0])}
                                 </div>
                             ) : (
-                                <div className="space-y-1.5">
-                                    <DragAndDropFileInput
-                                        accept=".csv, .xls, .xlsx"
-                                        placeholder={
-                                            "Accepted file types: XLS or XLSX"
-                                        }
-                                        onChange={handleFileChange}
-                                        fileCardOption="tile"
-                                    />
-                                </div>
+                                <>
+                                    <div className="space-y-2">
+                                        {renderFormField(fields[1])}
+                                    </div>
+                                    <div className="space-y-1.5">
+                                        <DragAndDropFileInput
+                                            accept=".csv, .xls, .xlsx"
+                                            placeholder={
+                                                "Accepted file types: XLS or XLSX"
+                                            }
+                                            onChange={handleFileChange}
+                                            fileCardOption="tile"
+                                        />
+                                    </div>
+                                </>
                             )}
 
-                            {fields.slice(1, 3).map((field, index) => (
+                            {fields.slice(2, 4).map((field, index) => (
                                 <div key={index}>{renderFormField(field)}</div>
                             ))}
 

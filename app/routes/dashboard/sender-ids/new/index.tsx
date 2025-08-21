@@ -10,6 +10,8 @@ import MessageBox from "~/components/message-box";
 import { ModalFormError } from "~/components/modal/modal-form-error";
 import renderFormField from "~/utils/render-form-field";
 import { SlideOver } from "~/components/slider-over/slide-over";
+import { useAppContext } from "~/providers/app-provider";
+import { useEffect } from "react";
 import useRouteModal from "~/hooks/useRouteModal";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -23,13 +25,22 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
 const NewSenderId = () => {
     const submit = useSubmitData();
+    const { authUser } = useAppContext();
 
     const { isSubmitting } = useNavigationState();
     const { open, closeModal } = useRouteModal();
 
-    const { handleSubmit, fields } = useManageSenderIdForm();
+    const { handleSubmit, fields, setValue } = useManageSenderIdForm();
+
+    // Set default access value based on user role
+    useEffect(() => {
+        if (authUser?.roleId !== 1) {
+            setValue("access", 2);
+        }
+    }, [authUser?.roleId, setValue]);
 
     const onSubmit = (values: TypeSenderIdForm) => {
+        console.log("form values", values);
         const payload = {
             ...values,
             access: Number(values.access),

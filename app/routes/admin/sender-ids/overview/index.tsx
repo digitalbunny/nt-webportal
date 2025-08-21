@@ -11,8 +11,8 @@ import PageHeader from "~/components/page-header";
 import SenderIdListItem from "~/routes/admin/sender-ids/overview/sender-id-list-item";
 import SenderIdOverviewStatistics from "~/routes/admin/sender-ids/overview/statistics";
 import SenderIdRequestLoader from "~/routes/admin/sender-ids/overview/loading-elements";
+import { SystemStatusEnum } from "~/constants";
 import { useEmptyState } from "~/hooks/useEmptyState";
-import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "user_id", label: "User/Company" },
@@ -25,9 +25,9 @@ const columnHeaders: ColumnHeader[] = [
 const Table = createTable<TypeSenderId>();
 
 const SenderIdOverview = () => {
-    const [searchParams] = useSearchParamsState();
-
-    const { senderIds, isLoading } = useGetSenderIdList({ ...searchParams });
+    const { senderIds, isLoading } = useGetSenderIdList({
+        status: String(SystemStatusEnum.PENDING),
+    });
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
@@ -42,9 +42,9 @@ const SenderIdOverview = () => {
             <Outlet />
 
             <PageHeader
-                title={"All Campaigns Overview"}
+                title={"All Sender ID Overview"}
                 description={
-                    "Summary of all campaigns activities and performance insights"
+                    "Summary of all sender ids approved, rejected and requests"
                 }
             />
 

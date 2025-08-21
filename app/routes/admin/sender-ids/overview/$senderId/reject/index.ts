@@ -1,28 +1,30 @@
+import { type ActionFunctionArgs, useParams } from "react-router";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
-import type { ActionFunctionArgs } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { useAlerts } from "~/providers/alerts";
 
-export const action = async ({ request }: ActionFunctionArgs) => {
+export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
+    const senderId = params.senderId;
 
-    return await apiRequest.patch(`/sender-ids/change-status`, {
+    return await apiRequest.put(`/sms/sender-ids/reject/${senderId}`, {
         onErrorRedirectUrl: "/admin/sender-ids/overview",
         onSuccessRedirectUrl: "/admin/sender-ids/overview",
         successMessage: "Successfully rejected sender id",
     });
 };
 
-export function useRejectSenderId(senderId: number) {
+export function useRejectSenderId() {
     const { confirm } = useAlerts();
     const submit = useSubmitData();
+    const { senderId } = useParams();
 
     const { headingLocation, isBusy } = useNavigationState();
 
-    const currentLocation = `/admin/sender-ids/overview/reject`;
+    const currentLocation = `/admin/sender-ids/overview/${senderId}/reject`;
     const isRejecting = currentLocation === headingLocation && isBusy;
 
-    async function handleReject() {
+    const handleReject = async () => {
         const confirmed = await confirm({
             cancelText: "Cancel",
             message: `Click continue to confirm rejection of this sender id?`,
@@ -33,15 +35,14 @@ export function useRejectSenderId(senderId: number) {
         if (confirmed) {
             submit(
                 {
-                    sender_id: senderId,
-                    statusId: 6,
+                    id: senderId,
                 },
                 {
-                    action: `/admin/sender-ids/overview/reject`,
+                    action: `/admin/sender-ids/overview/${senderId}/reject`,
                 }
             );
         }
-    }
+    };
 
     return { handleReject, isRejecting };
 }

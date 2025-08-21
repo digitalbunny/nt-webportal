@@ -1,7 +1,6 @@
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import SenderIdBasicDetails from "~/routes/admin/sender-ids/all/$senderId/sender-id-basic-details";
 import UsageBreakDown from "~/routes/admin/sender-ids/all/$senderId/usage-breakdown";
-import UserAssigned from "~/routes/admin/sender-ids/all/$senderId/user-assigned";
 
 const SenderIdDetails = () => {
     return (
@@ -11,7 +10,7 @@ const SenderIdDetails = () => {
             </aside>
 
             <section className="min-h-full w-3/4 space-y-8 overflow-y-scroll p-5">
-                <UserAssigned />
+                {/*<UserAssigned />*/}
                 <UsageBreakDown />
             </section>
         </div>

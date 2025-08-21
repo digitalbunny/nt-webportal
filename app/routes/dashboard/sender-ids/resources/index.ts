@@ -1,21 +1,26 @@
+import {
+    AccessTypeSchema,
+    SystemStatusSchema,
+    TimestampSchema,
+} from "~/utils/zod-common";
 import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
-import { SystemStatusSchema, TimestampSchema } from "~/utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
 import type { QueryOptions } from "~/types";
 import { z } from "zod";
 
 export const SenderIdSchema = TimestampSchema.extend({
-    access: z.number().optional(),
+    access: AccessTypeSchema,
     description: NoneEmptyStringSchema("description"),
     id: z.coerce.number({
         message: "id must be a number",
     }),
     name: NoneEmptyStringSchema("name"),
-    ownerId: z.number({ message: "owner id must be a number" }).optional(),
-    sample: NoneEmptyStringSchema("sample").optional(),
+    ownerId: z.number({ message: "owner id must be a number" }),
+    ownerName: NoneEmptyStringSchema("owner name"),
+    sample: NoneEmptyStringSchema("sample"),
     statusId: SystemStatusSchema,
 });
 
@@ -37,17 +42,18 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 export type SenderIdOptions = QueryOptions & {
-    statusId?: number;
+    status?: string;
 };
 
 type useGetSenderIdOptions = SenderIdOptions & FetchOptionsWithoutResource;
 
 export const useGetSenderIdList = (options?: useGetSenderIdOptions) => {
-    const { q, page, ...fetchOptions } = options ?? {};
+    const { q, page, status, ...fetchOptions } = options ?? {};
 
     const params = serializeQueryParams({
         page,
         q,
+        status,
     });
 
     const { data: senderIds, isLoading } = useFetch<typeof loader>({

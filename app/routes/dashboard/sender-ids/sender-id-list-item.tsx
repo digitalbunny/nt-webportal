@@ -1,8 +1,8 @@
+import { AccessTypeEnum, SystemStatusEnum } from "~/constants";
 import { PencilEditIcon, TrashIcon } from "~/components/icons";
 import { TableCell, TableRow } from "~/components/table-v2";
 import Badge from "~/components/badge";
 import IconButton from "~/components/buttons/icon-button";
-import { SystemStatusEnum } from "~/constants";
 import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
 import { useAppContext } from "~/providers/app-provider";
 import { useDeleteSenderId } from "~/routes/dashboard/sender-ids/$senderId/delete";
@@ -28,8 +28,9 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
     };
 
     const canShowActionDropdown =
-        (senderId.access === 1 && authUser?.roleId === 1) ||
-        senderId.access === 2;
+        (senderId.access.value === AccessTypeEnum.PUBLIC &&
+            authUser?.roleId === 1) ||
+        senderId.access.value === AccessTypeEnum.PRIVATE;
 
     return (
         <TableRow

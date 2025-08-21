@@ -83,6 +83,14 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         {
             errorMessage: errors.recipient?.message,
             hasError: !!errors.recipient?.message,
+            label: "Send To",
+            name: "recipient",
+            placeholder: `Enter number start with 255`,
+            register,
+        },
+        {
+            errorMessage: errors.recipient?.message,
+            hasError: !!errors.recipient?.message,
             inputType: "textarea",
             label: "Send To",
             name: "recipient",

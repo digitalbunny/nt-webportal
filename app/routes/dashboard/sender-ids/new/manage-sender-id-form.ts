@@ -9,7 +9,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const SenderIdFormSchema = z.object({
-    access: NoneEmptyStringSchema("access"),
+    access: z.coerce
+        .number({
+            message: "access must be a number",
+        })
+        .min(1)
+        .max(2),
     description: NoneEmptyStringSchema("description"),
     name: NoneEmptyStringSchema("name").min(4).max(11),
     sampleText: NoneEmptyStringSchema("sampleText"),
@@ -27,9 +32,11 @@ export default function useManageSenderIdForm() {
         handleSubmit,
         register,
         formState: { errors },
+        getValues,
+        setValue,
     } = useForm<TypeSenderIdForm>({
         defaultValues: {
-            access: String(activeSenderId?.access),
+            access: activeSenderId?.access.value,
             description: activeSenderId?.description,
             name: activeSenderId?.name,
             sampleText: activeSenderId?.sample,
@@ -38,6 +45,7 @@ export default function useManageSenderIdForm() {
     });
 
     console.log(errors);
+    console.log("values", getValues());
 
     const fields: FormField<TypeSenderIdForm>[] = [
         {
@@ -62,8 +70,8 @@ export default function useManageSenderIdForm() {
             label: "Access",
             name: "access",
             options: [
-                { label: "Public", value: "1" },
-                { label: "Private", value: "2" },
+                { label: "Public", value: 1 },
+                { label: "Private", value: 2 },
             ],
             placeholder: "Select sender id access type",
             register,
@@ -77,5 +85,5 @@ export default function useManageSenderIdForm() {
         },
     ];
 
-    return { fields, handleSubmit, isEditing: !!activeSenderId };
+    return { fields, handleSubmit, isEditing: !!activeSenderId, setValue };
 }

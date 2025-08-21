@@ -69,6 +69,11 @@ export type PaymentMapValue = {
     value: string;
 };
 
+export type AccessMapValue = {
+    label: string;
+    value: number;
+};
+
 export const SystemStatusMap: Record<SystemStatusEnum, SystemMapValue> = {
     [SystemStatusEnum.PENDING]: {
         intent: "warning",
@@ -101,7 +106,7 @@ export const SystemStatusMap: Record<SystemStatusEnum, SystemMapValue> = {
         value: 6,
     },
     [SystemStatusEnum.SUSPENDED]: {
-        intent: "danger",
+        intent: "primary",
         label: "Suspended",
         value: 7,
     },
@@ -204,4 +209,14 @@ export const globalColors = {
     success: "#009959",
     surfaceContainer: "#e1e9ec",
     warning: "#e5ba23",
+};
+
+export enum AccessTypeEnum {
+    PUBLIC = 1,
+    PRIVATE = 2,
+}
+
+export const AccessTypeMap: Record<AccessTypeEnum, AccessMapValue> = {
+    [AccessTypeEnum.PUBLIC]: { label: "PUBLIC", value: 1 },
+    [AccessTypeEnum.PRIVATE]: { label: "PRIVATE", value: 2 },
 };
