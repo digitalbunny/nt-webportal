@@ -1,11 +1,14 @@
 import { type ActionFunctionArgs, useSubmit } from "react-router";
 import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
+import {
     type CustomizeChatbotFormType,
     useManageCustomizeChatBotForm,
 } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
 import { FormProvider, type SubmitHandler } from "react-hook-form";
 import { Accordion } from "~/components/accordion";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import ChatBehaviour from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-behaviour";
 import ChatUi from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-ui";
@@ -13,17 +16,20 @@ import ColoursTheme from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/co
 import DefaultQuestions from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/default-questions";
 import { Fragment } from "react";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
+import InsureData from "~/components/insure-data";
 import LinkButton from "~/components/buttons/link-button";
 import PageHeader from "~/components/page-header";
 import renderFormField from "~/utils/render-form-field";
+import { RingSpinnerIcon } from "~/components/icons";
+import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
 import { useNavigationState } from "r3-utils/hooks";
 import WelcomeMessage from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/welcome-message";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const chatbotId = params.chatbotId;
 
-    return await apiRequest.put(`/chatbot/customization/${chatbotId}`, {
+    return await apiRequest.patch(`/chatbot/customization/${chatbotId}`, {
         isFormData: false,
         onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/styling`,
         onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/styling`,
@@ -32,8 +38,12 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 };
 
 const CustomizeChatbotForm = () => {
-    const { fields, formMethods, chatbotStyle } =
-        useManageCustomizeChatBotForm();
+    const { chatbotStyles, isLoadingChatbotStyles } =
+        useGetChatbotStyleFromStyling();
+
+    const { fields, formMethods, chatbotStyle } = useManageCustomizeChatBotForm(
+        { chatbotStyle: chatbotStyles?.data }
+    );
     const submit = useSubmit();
     const { isSubmitting } = useNavigationState();
 
@@ -64,8 +74,16 @@ const CustomizeChatbotForm = () => {
     };
 
     return (
-        <FormProvider {...formMethods}>
-            <>
+        <InsureData
+            data={chatbotStyle}
+            loading={isLoadingChatbotStyles}
+            loadingElement={
+                <div className={"center h-full"}>
+                    <RingSpinnerIcon className={"size-8"} />
+                </div>
+            }
+        >
+            <FormProvider {...formMethods}>
                 <PageHeader
                     title={"Styling"}
                     description={""}
@@ -137,8 +155,8 @@ const CustomizeChatbotForm = () => {
                         </div>
                     </form>
                 </div>
-            </>
-        </FormProvider>
+            </FormProvider>
+        </InsureData>
     );
 };
 

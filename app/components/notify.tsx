@@ -14,7 +14,7 @@ interface NotifyProps {
 const EXCLUDED_PATH = "/dashboard/ai-chatbot/new/awaiting-training";
 
 const Notify: FC<NotifyProps> = ({ toast }) => {
-    const { trainingProgress, setTrainingProgress } =
+    const { playSound, trainingProgress, setTrainingProgress } =
         useTrainingProgressStatusContext();
     const { pathname } = useLocation();
     const shouldRenderProgressModal = pathname !== EXCLUDED_PATH;
@@ -60,7 +60,10 @@ const Notify: FC<NotifyProps> = ({ toast }) => {
                 }
             );
         }
-    }, [trainingProgress, shouldRenderProgressModal, setTrainingProgress]);
+        if (trainingProgress === CHATBOT_STATUS.SUCCESS) {
+            playSound("/audio.mp3");
+        }
+    }, [trainingProgress]);
 
     return (
         <Toaster

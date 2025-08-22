@@ -1,10 +1,8 @@
+import { type ChatbotStyleType } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
 import type { FormField } from "~/utils/render-form-field";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
-import { useEffect } from "react"; // Import useEffect
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
-import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
-import { useLocation } from "react-router";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -42,16 +40,11 @@ export type CustomizeChatbotFormType = z.infer<
     typeof CustomizeChatbotFormSchema
 >;
 
-export const useManageCustomizeChatBotForm = () => {
-    const location = useLocation();
-    const includesStyling = location.pathname.includes("styling");
-
-    const { chatbotStyles } = includesStyling
-        ? useGetChatbotStyleFromStyling()
-        : useGetChatbotStyleFromCustomization();
-
-    const chatbotStyle = chatbotStyles?.data;
-
+export const useManageCustomizeChatBotForm = ({
+    chatbotStyle,
+}: {
+    chatbotStyle?: ChatbotStyleType;
+}) => {
     const formMethods = useForm<CustomizeChatbotFormType>({
         resolver: zodResolver(CustomizeChatbotFormSchema),
     });
@@ -71,33 +64,36 @@ export const useManageCustomizeChatBotForm = () => {
     const {
         register,
         control,
-        formState: { errors },
         reset,
+        formState: { errors },
         getValues,
     } = formMethods;
 
     useEffect(() => {
-        if (chatbotStyle) {
+        const formValues = getValues();
+        const hasFormValues = Object.values(formValues).some(
+            (value) => value !== undefined && value !== null && value !== ""
+        );
+
+        if (hasFormValues) {
+            reset(formValues);
+        } else if (chatbotStyle) {
             reset({
                 botMessageBackground:
-                    chatbotStyle.coloursThemes?.botMessageBackground ||
-                    undefined,
-                brandColor: chatbotStyle.coloursThemes?.brandColor || undefined,
-                chatbotName: chatbotStyle.chatbotName || undefined,
-                customPrompt:
-                    chatbotStyle.chatbotSetup?.customPrompt || undefined,
-                defaultQuestions: chatbotStyle.defaultQuestions || undefined,
-                logoUrl: chatbotStyle.logoUrl || undefined,
-                personality:
-                    chatbotStyle.chatbotSetup?.personality || undefined,
-                temperature: chatbotStyle.chatbotSetup?.creativity || undefined,
+                    chatbotStyle?.coloursThemes?.botMessageBackground,
+                brandColor: chatbotStyle?.coloursThemes?.brandColor,
+                chatbotName: chatbotStyle?.chatbotName,
+                customPrompt: chatbotStyle?.chatbotSetup?.customPrompt,
+                defaultQuestions: chatbotStyle?.defaultQuestions,
+                logoUrl: chatbotStyle?.logoUrl,
+                personality: chatbotStyle?.chatbotSetup?.personality,
+                temperature: chatbotStyle?.chatbotSetup?.creativity,
                 userMessageBackground:
-                    chatbotStyle.coloursThemes?.userMessageBackground ||
-                    undefined,
-                welcomeMessage: chatbotStyle.welcomeMessage || undefined,
+                    chatbotStyle?.coloursThemes?.userMessageBackground,
+                welcomeMessage: chatbotStyle?.welcomeMessage,
             });
         }
-    }, [chatbotStyle, reset]);
+    }, [chatbotStyle, reset, getValues]);
 
     const fields: FormField<CustomizeChatbotFormType>[] = [
         {

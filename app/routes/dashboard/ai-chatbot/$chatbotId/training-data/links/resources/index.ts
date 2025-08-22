@@ -1,8 +1,11 @@
 import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
 import { TrainingStatusEnum, TrainingStatusMap } from "~/constants";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { DateTimeSchema } from "~/utils/zod-common";
 import type { QueryOptions } from "~/types";
 import { serializeQueryParams } from "r3-utils/utils";
@@ -26,7 +29,7 @@ export const LinkListSchema = ApiListSchema(LinkSchema);
 export type LinkListType = z.infer<typeof LinkListSchema>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
     const chatbotId = params.chatbotId;
 

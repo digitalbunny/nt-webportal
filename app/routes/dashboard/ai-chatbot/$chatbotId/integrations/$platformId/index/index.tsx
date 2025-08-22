@@ -1,16 +1,19 @@
 import {
     type ActionFunctionArgs,
-    // data,
     useActionData,
-    useOutletContext,
+    useNavigate,
+    useParams,
 } from "react-router";
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { Fragment, useEffect, useState } from "react";
 import {
     useManageWhatsappIntegration,
     type WhatsappIntegrationFormType,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/$platformId/index/manage-whatsapp-integration";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import Card from "~/components/card";
 import Hide from "~/components/hide";
 import Modal from "~/components/modal";
@@ -18,7 +21,7 @@ import renderFormField from "~/utils/render-form-field";
 import { toast } from "sonner";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const chatbotId = params.chatbotId;
     const platformId = params.platformId;
 
@@ -30,10 +33,11 @@ const WhatsappIntegration = () => {
     const [confirmed, setConfirmed] = useState(false);
 
     const { isBusy, requestMethod } = useNavigationState();
+    const navigate = useNavigate();
+    const { chatbotId } = useParams();
+
     const actionData = useActionData();
     const submit = useSubmitData();
-
-    const { closeModal } = useOutletContext<{ closeModal: () => void }>();
 
     const isSubmitting = isBusy && requestMethod === "POST";
 
@@ -93,7 +97,11 @@ const WhatsappIntegration = () => {
                 <Modal.Footer
                     hideSubmit={confirmed}
                     isSubmitting={isSubmitting}
-                    onCancel={closeModal}
+                    onCancel={() =>
+                        navigate(
+                            `/dashboard/ai-chatbot/${chatbotId}/integrations`
+                        )
+                    }
                     cancelLabel={confirmed ? "Continue" : "Cancel"}
                 />
             </form>

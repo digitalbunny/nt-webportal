@@ -58,7 +58,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
     return data(
         {
-            apiBaseUrl: env.API_BASE_URL,
+            aiApiBaseUrl: env.AI_API_BASE_URL,
+            smsApiBaseUrl: env.SMS_API_BASE_URL,
             toast,
         },
         { headers }
@@ -67,11 +68,11 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 const cacheClient = new CacheClient();
 export default function App({ loaderData }: Route.ComponentProps) {
-    const { apiBaseUrl, toast } = loaderData;
+    const { toast, ...rest } = loaderData;
 
     return (
         <CacheProvider cacheClient={cacheClient}>
-            <TrainingProgressStatusProvider apiBaseUrl={apiBaseUrl}>
+            <TrainingProgressStatusProvider {...rest}>
                 <AlertProvider>
                     <Outlet />
                     <Notify toast={toast} />

@@ -6,10 +6,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const WhatsappIntegrationFormSchema = z
     .object({
-        contactPhoneNumber: TanzaniaMobileNumberSchema,
-        phoneNumber: TanzaniaMobileNumberSchema,
+        chatbotPhoneNumber: TanzaniaMobileNumberSchema,
+        contactPhone: TanzaniaMobileNumberSchema,
     })
-    .refine((data) => data.contactPhoneNumber !== data.phoneNumber, {
+    .refine((data) => data.contactPhone !== data.chatbotPhoneNumber, {
         message: "Contact phone number and Whatsapp number cannot be the same",
         path: ["contactPhoneNumber"],
     });
@@ -28,18 +28,18 @@ export const useManageWhatsappIntegration = () => {
 
     const fields: FormField<WhatsappIntegrationFormType>[] = [
         {
-            errorMessage: errors.phoneNumber?.message,
-            hasError: !!errors.phoneNumber?.message,
+            errorMessage: errors.chatbotPhoneNumber?.message,
+            hasError: !!errors.chatbotPhoneNumber?.message,
             label: "Whatsapp Number",
-            name: "phoneNumber",
+            name: "chatbotPhoneNumber",
             placeholder: "Enter this chatbot's whatsapp number",
             register,
         },
         {
-            errorMessage: errors.contactPhoneNumber?.message,
-            hasError: !!errors.contactPhoneNumber?.message,
+            errorMessage: errors.contactPhone?.message,
+            hasError: !!errors.contactPhone?.message,
             label: "Contact Phone Number",
-            name: "contactPhoneNumber",
+            name: "contactPhone",
             placeholder: "Enter your contact phone number",
             register,
         },

@@ -1,7 +1,10 @@
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import type { EnumLabelValueMap, EnumLabelValueType } from "~/types";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
@@ -60,16 +63,16 @@ export const integrationDetails: ChatbotPlatformListType = {
 };
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const chatbotId = params.chatbotId;
 
     return await apiRequest.get<ChatbotPlatformListType>(
         `/chatbot/integrations/${chatbotId}`,
         ChatbotPlatformListSchema
     );
-    // return await apiRequest.mockDetails<PlatformListType>(
+    // return await apiRequest.mockDetails<ChatbotPlatformListType>(
     //     integrationDetails,
-    //     PlatformListSchema
+    //     ChatbotPlatformListSchema
     // );
 };
 

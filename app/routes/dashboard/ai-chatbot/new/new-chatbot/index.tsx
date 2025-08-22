@@ -1,5 +1,9 @@
 import { type ActionFunctionArgs, useSubmit } from "react-router";
 import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
+import {
     ArrowTurnUpRightIcon,
     DocumentIcon,
     LinkIcon,
@@ -10,7 +14,6 @@ import {
 } from "~/routes/dashboard/ai-chatbot/new/new-chatbot/manage-new-chatbot-form";
 import React, { Fragment } from "react";
 import { redirectWithError, redirectWithSuccess } from "remix-toast";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import { Controller } from "react-hook-form";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
@@ -42,7 +45,7 @@ interface ResponseType {
 }
 
 export const action = async ({ request }: ActionFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const response: ResponseType = await apiRequest.post("/knowledge/", {
         isFormData: false,
         successMessage: "Successfully started training",

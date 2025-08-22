@@ -55,6 +55,7 @@ const ChatUi = () => {
 
     const actualWelcomeMessage = welcomeMessage || defaultWelcomeMessage;
     const actualLogoUrl = logoUrl || defaultLogoUrl;
+
     return (
         <div className={"rounded-2xl bg-gray-200 px-4 pt-8 pb-4"}>
             <div
@@ -115,28 +116,7 @@ const ChatUi = () => {
                         "relative z-10 flex h-[60vh] flex-col items-center justify-end rounded-2xl bg-white px-2 pb-4"
                     }
                 >
-                    <div className={"z-10 mb-4 flex w-full justify-start"}>
-                        <MessageCard
-                            text={"Hello"}
-                            textClassName={`text-xs border bg-transparent `}
-                            style={{
-                                backgroundColor:
-                                    actualUserMessageBackgroundColor,
-                                color: getContrastingTextColor(
-                                    actualUserMessageBackgroundColor
-                                ),
-                                opacity: 0.8,
-                            }}
-                            className={"max-w-[250px]"}
-                        >
-                            <div className="flex items-center justify-start gap-2">
-                                <span className={"text-xs"}>09:28 AM</span>
-                                <div className="h-0.5 w-0.5 bg-gray-800" />
-                                <span className={"text-xs"}>John Doe</span>
-                            </div>
-                        </MessageCard>
-                    </div>
-                    <div className={"mb-4 flex w-full justify-end"}>
+                    <div className={"mb-4 flex w-full justify-start"}>
                         <MessageCard
                             text={actualWelcomeMessage}
                             textClassName={`text-xs border-none`}
@@ -146,20 +126,34 @@ const ChatUi = () => {
                                 color: getContrastingTextColor(
                                     actualBotMessageBackgroundColor
                                 ),
-                                opacity: 0.8,
+                            }}
+                            className={"max-w-[250px]"}
+                        >
+                            <div className="flex items-center justify-start gap-2">
+                                <span className={"text-xs"}>09:28 AM</span>
+                            </div>
+                        </MessageCard>
+                    </div>
+                    <div className={"z-10 mb-4 flex w-full justify-end"}>
+                        <MessageCard
+                            text={"Hello"}
+                            textClassName={`text-xs border bg-transparent `}
+                            style={{
+                                backgroundColor:
+                                    actualUserMessageBackgroundColor,
+                                color: getContrastingTextColor(
+                                    actualUserMessageBackgroundColor
+                                ),
                             }}
                             reverse
                             className={"max-w-[250px]"}
                         >
                             <div className="flex items-center justify-end gap-2">
                                 <span className={"text-xs"}>09:28 AM</span>
-                                <div className="h-0.5 w-0.5 bg-gray-800" />
-                                <span className={"text-xs"}>
-                                    {chatbotName ?? "AI Chatbot"}
-                                </span>
                             </div>
                         </MessageCard>
                     </div>
+
                     <div className={"mb-4 flex w-full justify-end"}>
                         <div
                             className={
@@ -196,7 +190,10 @@ const ChatUi = () => {
                                     Chat with our virtual assistant...
                                 </p>
                             </div>
-                            <div className={"bg-primary-200 rounded-full p-2"}>
+                            <div
+                                style={{ backgroundColor: brandColor }}
+                                className={"bg-primary-200 rounded-full p-2"}
+                            >
                                 <SendMessageIcon className={"text-white"} />
                             </div>
                         </div>

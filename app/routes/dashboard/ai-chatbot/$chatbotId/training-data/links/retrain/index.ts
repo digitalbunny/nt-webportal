@@ -1,8 +1,11 @@
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import type { ActionFunctionArgs } from "react-router";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const chatbotId = params.chatbotId;
 
     return await apiRequest.post(`/knowledge/website/${chatbotId}`, {

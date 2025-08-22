@@ -1,8 +1,9 @@
 import { ChevronUpDownIcon, RingSpinnerIcon } from "~/components/icons";
-import { type Control, useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router";
-import { ComboboxInput } from "~/components/form-controls/combobox-input";
+import { Combobox } from "~/components/form-controls/combobox/combobox";
+import ComboboxDefaultOption from "~/components/form-controls/combobox/combobox-default-option";
 import InsureData from "~/components/insure-data";
+import { useForm } from "react-hook-form";
 import { useGetChatbotList } from "~/routes/dashboard/ai-chatbot/resources";
 
 export const ChatbotSelection = () => {
@@ -20,7 +21,7 @@ export const ChatbotSelection = () => {
         (chatbot) => chatbot.value == chatbotId
     );
 
-    const { control, watch } = useForm({
+    const { watch } = useForm({
         defaultValues: { chatbot: [selectedChatbot] },
     });
     const navigate = useNavigate();
@@ -42,11 +43,38 @@ export const ChatbotSelection = () => {
                 </div>
             }
         >
-            <ComboboxInput
-                control={control as unknown as Control}
-                options={chatbotOptions}
-                name={"chatbot"}
-            />
+            <Combobox
+                defaultValue={selectedChatbot && [selectedChatbot]}
+                onChange={(chatbot) =>
+                    navigate(`/dashboard/ai-chatbot/${chatbot[0].value}`)
+                }
+            >
+                <Combobox.Trigger
+                    className={
+                        "items-between w-full cursor-pointer rounded-lg py-1 hover:text-neutral-400"
+                    }
+                >
+                    <p className={"font-medium"}>
+                        {selectedChatbot?.label || "Select Chatbot"}
+                    </p>
+                    <ChevronUpDownIcon className={"size-4"} />
+                </Combobox.Trigger>
+                <Combobox.Panel className={"w-60"}>
+                    <Combobox.Lists>
+                        {chatbotOptions.map((chatbot) => (
+                            <Combobox.Item key={chatbot.value} value={chatbot}>
+                                {(selected) => (
+                                    <ComboboxDefaultOption
+                                        option={chatbot}
+                                        selected={selected}
+                                    />
+                                )}
+                            </Combobox.Item>
+                        ))}
+                    </Combobox.Lists>
+                    <Combobox.Footer />
+                </Combobox.Panel>
+            </Combobox>
         </InsureData>
     );
 };

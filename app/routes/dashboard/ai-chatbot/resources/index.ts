@@ -1,5 +1,8 @@
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { ListSchema } from "~/utils/zod-common";
 import type { LoaderFunctionArgs } from "react-router";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
@@ -19,7 +22,7 @@ export const ChatbotListSchema = ListSchema(ChatbotSchema);
 export type ChatbotListType = z.infer<typeof ChatbotListSchema>;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
     return await apiRequest.get<ChatbotListType>(
         `/user/chatbots/all`,

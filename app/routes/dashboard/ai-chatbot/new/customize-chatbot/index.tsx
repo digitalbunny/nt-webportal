@@ -1,12 +1,15 @@
 import { type ActionFunctionArgs, useSubmit } from "react-router";
 import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
+import {
     type CustomizeChatbotFormType,
     useManageCustomizeChatBotForm,
 } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
 import { FormProvider, type SubmitHandler } from "react-hook-form";
 import React, { Fragment } from "react";
 import { Accordion } from "~/components/accordion";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
 import ChatBehaviour from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-behaviour";
 import ChatUi from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-ui";
@@ -14,11 +17,12 @@ import ColoursTheme from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/co
 import DefaultQuestions from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/default-questions";
 import LinkButton from "~/components/buttons/link-button";
 import renderFormField from "~/utils/render-form-field";
+import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
 import { useNavigationState } from "r3-utils/hooks";
 import WelcomeMessage from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/welcome-message";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
     const url = new URL(request.url);
     const chatbotId = url.searchParams.get("chatbot_id");
@@ -27,24 +31,26 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         throw new Error("Chatbot ID is required in search params");
     }
 
-    return await apiRequest.post(`/chatbot/customization/${chatbotId}`, {
-        onErrorRedirectUrl: `/dashboard/ai-chatbot/new/customize-chatbot${chatbotId ? `?chatbot_id=${chatbotId}` : ""}`,
-        onSuccessRedirectUrl: `/dashboard/ai-chatbot/new/customize-chatbot${chatbotId ? `?chatbot_id=${chatbotId}` : ""}`,
+    return await apiRequest.patch(`/chatbot/customization/${chatbotId}`, {
+        onErrorRedirectUrl: `/dashboard/ai-chatbot/new/customize-chatbot/${chatbotId}`,
+        onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}`,
         successMessage: "Successfully customized chatbot",
     });
 };
 
 const CustomizeChatbotForm = () => {
-    const { chatbotStyle, getValues, fields, formMethods } =
-        useManageCustomizeChatBotForm();
+    const { chatbotStyles } = useGetChatbotStyleFromCustomization();
+
+    const { chatbotStyle, fields, formMethods } = useManageCustomizeChatBotForm(
+        { chatbotStyle: chatbotStyles?.data }
+    );
+
     const submit = useSubmit();
     const { isSubmitting } = useNavigationState();
 
     const onSubmit: SubmitHandler<CustomizeChatbotFormType> = async (
         values
     ) => {
-        console.log(["=======Raw form data"], values);
-
         const transformedData = {
             chatbotName: values.chatbotName,
             chatbotSetup: {
@@ -57,23 +63,17 @@ const CustomizeChatbotForm = () => {
                 brandColor: values.brandColor,
                 userMessageBackground: values.userMessageBackground,
             },
-            defaultQuestions: values.defaultQuestions,
+            defaultQuestions: values.defaultQuestions || [],
             logoUrl: values.logoUrl,
-            welcomeMessage: values.welcomeMessage,
+            welcomeMessage:
+                values.welcomeMessage || `Welcome to ${values.chatbotName}`,
         };
 
-        console.log(
-            ["=======Transformed data for submission"],
-            transformedData
-        );
-
-        submit(JSON.stringify(transformedData), {
+        await submit(JSON.stringify(transformedData), {
             encType: "application/json",
             method: "post",
         });
     };
-
-    console.log(["======getValues"], getValues());
 
     return (
         <FormProvider {...formMethods}>

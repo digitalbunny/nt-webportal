@@ -1,3 +1,7 @@
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { DateTimeSchema, PaginatedListSchema } from "~/utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
@@ -6,7 +10,6 @@ import {
     PositiveNumberSchema,
 } from "r3-utils/zod-common";
 import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { QueryOptions } from "~/types";
 import { z } from "zod";
 
@@ -23,7 +26,7 @@ export const ConversationListSchema = PaginatedListSchema(ConversationSchema);
 export type ConversationListType = z.infer<typeof ConversationListSchema>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const chatbotId = params.chatbotId;
     const queryParams = parseSearchParams(request.url);
 

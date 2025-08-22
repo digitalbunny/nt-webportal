@@ -3,12 +3,15 @@ import {
     useParams,
     useResolvedPath,
 } from "react-router";
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { useAlerts } from "~/providers/alerts";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const { chatbotId, documentId } = params;
 
     if (!documentId) {

@@ -1,6 +1,5 @@
 import { DocumentTextIcon, LinkIcon } from "@heroicons/react/24/outline";
 import { Outlet, useParams } from "react-router";
-import { QuestionIcon, TextIcon } from "~/components/icons";
 import Tabs, { type TabProps } from "~/components/tabs/link-tabs";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import PageHeader from "~/components/page-header";
@@ -22,20 +21,20 @@ const tabs = (chatbotId: string): TabProps[] => [
         ),
         url: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents`,
     },
-    {
-        icon: <TextIcon className="h-4.5 w-4.5" />,
-        name: "Texts",
-        pattern: new RegExp(
-            "^/dashboard/ai-chatbot/[^/]+/training-data/texts*"
-        ),
-        url: `/dashboard/ai-chatbot/${chatbotId}/training-data/texts`,
-    },
-    {
-        icon: <QuestionIcon className="h-4.5 w-4.5" />,
-        name: "FAQs",
-        pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/training-data/faqs*"),
-        url: `/dashboard/ai-chatbot/${chatbotId}/training-data/faqs`,
-    },
+    // {
+    //     icon: <TextIcon className="h-4.5 w-4.5" />,
+    //     name: "Texts",
+    //     pattern: new RegExp(
+    //         "^/dashboard/ai-chatbot/[^/]+/training-data/texts*"
+    //     ),
+    //     url: `/dashboard/ai-chatbot/${chatbotId}/training-data/texts`,
+    // },
+    // {
+    //     icon: <QuestionIcon className="h-4.5 w-4.5" />,
+    //     name: "FAQs",
+    //     pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/training-data/faqs*"),
+    //     url: `/dashboard/ai-chatbot/${chatbotId}/training-data/faqs`,
+    // },
 ];
 
 const TrainingDataLayout = () => {

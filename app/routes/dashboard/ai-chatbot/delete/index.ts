@@ -1,5 +1,8 @@
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import type { ActionFunctionArgs } from "react-router";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { useAlerts } from "~/providers/alerts";
 import { useSubmitData } from "r3-utils/hooks";
 
@@ -7,7 +10,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const clonedRequest = request.clone();
     const formData = await clonedRequest.formData();
     const chatbotId = formData.get("chatbotId") as string;
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
     return await apiRequest.remove(`/user/${chatbotId}`, {
         onErrorRedirectUrl: "/dashboard/ai-chatbot",

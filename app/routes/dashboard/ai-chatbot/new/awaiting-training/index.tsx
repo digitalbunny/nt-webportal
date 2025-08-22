@@ -18,8 +18,6 @@ const AwaitingTraining = () => {
 
     const currentTrainingStatus = trainingStatus;
 
-    console.log("currentTrainingStatus", currentTrainingStatus);
-
     useEffect(() => {
         setKnowledgeId(knowledgeId);
     }, [knowledgeId]);

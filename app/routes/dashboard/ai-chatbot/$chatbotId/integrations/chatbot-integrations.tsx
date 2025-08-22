@@ -3,11 +3,11 @@ import {
     useGetChatbotPlatformList,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources";
 import Avatar from "~/components/avatar";
+import Badge from "~/components/badge";
 import Card from "~/components/card";
 import type { FC } from "react";
 import Hide from "~/components/hide";
 import InsureData from "~/components/insure-data";
-import LinkButton from "~/components/buttons/link-button";
 import { LoadingIntegrationPlatforms } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/platform-card";
 
 const ChatbotIntegrations = () => {
@@ -42,9 +42,11 @@ export default ChatbotIntegrations;
 
 export const IntegrationPlatformCard: FC<ChatbotPlatformType> = ({
     description,
-    platformId,
     logoUrl,
     platformName,
+    status,
+    chatbotPhoneNumber,
+    contactPhone,
 }) => {
     return (
         <Card
@@ -57,17 +59,21 @@ export const IntegrationPlatformCard: FC<ChatbotPlatformType> = ({
                     name={platformName}
                     avatarClassName="size-full rounded-full"
                 />
+                <Badge intent={status?.badgeType || "primary"}>
+                    {status?.label}
+                </Badge>
             </div>
             <h1 className={"text-lg font-semibold"}>{platformName}</h1>
             <p className={"text-xs font-light"}>{description}</p>
-            <div className={"mt-4 border-t border-gray-200 pt-4"}>
-                <LinkButton
-                    intent={"secondary"}
-                    href={String(platformId)}
-                    className={"bg-secondary-500 w-28 border-none text-black"}
-                >
-                    Enable
-                </LinkButton>
+            <div className={"border-t border-neutral-100 pt-2"}>
+                <p className={"text-xs font-light"}>
+                    Chatbot PhoneNumber:{" "}
+                    <span className={"font-medium"}>{chatbotPhoneNumber}</span>
+                </p>
+                <p className={"text-xs font-light"}>
+                    Contact Phone:{" "}
+                    <span className={"font-medium"}>{contactPhone}</span>
+                </p>
             </div>
         </Card>
     );

@@ -1,5 +1,6 @@
 import {
     ApiRequest,
+    HttpClientType,
     TokenRequirement,
 } from "~/utils/api-request/api-request.server";
 import { AuthUserSchema, type AuthUserType } from "~/api/auth/schemas";
@@ -17,6 +18,7 @@ type LoginResponse = {
 export const handleLogin = async (request: Request) => {
     const apiRequest = await ApiRequest.init(
         request,
+        HttpClientType.SMS,
         TokenRequirement.NOT_REQUIRED
     );
 

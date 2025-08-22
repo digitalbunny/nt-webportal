@@ -12,7 +12,7 @@ export const ImagePreview = () => {
     return (
         <div>
             <Avatar
-                className={"object-contain"}
+                avatarClassName={"object-contain"}
                 url={imageUrl}
                 name={"profile image"}
                 size={60}

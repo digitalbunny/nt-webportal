@@ -1,11 +1,14 @@
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useSearchParams } from "react-router";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { ChatbotStyleDetailsType } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
 import { z } from "zod";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
     const url = new URL(request.url);
     const chatbotId = url.searchParams.get("chatbot_id");

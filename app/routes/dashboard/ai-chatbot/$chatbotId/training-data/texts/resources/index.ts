@@ -3,9 +3,12 @@ import {
     NoneEmptyStringSchema,
     PositiveNumberSchema,
 } from "r3-utils/zod-common";
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { QueryOptions } from "~/types";
 import { serializeQueryParams } from "r3-utils/utils";
 import { z } from "zod";
@@ -28,7 +31,7 @@ const textListGenerator = (index: number) => {
 };
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
     //const queryParams = parseSearchParams(request.url);
 

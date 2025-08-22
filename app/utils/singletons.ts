@@ -34,10 +34,12 @@ export const auth = remember(
  * The `httpClient` instance is memoized to ensure a single reusable instance
  * throughout the application's lifecycle.
  */
-export const httpClient = remember(
-    "httpClient",
-    () =>
-        new HttpClient({
-            baseUrl: env.API_BASE_URL,
-        })
+export const aiHttpClient = remember(
+    "aiChatbotHttpClient",
+    () => new HttpClient({ baseUrl: env.AI_API_BASE_URL })
+);
+
+export const smsHttpClient = remember(
+    "bulkSmsHttpClient",
+    () => new HttpClient({ baseUrl: env.SMS_API_BASE_URL })
 );

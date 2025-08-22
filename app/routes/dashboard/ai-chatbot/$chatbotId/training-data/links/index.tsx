@@ -53,7 +53,7 @@ const Links = () => {
                         </h1>
                         <p className={"text-sm text-gray-400"}>
                             Last Update : Today at{" "}
-                            {linkList?.data[0].lastUpdate}
+                            {linkList?.data[0]?.lastUpdate}
                         </p>
                     </div>
                     <div className={"flex gap-2"}>

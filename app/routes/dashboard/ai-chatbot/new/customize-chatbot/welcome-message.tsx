@@ -36,7 +36,7 @@ const WelcomeMessage: FC<WelcomeMessageFieldsProps> = ({ fields }) => {
                 )}
             >
                 <div className="space-y-4">
-                    {fields.slice(4, 5).map((field, i) => (
+                    {fields.slice(5, 6).map((field, i) => (
                         <Fragment key={i}>{renderFormField(field)}</Fragment>
                     ))}
                 </div>

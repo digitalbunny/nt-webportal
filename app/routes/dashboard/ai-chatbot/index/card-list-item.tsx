@@ -41,6 +41,7 @@ const CardListItem: FC<ChatbotType> = (chatbot) => {
                         name={chatbot.chatbotName}
                         url={chatbot.logoUrl}
                         size={48}
+                        avatarClassName={"object-center object-contain"}
                         className="rounded-full"
                     />
                     <h1 className="text-lg font-semibold">

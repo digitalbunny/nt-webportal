@@ -12,7 +12,7 @@ export const ModalFormError: FC<{ className?: string }> = ({ className }) => {
     const actionData = useActionData<ModalFormErrorType>();
 
     const getErrors = () => {
-        if (actionData && actionData.status > 300) {
+        if (actionData) {
             const errors = extractStrings(actionData.data?.errors);
 
             if (!errors.length) {
@@ -23,7 +23,7 @@ export const ModalFormError: FC<{ className?: string }> = ({ className }) => {
     };
 
     return (
-        <Hide condition={!actionData}>
+        <Hide condition={!actionData || actionData.status < 300}>
             <div
                 className={cn(
                     "center bg-danger/25 mt-3 gap-2 rounded-md border border-red-800 p-2 pl-3 text-red-800",

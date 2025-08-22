@@ -1,7 +1,10 @@
 import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { DateTimeSchema } from "~/utils/zod-common";
 import type { QueryOptions } from "~/types";
 import { serializeQueryParams } from "r3-utils/utils";
@@ -22,7 +25,7 @@ export const DocumentListSchema = ApiListSchema(DocumentSchema);
 export type DocumentListType = z.infer<typeof DocumentListSchema>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const chatbotId = params.chatbotId;
 
     return await apiRequest.get<DocumentListType>(

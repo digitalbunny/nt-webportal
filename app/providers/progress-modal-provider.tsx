@@ -17,6 +17,7 @@ import { useTrainingStatusSSE } from "~/routes/dashboard/ai-chatbot/new/awaiting
 interface TrainingProgressStatusContextType {
     currentMessageIndex: number;
     knowledgeId: string | null;
+    playSound: (audio: string) => void;
     setKnowledgeId: Dispatch<string | null>;
     setTrainingProgress: Dispatch<number | undefined>;
     showSuccess: boolean;
@@ -26,7 +27,8 @@ interface TrainingProgressStatusContextType {
 
 export interface TrainingProgressStatusContextProps {
     children: ReactNode;
-    apiBaseUrl: string;
+    aiApiBaseUrl: string;
+    smsApiBaseUrl: string;
 }
 
 const TrainingProgressStatusContext =
@@ -46,7 +48,7 @@ const SUCCESS_SOUND = "/audio.mp3";
 
 const TrainingProgressStatusProvider: FC<
     TrainingProgressStatusContextProps
-> = ({ children, apiBaseUrl }) => {
+> = ({ children, aiApiBaseUrl }) => {
     const [knowledgeId, setKnowledgeId] = useLocalStorageState<string | null>(
         lStorageKeys.KNOWLEDGE_ID,
         null
@@ -56,12 +58,38 @@ const TrainingProgressStatusProvider: FC<
         number | undefined
     >(lStorageKeys.TRAINING_PROGRESS, undefined);
 
-    const { trainingStatus } = useTrainingStatusSSE(knowledgeId, apiBaseUrl);
+    const { trainingStatus, sseError } = useTrainingStatusSSE(
+        knowledgeId,
+        aiApiBaseUrl
+    );
 
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
     const [showSuccess, setShowSuccess] = useState(false);
+
+    const playSound = (soundFile: string) => {
+        if (!audioRef.current) return;
+
+        const audio = new Audio(soundFile);
+        audio.volume = 0.5;
+        audio.currentTime = 0;
+
+        const playPromise = audio.play();
+
+        if (playPromise !== undefined) {
+            playPromise.catch((error) => {
+                console.log("Audio play was prevented:", error);
+                audio.muted = true;
+                audio
+                    .play()
+                    .then(() => {
+                        audio.muted = false;
+                    })
+                    .catch((e) => console.log("Fallback failed:", e));
+            });
+        }
+    };
 
     useEffect(() => {
         if (!knowledgeId) {
@@ -71,17 +99,14 @@ const TrainingProgressStatusProvider: FC<
         }
 
         setTrainingProgress(trainingStatus || undefined);
-        console.log(["Current training status --->", trainingStatus]);
-        console.log(["Current training progress --->", trainingProgress]);
 
-        if (trainingProgress === CHATBOT_STATUS.SUCCESS) {
+        if (trainingStatus === CHATBOT_STATUS.SUCCESS) {
             setShowSuccess(true);
-            audioRef.current = new Audio(SUCCESS_SOUND);
-            audioRef.current.volume = 0.5;
+            playSound(SUCCESS_SOUND);
 
-            audioRef.current.play().catch((error) => {
-                console.error("Audio playback failed:", error);
-            });
+            if (knowledgeId) {
+                setKnowledgeId(null);
+            }
         } else if (trainingStatus === CHATBOT_STATUS.FAILED) {
             setShowSuccess(false);
         }
@@ -98,9 +123,7 @@ const TrainingProgressStatusProvider: FC<
             }, 3000);
         }
 
-        if (trainingStatus == CHATBOT_STATUS.SUCCESS && knowledgeId) {
-            setKnowledgeId(null);
-        }
+        if (sseError) setKnowledgeId(null);
 
         return () => {
             if (messageInterval) {
@@ -111,12 +134,31 @@ const TrainingProgressStatusProvider: FC<
                 audioRef.current = null;
             }
         };
-    }, [trainingStatus, knowledgeId, setTrainingProgress]);
+    }, [trainingStatus]);
+
+    useEffect(() => {
+        audioRef.current = new Audio();
+
+        const preloadAudio = (src: string) => {
+            const audio = new Audio(src);
+            audio.preload = "auto";
+        };
+
+        preloadAudio(SUCCESS_SOUND);
+
+        return () => {
+            if (audioRef.current) {
+                audioRef.current.pause();
+                audioRef.current = null;
+            }
+        };
+    }, []);
 
     const value = useMemo<TrainingProgressStatusContextType>(
         () => ({
             currentMessageIndex,
             knowledgeId,
+            playSound,
             setKnowledgeId,
             setTrainingProgress,
             showSuccess,
@@ -126,6 +168,7 @@ const TrainingProgressStatusProvider: FC<
         [
             currentMessageIndex,
             knowledgeId,
+            playSound,
             setKnowledgeId,
             setTrainingProgress,
             showSuccess,

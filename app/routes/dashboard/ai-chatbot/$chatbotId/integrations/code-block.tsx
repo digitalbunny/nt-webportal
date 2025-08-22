@@ -16,11 +16,7 @@ const CodeBlock = ({ code }: { code: string; language?: string }) => {
     };
 
     return (
-        <div
-            className={
-                "relative w-96 overflow-hidden rounded-2xl bg-zinc-100 p-2"
-            }
-        >
+        <div className={"relative w-96 rounded-2xl bg-zinc-100 p-2"}>
             <div
                 className={
                     "flex items-center justify-between text-xs font-light"

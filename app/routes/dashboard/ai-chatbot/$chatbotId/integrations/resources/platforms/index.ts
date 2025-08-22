@@ -1,6 +1,9 @@
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
@@ -19,7 +22,7 @@ export const PlatformListSchema = z.object({
 export type PlatformListType = z.infer<typeof PlatformListSchema>;
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const chatbotId = params.chatbotId;
 
     return await apiRequest.get<PlatformListType>(
