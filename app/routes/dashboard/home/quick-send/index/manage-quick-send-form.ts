@@ -51,7 +51,7 @@ export default function useManageQuickSendForm({ senderIds }: Props) {
     const inputMessageCount = Math.ceil(message?.length / 160);
     const senderId = watch("senderId");
 
-    const TAARIFA_MESSAGE = `Habari,
+    const PUNGUZO_MESSAGE = `Habari,
 
 This is a test message from Notify Africa, bulk SMS solution.
 

@@ -1,10 +1,9 @@
 import { ContactIcon, KeyIcon, MegaphoneIcon } from "~/components/icons";
+import { Link, Outlet } from "react-router";
 import ActionCard from "~/components/cards/action-card";
 import Card from "~/components/card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import LinkButton from "~/components/buttons/link-button";
-
-import { Link, Outlet } from "react-router";
 import Overview from "~/routes/dashboard/home/overview";
 
 const DashboardHome = () => {
