@@ -41,6 +41,7 @@ type DefaultValue =
     | string
     | number
     | string[]
+    | number[]
     | undefined
     | SelectInputOptionType[];
 

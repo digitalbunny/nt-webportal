@@ -21,8 +21,8 @@ export enum CampaignScheduleEnum {
 // --------------  validation schema --------------
 
 export const CompaignFormSchema = z.object({
-    end_date: z.string().optional(),
-    group_ids: z.array(
+    endDate: z.string().optional(),
+    groupIds: z.array(
         z.object({
             label: z.string(),
             value: z.coerce.number(),
@@ -30,8 +30,8 @@ export const CompaignFormSchema = z.object({
     ),
     name: NoneEmptyStringSchema("campaign name"),
     schedule: NoneEmptyStringSchema("schedule"),
-    sender_id: z.coerce.number({ message: "sender id must be a number" }),
-    start_date: z.union([
+    senderId: z.coerce.number({ message: "sender id must be a number" }),
+    startDate: z.union([
         z.string().refine(
             (startDate) => {
                 const today = new Date();
@@ -43,7 +43,7 @@ export const CompaignFormSchema = z.object({
             },
             {
                 message: "Start date must be greater than today",
-                path: ["start_date"],
+                path: ["startDate"],
             }
         ),
         z.undefined(),
@@ -83,19 +83,19 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
 
     const compaignName = watch("name", undefined);
     const message = watch("template", undefined);
-    const startDate = watch("start_date", undefined);
+    const startDate = watch("startDate", undefined);
     const frequency = watch("schedule", undefined);
-    const group_ids = watch("group_ids", undefined);
+    const groupIds = watch("groupIds", undefined);
     const sms = watch("template", "");
-    const senderId = watch("sender_id");
+    const senderId = watch("senderId");
 
     const getContactCount = () => {
-        const ids = group_ids?.map((option) => option.value) ?? [];
+        const ids = groupIds?.map((option) => option.value) ?? [];
         const selectedGroups = groups?.filter((group) =>
             ids.includes(group.id)
         );
         return selectedGroups.reduce(
-            (sum, value) => sum + value.contacts_count,
+            (sum, value) => sum + value.contactCount,
             0
         );
     };
@@ -105,7 +105,7 @@ export default function useManageCampaignForm({ senderIds, groups }: Props) {
     const inputMessageCount = Math.ceil(sms.length / 160);
     const totalMessages = getContactCount() * inputMessageCount;
 
-    const TAARIFA_MESSAGE = `Habari,
+    const PUNGUZO_MESSAGE = `Habari,
 
 This is a test message from Notify Africa, bulk SMS solution.
 
@@ -118,11 +118,11 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         );
 
         if (selectedSenderId && selectedSenderId.name === "PUNGUZO") {
-            setValue("template", TAARIFA_MESSAGE);
+            setValue("template", PUNGUZO_MESSAGE);
             setIsTemplateReadOnly(true);
         } else {
             setIsTemplateReadOnly(false);
-            if (getValues("template") === TAARIFA_MESSAGE) {
+            if (getValues("template") === PUNGUZO_MESSAGE) {
                 setValue("template", "");
             }
         }
@@ -135,7 +135,7 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
     }));
 
     const groupsOptions = groups.map((el) => ({
-        label: `${el.name} (${el.contacts_count} contacts)`,
+        label: `${el.name} (${el.contactCount} contacts)`,
         selected: false,
         value: el.id,
     }));
@@ -161,21 +161,21 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         },
         {
             control,
-            hasError: !!errors.group_ids?.message,
+            hasError: !!errors.groupIds?.message,
             inputType: "combobox",
             label: "Send To",
             multiselect: true,
-            name: "group_ids",
+            name: "groupIds",
             options: groupsOptions,
             placeholder: "Send To",
             register,
         },
         {
             control,
-            hasError: !!errors.sender_id?.message,
+            hasError: !!errors.senderId?.message,
             inputType: "select",
             label: "Sender ID",
-            name: "sender_id",
+            name: "senderId",
             options: senderIdOptions,
             register,
         },
@@ -195,10 +195,10 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
 
     const laterFields: FormField<TypeCompaignFormForm>[] = [
         {
-            errorMessage: errors.start_date?.message,
-            hasError: !!errors.start_date?.message,
+            errorMessage: errors.startDate?.message,
+            hasError: !!errors.startDate?.message,
             label: "Pick Date",
-            name: "start_date",
+            name: "startDate",
             register,
             required: frequency !== CampaignScheduleEnum.none,
             type: "date",
@@ -216,19 +216,19 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
 
     const recurringFields: FormField<TypeCompaignFormForm>[] = [
         {
-            errorMessage: errors.start_date?.message,
-            hasError: !!errors.start_date?.message,
+            errorMessage: errors.startDate?.message,
+            hasError: !!errors.startDate?.message,
             label: "Start Date",
-            name: "start_date",
+            name: "startDate",
             register,
             required: frequency !== CampaignScheduleEnum.none,
             type: "date",
         },
         {
-            errorMessage: errors.end_date?.message,
-            hasError: !!errors.end_date?.message,
+            errorMessage: errors.endDate?.message,
+            hasError: !!errors.endDate?.message,
             label: "End Date",
-            name: "end_date",
+            name: "endDate",
             register,
             type: "date",
         },
@@ -255,8 +255,8 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
 
     useEffect(() => {
         if (frequency == CampaignScheduleEnum.none) {
-            setValue("start_date", undefined);
-            setValue("end_date", undefined);
+            setValue("startDate", undefined);
+            setValue("endDate", undefined);
             setValue("time", undefined);
             setValue("schedule", CampaignScheduleEnum.none);
         }
@@ -271,14 +271,14 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
     useEffect(() => {
         switch (searchParams.tab) {
             case CampaignScheduleEnum.none:
-                setValue("start_date", undefined);
-                setValue("end_date", undefined);
+                setValue("startDate", undefined);
+                setValue("endDate", undefined);
                 setValue("time", undefined);
                 setValue("schedule", CampaignScheduleEnum.none);
                 break;
             case CampaignScheduleEnum.daily:
                 setValue(
-                    "end_date",
+                    "endDate",
                     dayjs(startDate).add(1, "day").format("YYYY-MM-DD")
                 );
                 setValue("time", undefined);

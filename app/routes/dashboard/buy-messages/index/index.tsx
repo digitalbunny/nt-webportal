@@ -11,7 +11,6 @@ import {
 } from "r3-utils/hooks";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import BasicButton from "~/components/buttons/basic-button";
-import Disclaimer from "~/routes/dashboard/buy-messages/index/disclaimer";
 import InputWithOptions from "~/routes/dashboard/buy-messages/index/input-with-options";
 import { parseSearchParams } from "r3-utils/utils";
 import PaymentMethod from "~/routes/dashboard/buy-messages/index/payment-method";
@@ -29,8 +28,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     const url =
         q.tab == TabEnum.AMOUNT
-            ? "/schemes/pricing/sms-quantity"
-            : "/schemes/pricing/sms-amount";
+            ? "/payments/sms-credits/amount-based/plans"
+            : "/payments/sms-credits/quantity-based/plans";
 
     const response = await apiRequest.post(url);
     return response;
@@ -57,11 +56,12 @@ const BuyMessages = () => {
     };
 
     const handlePayment = () => {
+        console.log("handling payment confirmation");
         if (phone && plan) {
             pay({
-                mobile_number: Number(phone),
-                operator: paymentOption,
-                quantity: isAmountTab ? plan.value : amount,
+                phone_number: Number(phone),
+                provider: paymentOption,
+                quantity: isAmountTab ? plan.data.value : amount,
             });
         }
     };
@@ -117,16 +117,14 @@ const BuyMessages = () => {
                         <InputWithOptions isSubmitting={isSubmitting} />
 
                         <PaymentPlan
-                            rate={plan?.price_per_sms ?? 0}
-                            messages={plan?.value ?? 0}
-                            amount={plan?.base_amount ?? 0}
+                            rate={plan?.data.price_per_sms ?? 0}
+                            messages={plan?.data.value ?? 0}
+                            amount={plan?.data.base_amount ?? 0}
                             isPrice={isAmountTab}
                             isLoading={isSubmitting}
                         />
 
                         <PaymentMethod />
-
-                        <Disclaimer />
                     </div>
                 </SlideOver.Content>
 

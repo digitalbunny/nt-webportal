@@ -32,10 +32,10 @@ const CampaignListItem = ({ campaign }: CampaignListItemProps) => {
                 </div>
             </TableCell>
             <TableCell className="text-neutral-500">
-                {campaign.total_messages}
+                {campaign.totalMessages}
             </TableCell>
             <TableCell className="text-neutral-500">
-                {campaign.delivery_rate}
+                {campaign.deliveryRate}
             </TableCell>
             <TableCell>
                 <LinkButton

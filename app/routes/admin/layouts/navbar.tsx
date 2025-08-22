@@ -52,8 +52,8 @@ const Navbar = ({ user }: Props) => {
                     menuItems={actionMenus}
                     trigger={
                         <Avatar
-                            name={`${user.first_name} ${user.last_name}`}
-                            url={user?.avatar_url}
+                            name={`${user.firstName} ${user.lastName}`}
+                            url={user?.avatarUrl ?? ""}
                             size={32}
                             className="rounded-full"
                         />

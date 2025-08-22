@@ -22,10 +22,10 @@ import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "name", label: "Customer Name" },
-    { id: "role_id", label: "Type" },
+    { id: "roleId", label: "Type" },
     { id: "email", label: "Email Address" },
     { id: "phone", label: "Phone Number" },
-    { id: "status_id", label: "Status" },
+    { id: "statusId", label: "Status" },
     { id: "created", label: "Registered On" },
     { id: "actions", label: "" },
 ];
@@ -37,7 +37,7 @@ const Users = () => {
 
     const { users, isLoading } = useGetUserList({ ...searchParams });
 
-    const totalRecords = users?.pagination.total ?? 0;
+    //const totalRecords = users?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
@@ -114,7 +114,7 @@ const Users = () => {
                 </Table>
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                <Pagination totalPages={1} currentPage={1} />
             </Card>
         </div>
     );

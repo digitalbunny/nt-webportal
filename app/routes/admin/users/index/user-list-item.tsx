@@ -9,7 +9,7 @@ export type UserListItemProps = {
 };
 
 const UserListItem = ({ user }: UserListItemProps) => {
-    const userType = UserTypeMap[user.role_id as UserTypeEnum];
+    const userType = UserTypeMap[user.roleId as UserTypeEnum];
 
     return (
         <TableRow rowId={String(user.id)}>
@@ -18,7 +18,7 @@ const UserListItem = ({ user }: UserListItemProps) => {
                     to={`/admin/users/${user.id}`}
                     className="text-secondary-500 font-medium"
                 >
-                    {user.first_name} {user.last_name}
+                    {user.firstName} {user.lastName}
                 </Link>
             </TableCell>
             <TableCell className="w-40 font-semibold">{userType}</TableCell>
@@ -26,14 +26,14 @@ const UserListItem = ({ user }: UserListItemProps) => {
             <TableCell>{user.phone}</TableCell>
             <TableCell>
                 <Badge
-                    intent={user.status_id.intent}
+                    intent={user.statusId.intent}
                     className="rounded-xl py-1"
                 >
-                    {user.status_id.label}
+                    {user.statusId.label}
                 </Badge>
             </TableCell>
             <TableCell className="w-40">
-                {new Date(user.created_at).toLocaleDateString()}
+                {new Date(user.createdAt).toLocaleDateString()}
             </TableCell>
         </TableRow>
     );

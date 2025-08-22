@@ -7,27 +7,27 @@ import { z } from "zod";
 
 export const PaymentDetailSchema = TimestampSchema.extend({
     amount: z.coerce.number({ message: "amount must be a number" }),
-    base_amount: z.coerce
+    baseAmount: z.coerce
         .number({ message: "base amount must be a number" })
         .optional(),
     id: z.coerce.number({
         message: "id must be a number",
     }),
-    payment_method: z.string().optional(),
-    phone_number: NoneEmptyStringSchema("phone_number"),
-    price_per_sms: z.coerce.number({
+    paymentMethod: z.string().optional(),
+    phoneNumber: NoneEmptyStringSchema("phone_number"),
+    pricePerSms: z.coerce.number({
         message: "price_per_sms must be a number",
     }),
     provider: NoneEmptyStringSchema("provider"),
-    quantity: z.coerce.number({ message: "quantity must be a number" }),
     reference: NoneEmptyStringSchema("reference"),
+    smsQuantity: z.coerce.number({ message: "quantity must be a number" }),
     status: PaymentStatusSchema,
-    transaction_id: NoneEmptyStringSchema("transaction_id"),
-    user: NoneEmptyStringSchema("status"),
-    vat_amount: z.coerce
+    transactionId: NoneEmptyStringSchema("transactionId").optional(),
+    userId: z.coerce.number({ message: "userId" }),
+    vatAmount: z.coerce
         .number({ message: "vat amount must be a number" })
         .optional(),
-    vat_rate: z.coerce
+    vatRate: z.coerce
         .number({ message: "vat rate must be a number" })
         .optional(),
 });

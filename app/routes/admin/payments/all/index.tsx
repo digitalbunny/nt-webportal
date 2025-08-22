@@ -17,7 +17,7 @@ import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "reference", label: "Reference" },
-    { id: "created_at", label: "Created" },
+    { id: "createdAt", label: "Created" },
     { id: "quantity", label: "SMS Volume" },
     { id: "amount", label: "Amount Paid (TZS)" },
     { id: "status", label: "Status" },
@@ -75,7 +75,7 @@ const AllPayments = () => {
                 </Table>
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                <Pagination totalPages={1} currentPage={1} />
             </Card>
         </div>
     );

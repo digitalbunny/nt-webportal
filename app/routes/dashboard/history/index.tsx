@@ -23,8 +23,8 @@ const columnHeaders: ColumnHeader[] = [
     { id: "recipient", label: "Receipient" },
     { id: "message", label: "Message" },
     { id: "credits", label: "Credit" },
-    { id: "status_id", label: "Status" },
-    { id: "created_at", label: "Created" },
+    { id: "statusId", label: "Status" },
+    { id: "createdAt", label: "Created" },
     { id: "actions", label: "" },
 ];
 
@@ -40,7 +40,7 @@ const History = () => {
         startDate: dayjs().endOf("month").format("YYYY-MM-DD"),
     });
 
-    const totalRecords = smsHistory?.data.outgoings.total ?? 0;
+    // const totalRecords = smsHistory?.data.outgoings.total ?? 0;
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
@@ -83,7 +83,14 @@ const History = () => {
 
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                <Pagination
+                    totalPages={
+                        smsHistory?.data.outgoings.pagination.totalPages ?? 1
+                    }
+                    currentPage={
+                        smsHistory?.data.outgoings.pagination.currentPage ?? 1
+                    }
+                />
             </Card>
         </div>
     );

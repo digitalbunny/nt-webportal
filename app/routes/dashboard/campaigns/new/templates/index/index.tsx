@@ -21,7 +21,7 @@ import { useNavigate } from "react-router";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.post("/templates/create", {
+    return await apiRequest.post("/templates", {
         onSuccessRedirectUrl: "/dashboard/campaigns/new/templates",
         successMessage: "Successfully created a message template",
     });

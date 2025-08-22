@@ -9,7 +9,7 @@ export type HistoryListItemProps = {
 const HistoryListItem = ({ history }: HistoryListItemProps) => {
     return (
         <TableRow rowId={String(history.id)}>
-            <TableCell>{history.sender_id}</TableCell>
+            <TableCell>{history.senderId}</TableCell>
             <TableCell>{history.recipient}</TableCell>
             <TableCell>
                 <p className="line-clamp-3">{history.message}</p>
@@ -17,14 +17,14 @@ const HistoryListItem = ({ history }: HistoryListItemProps) => {
             <TableCell>{history.credits}</TableCell>
             <TableCell>
                 <Badge
-                    intent={history.status_id.intent}
+                    intent={history.statusId.intent}
                     className="rounded-xl py-1"
                 >
-                    {history.status_id.label}
+                    {history.statusId.label}
                 </Badge>
             </TableCell>
             <TableCell>
-                {new Date(history.created_at).toLocaleDateString()}
+                {new Date(history.createdAt).toLocaleDateString()}
             </TableCell>
         </TableRow>
     );

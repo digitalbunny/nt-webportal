@@ -4,15 +4,18 @@ import {
     helpMenu,
     userMenu,
 } from "~/routes/dashboard/layouts/side-menu-list";
-import { AccessControl } from "r3-utils/access-control";
-
 import { Link, useLocation } from "react-router";
+import { AccessControl } from "r3-utils/access-control";
 import LinkButton from "~/components/buttons/link-button";
 import MenuBlock from "~/routes/dashboard/layouts/menu/menu-block";
 import NavMenu from "~/routes/dashboard/layouts/menu/nav-menu";
+import { useAppContext } from "~/providers/app-provider";
 
 const Sidebar = () => {
     const location = useLocation();
+    const { authUser } = useAppContext();
+
+    console.log("authUser", authUser?.roleId);
 
     const getNavMenuClassName = (menuLink: string) => {
         const isActive =
@@ -87,7 +90,7 @@ const Sidebar = () => {
                 <section className="px-8">
                     <AccessControl
                         attributes={{
-                            role_id: 1,
+                            roleId: 1,
                         }}
                     >
                         <Link

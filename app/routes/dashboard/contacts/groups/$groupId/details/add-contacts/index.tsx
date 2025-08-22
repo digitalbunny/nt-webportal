@@ -38,7 +38,7 @@ const AddContact = () => {
     const { isSubmitting } = useNavigationState();
 
     const [searchParams] = useSearchParamsState();
-    const [contactIds, setContactIds] = useState<number[]>([]);
+    const [contactIds, setContactIds] = useState<string[]>([]);
 
     const { contacts, isLoading } = useGetContacts({ ...searchParams });
 
@@ -47,13 +47,13 @@ const AddContact = () => {
             return toast.error("Please select at least on number");
         }
 
-        submit({ contact_ids: contactIds });
+        submit({ contactIds: contactIds });
     };
 
-    const hasContact = (contactId: number) =>
+    const hasContact = (contactId: string) =>
         contactIds.find((id) => id === contactId);
 
-    const addOrRemoveContact = (contactId: number) => {
+    const addOrRemoveContact = (contactId: string) => {
         setContactIds(
             (prevItems) =>
                 prevItems.includes(contactId)
@@ -85,14 +85,14 @@ const AddContact = () => {
                             <div className="grid grid-cols-2 gap-2">
                                 {contacts.map((contact) => (
                                     <label
-                                        htmlFor={String(contact.id)}
+                                        htmlFor={contact.id}
                                         className="flex w-full gap-2"
                                         key={contact.id}
                                     >
                                         <input
                                             type="radio"
                                             name="contact"
-                                            id={String(contact.id)}
+                                            id={contact.id}
                                             value={contact.id}
                                             key={contact.id}
                                             onChange={() =>

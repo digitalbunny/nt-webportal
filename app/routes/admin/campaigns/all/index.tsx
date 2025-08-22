@@ -10,7 +10,6 @@ import { FolderSearchIcon } from "~/components/icons";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
-import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useSearchParamsState } from "r3-utils/hooks";
@@ -33,7 +32,7 @@ const AllCampaigns = () => {
         ...searchParams,
     });
 
-    const totalRecords = campaigns?.pagination.total ?? 0;
+    // const totalRecords = campaigns?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
@@ -75,7 +74,7 @@ const AllCampaigns = () => {
                 </Table>
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                {/*<Pagination totalCount={totalRecords} pageSize={10} />*/}
             </Card>
         </div>
     );

@@ -29,7 +29,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     return await apiRequest.post("/campaigns/create", {
         onSuccessRedirectUrl: "/dashboard/campaigns/all",
-        successMessage: "Successfully created a the campaign",
+        successMessage: "Successfully created the campaign",
     });
 };
 
@@ -73,9 +73,9 @@ const ComposeCampaign = () => {
         senderIds: senderIds?.data ?? [],
     });
 
-    const selectedSenderId = watch("sender_id");
+    const selectedSenderId = watch("senderId");
 
-    const isTaarifaSelected =
+    const isPUNGUZOSelected =
         senderIds?.data?.find((s) => s.id === Number(selectedSenderId))
             ?.name === "PUNGUZO";
 
@@ -102,7 +102,7 @@ const ComposeCampaign = () => {
     const onSubmit = (values: TypeCompaignFormForm) => {
         const data = {
             ...values,
-            group_ids: values.group_ids.map((group) => group.value),
+            groupIds: values.groupIds.map((group) => group.value),
         };
         submit(data);
     };
@@ -140,7 +140,7 @@ const ComposeCampaign = () => {
                                 <div className="space-y-2">
                                     {renderFormField(fields[2])}
 
-                                    {isTaarifaSelected && (
+                                    {isPUNGUZOSelected && (
                                         <div className="rounded-lg border border-green-200 bg-green-50 p-3">
                                             <p className="text-sm text-green-800">
                                                 <strong>Note:</strong> PUNGUZO

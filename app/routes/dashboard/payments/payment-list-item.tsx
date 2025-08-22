@@ -10,8 +10,8 @@ export type PaymentColumnItemProps = {
 const PaymentColumnItem = ({ payment }: PaymentColumnItemProps) => {
     return (
         <TableRow rowId={String(payment.id)}>
-            <TableCell>{payment.reference}</TableCell>
-            <TableCell>{payment.quantity.toLocaleString()}</TableCell>
+            <TableCell>{payment.referenceNumber}</TableCell>
+            <TableCell>{payment.smsQuantity.toLocaleString()}</TableCell>
             <TableCell>{payment.amount.toLocaleString()}</TableCell>
 
             <TableCell>
@@ -22,7 +22,7 @@ const PaymentColumnItem = ({ payment }: PaymentColumnItemProps) => {
                     {payment.status.label}
                 </Badge>
             </TableCell>
-            <TableCell>{new Date(payment.created_at).toDateString()}</TableCell>
+            <TableCell>{new Date(payment.createdAt).toDateString()}</TableCell>
             <TableCell>
                 <LinkButton
                     href={`${payment.id}`}

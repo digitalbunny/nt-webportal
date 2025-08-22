@@ -18,11 +18,11 @@ const SenderIdListItem = ({ senderId }: SenderIdListItemProps) => {
 
     return (
         <TableRow rowId={String(senderId.id)}>
-            <TableCell>{senderId.user_id}</TableCell>
+            <TableCell>{senderId.ownerId}</TableCell>
             <TableCell>{senderId.name}</TableCell>
-            <TableCell className="w-56">{senderId.purpose}</TableCell>
+            <TableCell className="w-56">{senderId.description}</TableCell>
             <TableCell className="w-40">
-                {new Date(senderId.created_at).toLocaleDateString()}
+                {new Date(senderId.createdAt).toLocaleDateString()}
             </TableCell>
             <TableCell>
                 <BasicButton

@@ -1,30 +1,31 @@
-import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import {
-    ListSchema,
+    AccessTypeSchema,
     SystemStatusSchema,
     TimestampSchema,
 } from "~/utils/zod-common";
+import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
+import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
-import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import type { QueryOptions } from "~/types";
 import { z } from "zod";
 
 export const SenderIdSchema = TimestampSchema.extend({
-    access: NoneEmptyStringSchema("access"),
+    access: AccessTypeSchema,
+    description: NoneEmptyStringSchema("description"),
     id: z.coerce.number({
         message: "id must be a number",
     }),
     name: NoneEmptyStringSchema("name"),
-    purpose: NoneEmptyStringSchema("purpose"),
+    ownerId: z.number({ message: "owner id must be a number" }),
+    ownerName: NoneEmptyStringSchema("owner name"),
     sample: NoneEmptyStringSchema("sample"),
-    status_id: SystemStatusSchema,
-    user_id: NoneEmptyStringSchema("sender_id"),
+    statusId: SystemStatusSchema,
 });
 
 export type TypeSenderId = z.infer<typeof SenderIdSchema>;
-export const SenderIdListSchema = ListSchema(SenderIdSchema);
+export const SenderIdListSchema = ApiListSchema(SenderIdSchema);
 
 export type TypeSenderIdList = z.infer<typeof SenderIdListSchema>;
 
@@ -34,24 +35,25 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const queryParams = parseSearchParams(request.url);
 
     return await apiRequest.get<TypeSenderIdList>(
-        "/sender-ids/list",
+        "/sms/sender-ids",
         SenderIdListSchema,
         queryParams
     );
 };
 
 export type SenderIdOptions = QueryOptions & {
-    status_id?: number;
+    status?: string;
 };
 
 type useGetSenderIdOptions = SenderIdOptions & FetchOptionsWithoutResource;
 
 export const useGetSenderIdList = (options?: useGetSenderIdOptions) => {
-    const { q, page, ...fetchOptions } = options ?? {};
+    const { q, page, status, ...fetchOptions } = options ?? {};
 
     const params = serializeQueryParams({
         page,
         q,
+        status,
     });
 
     const { data: senderIds, isLoading } = useFetch<typeof loader>({

@@ -9,6 +9,7 @@ import { parseSearchParams } from "r3-utils/utils";
 import { validateApiResponse } from "~/utils/api-request/data-validator.server";
 
 type LoginResponse = {
+    status: number;
     success: boolean;
     message: string;
     data: AuthUserType;
@@ -21,12 +22,12 @@ export const handleLogin = async (request: Request) => {
     );
 
     const response = await apiRequest.post<LoginFormType, LoginResponse>(
-        "/create-token"
+        "/auth/login"
     );
 
     console.log("Login response", response);
 
-    if (response.success) {
+    if (response.status === 201) {
         const validatedResponse = validateApiResponse<AuthUserType>(
             response.data,
             AuthUserSchema
@@ -39,10 +40,11 @@ export const handleLogin = async (request: Request) => {
         return auth.loginAndRedirect(
             {
                 ...validatedResponse.user,
-                token: response.data.token,
+                token: response.data.accessToken,
             },
             redirectTo
         );
     }
+
     return response;
 };

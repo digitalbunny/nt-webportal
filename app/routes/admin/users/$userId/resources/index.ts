@@ -16,7 +16,7 @@ export const OrderSchema = TimestampSchema.extend({
     }),
     quantity: z.coerce.number({ message: "quantity must be a number" }),
     reference: NoneEmptyStringSchema("reference"),
-    status_id: SystemStatusSchema,
+    statusId: SystemStatusSchema,
     user_id: z.coerce.number({ message: "user_id must be a number" }),
     vat_amount: z.coerce
         .number({ message: "base amount must be a number" })
@@ -34,7 +34,7 @@ export const SenderIdSchema = TimestampSchema.extend({
     name: NoneEmptyStringSchema("name"),
     purpose: NoneEmptyStringSchema("purpose"),
     sample: NoneEmptyStringSchema("sample"),
-    status_id: z.coerce.number({
+    statusId: z.coerce.number({
         message: "status id must be a number",
     }),
     user_id: z.coerce.number({ message: "user_id must be a number" }),

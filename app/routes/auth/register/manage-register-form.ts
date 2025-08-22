@@ -9,20 +9,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 export const RegisterFormSchema = z
     .object({
         address: z.string(),
-        confirm_pwd: NoneEmptyStringSchema("confirm password"),
+        confirmPassword: NoneEmptyStringSchema("confirm password"),
         email: NoneEmptyStringSchema("email").email(),
-        first_name: NoneEmptyStringSchema("first name"),
-        gender: z.string(),
-        last_name: NoneEmptyStringSchema("last name"),
+        firstName: NoneEmptyStringSchema("firstName"),
+        lastName: NoneEmptyStringSchema("last name"),
         password: NoneEmptyStringSchema("password").min(
             8,
             "Password must be at atleast 8 characters long"
         ),
         phone: NoneEmptyStringSchema("phone number"),
     })
-    .refine((data) => data.password === data.confirm_pwd, {
+    .refine((data) => data.password === data.confirmPassword, {
         message: "Passwords do not match",
-        path: ["confirm_pwd"],
+        path: ["confirmPassword"],
     });
 
 export type TypeRegisterForm = z.infer<typeof RegisterFormSchema>;
@@ -38,11 +37,10 @@ const useManageRegisterForm = () => {
     } = useForm<TypeRegisterForm>({
         defaultValues: {
             address: "",
-            confirm_pwd: "",
+            confirmPassword: "",
             email: "",
-            first_name: "",
-            gender: "M",
-            last_name: "",
+            firstName: "",
+            lastName: "",
             password: "",
             phone: "",
         },
@@ -51,17 +49,17 @@ const useManageRegisterForm = () => {
 
     const fields: FormField<TypeRegisterForm>[] = [
         {
-            hasError: !!errors.first_name?.message,
+            hasError: !!errors.firstName?.message,
             label: "First Name",
-            name: "first_name",
+            name: "firstName",
             placeholder: "e.g: Peter",
             register,
             type: "text",
         },
         {
-            hasError: !!errors.last_name?.message,
+            hasError: !!errors.lastName?.message,
             label: "Last Name",
-            name: "last_name",
+            name: "lastName",
             placeholder: "e.g: Mgisha",
             register,
             type: "text",
@@ -100,10 +98,10 @@ const useManageRegisterForm = () => {
             type: "password",
         },
         {
-            errorMessage: errors.confirm_pwd?.message,
-            hasError: !!errors.confirm_pwd?.message,
+            errorMessage: errors.confirmPassword?.message,
+            hasError: !!errors.confirmPassword?.message,
             label: "Confirm Password",
-            name: "confirm_pwd",
+            name: "confirmPassword",
             placeholder: "Repeat your password",
             register,
             type: "password",

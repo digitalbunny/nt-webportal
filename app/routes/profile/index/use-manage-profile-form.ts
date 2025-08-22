@@ -10,12 +10,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const ProfileFormSchema = z.object({
     address: NoneEmptyStringSchema("address"),
-    avatar_url: z.string().optional(),
+    avatarUrl: z.string().optional(),
     company_address: z.string().optional().optional(),
     company_name: NoneEmptyStringSchema("company name"),
     email: NoneEmptyStringSchema("email").email(),
-    first_name: NoneEmptyStringSchema("first name").max(15),
-    last_name: NoneEmptyStringSchema("last name").max(15),
+    firstName: NoneEmptyStringSchema("first name").max(15),
+    lastName: NoneEmptyStringSchema("last name").max(15),
     phone: NoneEmptyStringSchema("phone name"),
     tin: NoneEmptyStringSchema("tin").min(9),
     vrn: z.string().optional(),
@@ -44,13 +44,13 @@ export function useManageProfileForm({ profile }: ManageProfileFormProps) {
 
     useEffect(() => {
         if (profile) {
-            setValue("address", profile?.address);
-            setValue("avatar_url", profile?.avatar_url);
+            setValue("address", profile?.address ?? "");
+            setValue("avatarUrl", profile?.avatarUrl);
             setValue("company_address", profile?.user_detail?.company_address);
             setValue("company_name", profile?.user_detail?.company_name ?? "");
             setValue("email", profile?.email);
-            setValue("first_name", profile?.first_name);
-            setValue("last_name", profile?.last_name);
+            setValue("firstName", profile?.firstName);
+            setValue("lastName", profile?.lastName);
             setValue("phone", profile?.phone);
             setValue("tin", profile?.user_detail?.tin ?? "");
             setValue("vrn", profile?.user_detail?.vrn);
@@ -95,29 +95,29 @@ export function useManageProfileForm({ profile }: ManageProfileFormProps) {
 
     const personalFields: FormField<TypeProfileForm>[] = [
         {
-            defaultValue: profile?.first_name,
-            hasError: !!errors.first_name?.message,
+            defaultValue: profile?.firstName,
+            hasError: !!errors.firstName?.message,
             label: "First Name",
-            name: "first_name",
+            name: "firstName",
             placeholder: "e.g. Janeth",
             register,
             type: "text",
         },
         {
-            defaultValue: profile?.last_name,
-            hasError: !!errors.last_name?.message,
+            defaultValue: profile?.lastName,
+            hasError: !!errors.lastName?.message,
             label: "Last Name",
-            name: "last_name",
+            name: "lastName",
             placeholder: "e.g. Mdee",
             register,
         },
         {
             control,
-            defaultValue: profile?.avatar_url,
-            hasError: !!errors.avatar_url?.message,
+            defaultValue: profile?.avatarUrl,
+            hasError: !!errors.avatarUrl?.message,
             inputType: "avatar-input",
             label: "Profile Picture",
-            name: "avatar_url",
+            name: "avatarUrl",
             register,
         },
     ];

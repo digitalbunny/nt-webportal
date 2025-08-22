@@ -9,16 +9,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const QuickSendFormSchema = z.object({
-    recipients: z
+    content: NoneEmptyStringSchema("content"),
+    recipient: z
         .string()
         .optional()
         .refine((val) => !val || /^\d+(,\d+)*$/.test(val), {
             message:
                 "Recipients must contain only numbers separated by commas, no spaces",
         }),
-    schedule: NoneEmptyStringSchema("schedule"),
-    sender_id: NoneEmptyStringSchema("sender id"),
-    sms: NoneEmptyStringSchema("message"),
+    scheduledAt: NoneEmptyStringSchema("scheduleAt"),
+    senderId: NoneEmptyStringSchema("sender id"),
 });
 
 export type TypeQuickSendForm = z.infer<typeof QuickSendFormSchema>;
@@ -41,15 +41,15 @@ export default function useManageQuickSendForm({ senderIds }: Props) {
         formState: { errors },
     } = useForm<TypeQuickSendForm>({
         defaultValues: {
-            schedule: "none",
+            scheduledAt: "none",
         },
         resolver: zodResolver(QuickSendFormSchema),
     });
 
-    const recipients = watch("recipients", undefined);
-    const message = watch("sms", "");
+    const recipient = watch("recipient", undefined);
+    const message = watch("content", "");
     const inputMessageCount = Math.ceil(message?.length / 160);
-    const senderId = watch("sender_id");
+    const senderId = watch("senderId");
 
     const TAARIFA_MESSAGE = `Habari,
 
@@ -63,12 +63,12 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         const numericSenderId = Number(senderId);
         const selectedSender = senderIds.find((s) => s.id === numericSenderId);
         if (selectedSender && selectedSender.name === "PUNGUZO") {
-            setValue("sms", TAARIFA_MESSAGE);
+            setValue("content", PUNGUZO_MESSAGE);
             setIsSmsReadOnly(true);
         } else {
             setIsSmsReadOnly(false);
-            if (getValues("sms") === TAARIFA_MESSAGE) {
-                setValue("sms", "");
+            if (getValues("content") === PUNGUZO_MESSAGE) {
+                setValue("content", "");
             }
         }
     }, [senderId, senderIds, setValue, getValues]);
@@ -81,11 +81,19 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
 
     const fields: FormField<TypeQuickSendForm>[] = [
         {
-            errorMessage: errors.recipients?.message,
-            hasError: !!errors.recipients?.message,
+            errorMessage: errors.recipient?.message,
+            hasError: !!errors.recipient?.message,
+            label: "Send To",
+            name: "recipient",
+            placeholder: `Enter number start with 255`,
+            register,
+        },
+        {
+            errorMessage: errors.recipient?.message,
+            hasError: !!errors.recipient?.message,
             inputType: "textarea",
             label: "Send To",
-            name: "recipients",
+            name: "recipient",
             placeholder: `Enter number start with 255 and separate each with commas or use file`,
             register,
             rows: 4,
@@ -93,19 +101,19 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
 
         {
             control,
-            hasError: !!errors.sender_id?.message,
+            hasError: !!errors.senderId?.message,
             inputType: "select",
             label: "Sender ID",
-            name: "sender_id",
+            name: "senderId",
             options: senderIdOptions,
             register,
         },
         {
-            errorMessage: errors.sms?.message,
-            hasError: !!errors.sms?.message,
+            errorMessage: errors.content?.message,
+            hasError: !!errors.content?.message,
             inputType: "textarea",
             label: "Message",
-            name: "sms",
+            name: "content",
             placeholder: "Write your message here",
             readOnly: isSmsReadOnly,
             register,
@@ -118,11 +126,9 @@ To learn more contact us through +255759818157 or visit https://notify.africa`;
         handleSubmit,
         inputMessageCount,
         message,
-        recipients,
+        recipient,
         setError,
         setValue,
         watch,
     };
 }
-
-// Say Hi to quick send via contact upload

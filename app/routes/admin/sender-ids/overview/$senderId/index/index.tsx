@@ -6,23 +6,25 @@ import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { SlideOver } from "~/components/slider-over/slide-over";
 import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
-import { useApproveSenderId } from "~/routes/admin/sender-ids/overview/approve";
+import { useApproveSenderId } from "app/routes/admin/sender-ids/overview/$senderId/approve";
 import { useLocationState } from "r3-utils/hooks";
-import { useParams } from "react-router";
-import { useRejectSenderId } from "~/routes/admin/sender-ids/overview/reject";
+import { useRejectSenderId } from "app/routes/admin/sender-ids/overview/$senderId/reject";
 
 const SenderIdOverviewDetails = () => {
-    const { senderId } = useParams();
     const senderIdDetail = useLocationState<TypeSenderId>();
-    const { handleApprove, isApproving } = useApproveSenderId(Number(senderId));
-    const { handleReject, isRejecting } = useRejectSenderId(Number(senderId));
+    const { handleApprove, isApproving } = useApproveSenderId();
+    const { handleReject, isRejecting } = useRejectSenderId();
 
-    const status = senderIdDetail?.status_id;
+    const status = senderIdDetail?.statusId;
+
+    const shouldShowActions =
+        senderIdDetail?.statusId.value === 11 ||
+        senderIdDetail?.statusId.value === 3;
 
     const basicDetails: DataListItemProps[] = [
         {
             label: "Customer Name",
-            value: `${senderIdDetail?.name}`,
+            value: `${senderIdDetail?.ownerName}`,
         },
         {
             label: "Sender ID",
@@ -41,11 +43,11 @@ const SenderIdOverviewDetails = () => {
         },
         {
             label: "Requested At",
-            value: `${new Date(senderIdDetail?.created_at ?? "").toDateString()}`,
+            value: `${new Date(senderIdDetail?.createdAt ?? "").toDateString()}`,
         },
         {
             label: "Use Case",
-            value: `${senderIdDetail?.purpose}`,
+            value: `${senderIdDetail?.description}`,
         },
     ];
 
@@ -84,27 +86,31 @@ const SenderIdOverviewDetails = () => {
                     )}
                 </InsureData>
 
-                <Card className="space-y-4 rounded-lg border-gray-200 px-6 py-3">
-                    <h5 className="text-primary-900 font-semibold">Actions</h5>
+                {!shouldShowActions && (
+                    <Card className="space-y-4 rounded-lg border-gray-200 px-6 py-3">
+                        <h5 className="text-primary-900 font-semibold">
+                            Actions
+                        </h5>
 
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        <BasicButton
-                            intent="ghost"
-                            onClick={handleReject}
-                            loading={isApproving}
-                        >
-                            Reject
-                        </BasicButton>
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                            <BasicButton
+                                intent="ghost"
+                                onClick={handleReject}
+                                loading={isApproving}
+                            >
+                                Reject
+                            </BasicButton>
 
-                        <BasicButton
-                            intent="secondary"
-                            onClick={handleApprove}
-                            loading={isRejecting}
-                        >
-                            Approve
-                        </BasicButton>
-                    </div>
-                </Card>
+                            <BasicButton
+                                intent="secondary"
+                                onClick={handleApprove}
+                                loading={isRejecting}
+                            >
+                                Approve
+                            </BasicButton>
+                        </div>
+                    </Card>
+                )}
             </SlideOver.Content>
         </>
     );

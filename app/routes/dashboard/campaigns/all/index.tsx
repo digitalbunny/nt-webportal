@@ -7,7 +7,7 @@ import { FolderSearchIcon } from "~/components/icons";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
-import Pagination from "~/components/pagination";
+//import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { useGetCampaigns } from "~/routes/dashboard/campaigns/resources";
 
@@ -32,7 +32,7 @@ const AllCampaings = () => {
         ...searchParams,
     });
 
-    const totalRecords = campaigns?.pagination.total ?? 0;
+    // const totalRecords = campaigns?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
         NoDataIcon: FolderSearchIcon,
@@ -110,7 +110,7 @@ const AllCampaings = () => {
                 </Table>
                 <EmptyState />
 
-                <Pagination totalCount={totalRecords} pageSize={10} />
+                {/*<Pagination totalCount={totalRecords} pageSize={10} />*/}
             </Card>
         </div>
     );

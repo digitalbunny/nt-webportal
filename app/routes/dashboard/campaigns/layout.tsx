@@ -34,7 +34,10 @@ const tabs: TabProps[] = [
 const CampaignLayout = () => {
     return (
         <div className="space-y-10">
-            <Tabs tabs={tabs} className="sticky top-0 mt-2 w-full bg-white" />
+            <Tabs
+                tabs={tabs}
+                className="sticky top-0 z-10 mt-2 w-full bg-white"
+            />
             <div className="space-y-8 px-8">
                 <Outlet />
             </div>

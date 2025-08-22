@@ -13,7 +13,7 @@ import Sidebar from "~/routes/admin/layouts/sidebar";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const user = await auth.requireUserOrRedirect(request);
-    if (user.role_id !== 1) {
+    if (user.roleId !== 1) {
         redirect("/dashboard");
     }
 

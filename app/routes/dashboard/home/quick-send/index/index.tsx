@@ -50,14 +50,15 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     const isFormData = contentType?.includes("form-data");
     if (isFormData)
-        return await apiRequest.post("/smses/file/send", {
+        return await apiRequest.post("/sms/file-upload", {
             isFormData: true,
-            onErrorRedirectUrl: "/dashboard/home/quick-send?tab=multiple",
+            onErrorRedirectUrl: "/dashboard/home/quick-send",
+            onSuccessRedirectUrl: "/dashboard/home/quick-send",
         });
 
-    return await apiRequest.post("/send-sms", {
+    return await apiRequest.post("/sms/messages", {
         isFormData: false,
-        onErrorRedirectUrl: "/dashboard/home",
+        onErrorRedirectUrl: "/dashboard/home?tab=single",
         onSuccessRedirectUrl: "/dashboard/home",
         successMessage: "Successfully sent message!",
     });
@@ -67,6 +68,8 @@ const QuickSend = () => {
     const submit = useSubmitData();
     const actionData = useActionData<{ data: QuickSendActionResponse }>();
     const [isSingleSendMode, setIsSingleSendMode] = useState(false);
+
+    console.log("actionData", actionData?.data);
 
     const { isSubmitting } = useNavigationState();
     const { senderIds } = useGetSenderIdList();
@@ -85,7 +88,7 @@ const QuickSend = () => {
         fields,
         setError,
         message,
-        recipients,
+        recipient,
         inputMessageCount,
         setValue,
     } = useManageQuickSendForm({
@@ -105,7 +108,7 @@ const QuickSend = () => {
     const handleTabChange = (id: string) => {
         setSearchParam({ tab: id });
         setExcelFile(undefined);
-        setValue("recipients", "");
+        setValue("recipient", "");
     };
 
     const handleFileChange = (file: File) => {
@@ -119,8 +122,8 @@ const QuickSend = () => {
 
     const onSubmit = (values: TypeQuickSendForm) => {
         setIsSingleSendMode(false);
-        if (excelFile == undefined && recipients == "") {
-            setError("recipients", {
+        if (excelFile == undefined && recipient == "") {
+            setError("recipient", {
                 message: `receipients must be provided either by 
                 uploading file with contacts or writing them manually`,
             });
@@ -128,20 +131,19 @@ const QuickSend = () => {
         if (excelFile) {
             const formData = new FormData();
 
-            formData.append("schedule", values.schedule);
-            formData.append("sender_id", values.sender_id);
-            formData.append("message", values.sms);
-            formData.append("sms_file", excelFile);
+            formData.append("senderId", values.senderId);
+            formData.append("content", values.content);
+            formData.append("file", excelFile);
 
             submit(formData, { encType: "multipart/form-data" });
         } else {
+            console.log("values to be submitted", values);
             submit({
                 ...values,
-                recipients: values?.recipients
-                    ?.split(",")
-                    .map((el: string) => ({
-                        number: Number(el),
-                    })),
+                recipients: values?.recipient?.split(",").map((el: string) => ({
+                    number: Number(el),
+                })),
+                scheduledAt: null,
             });
         }
     };
@@ -195,19 +197,24 @@ const QuickSend = () => {
                                     {renderFormField(fields[0])}
                                 </div>
                             ) : (
-                                <div className="space-y-1.5">
-                                    <DragAndDropFileInput
-                                        accept=".csv, .xls, .xlsx"
-                                        placeholder={
-                                            "Accepted file types: XLS or XLSX"
-                                        }
-                                        onChange={handleFileChange}
-                                        fileCardOption="tile"
-                                    />
-                                </div>
+                                <>
+                                    <div className="space-y-2">
+                                        {renderFormField(fields[1])}
+                                    </div>
+                                    <div className="space-y-1.5">
+                                        <DragAndDropFileInput
+                                            accept=".csv, .xls, .xlsx"
+                                            placeholder={
+                                                "Accepted file types: XLS or XLSX"
+                                            }
+                                            onChange={handleFileChange}
+                                            fileCardOption="tile"
+                                        />
+                                    </div>
+                                </>
                             )}
 
-                            {fields.slice(1, 3).map((field, index) => (
+                            {fields.slice(2, 4).map((field, index) => (
                                 <div key={index}>{renderFormField(field)}</div>
                             ))}
 

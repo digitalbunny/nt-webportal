@@ -26,12 +26,12 @@ const ContactColumnItem = ({ contact }: ContactColumnItemProps) => {
             <TableCell>{contact.names}</TableCell>
             <TableCell>{contact.email}</TableCell>
             <TableCell>{contact.number}</TableCell>
-            <TableCell>{new Date(contact.created_at).toDateString()}</TableCell>
+            <TableCell>{new Date(contact.createdAt).toDateString()}</TableCell>
             <TableCell>
                 <div className="flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <IconButton
                         icon={<TrashIcon className="size-4" />}
-                        onClick={() => handleDelete([Number(contact.id)])}
+                        onClick={() => handleDelete([contact.id])}
                     />
                     <IconButton
                         icon={<PencilEditIcon className="size-4" />}

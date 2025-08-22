@@ -17,12 +17,12 @@ const PurchaseHistoryItem = ({ order }: PurchaseHistoryItemProps) => {
             <TableCell>{order.vat_amount?.toLocaleString() ?? "N/A"}</TableCell>
             <TableCell>{order.amount.toLocaleString()}</TableCell>
             <TableCell>
-                <Badge intent={order.status_id.intent}>
-                    {order.status_id.label}
+                <Badge intent={order.statusId.intent}>
+                    {order.statusId.label}
                 </Badge>
             </TableCell>
             <TableCell>
-                {new Date(order.created_at).toLocaleDateString()}
+                {new Date(order.createdAt).toLocaleDateString()}
             </TableCell>
         </TableRow>
     );

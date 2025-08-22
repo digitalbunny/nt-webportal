@@ -1,7 +1,8 @@
-import { EyeIcon, PencilEditIcon } from "~/components/icons";
+import { EyeIcon, PencilEditIcon, TrashIcon } from "~/components/icons";
 import { TableCell, TableRow } from "~/components/table-v2";
 import IconButton from "~/components/buttons/icon-button";
 import type { TypeContactGroup } from "~/routes/dashboard/contacts/groups/resources";
+import { useDeleteGroup } from "~/routes/dashboard/contacts/groups/delete";
 import { useNavigate } from "react-router";
 
 export type GroupItemProps = {
@@ -10,7 +11,7 @@ export type GroupItemProps = {
 
 const GroupColumnItem = ({ group }: GroupItemProps) => {
     const navigate = useNavigate();
-    // const { handleDelete } = useDeleteContact();
+    const { handleDelete } = useDeleteGroup();
 
     return (
         <TableRow
@@ -18,9 +19,9 @@ const GroupColumnItem = ({ group }: GroupItemProps) => {
             className="group hover:bg-secondary-100/10 transition-colors duration-200"
         >
             <TableCell>{group.name}</TableCell>
-            <TableCell>{group.contacts_count}</TableCell>
+            <TableCell>{group.contactCount}</TableCell>
             <TableCell className="w-72">{group.description}</TableCell>
-            <TableCell>{new Date(group.created_at).toDateString()}</TableCell>
+            <TableCell>{new Date(group.createdAt).toDateString()}</TableCell>
             <TableCell>
                 <div className="flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                     <IconButton
@@ -34,6 +35,10 @@ const GroupColumnItem = ({ group }: GroupItemProps) => {
                                 state: group,
                             })
                         }
+                    />
+                    <IconButton
+                        icon={<TrashIcon className="size-4" />}
+                        onClick={() => handleDelete([group.id])}
                     />
                 </div>
             </TableCell>

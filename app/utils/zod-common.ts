@@ -1,11 +1,15 @@
 //💡reusable zod schema & types
 
 import {
+    AccessTypeEnum,
+    AccessTypeMap,
     PaymentStatusEnum,
     PaymentStatusMap,
     SystemStatusEnum,
     SystemStatusMap,
 } from "~/constants";
+import { formatDate } from "~/utils/format-date";
+import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
 export const PaginationSchema = z.object({
@@ -43,13 +47,29 @@ export const ListSchema = <T extends z.ZodType>(
     );
 };
 
+export const DateSchema = (label: string) =>
+    NoneEmptyStringSchema(label)
+        .refine(
+            (date) => {
+                const dateSchema = z.string().date();
+                const datetimeSchema = z.string().datetime();
+
+                if (dateSchema.safeParse(date).success) return true;
+                else if (datetimeSchema.safeParse(date).success) return true;
+                else return false;
+            },
+            { message: "invalid date" }
+        )
+        .transform((date) => formatDate(date));
+
+export const DateTimeSchema = (label: string, format?: string) =>
+    NoneEmptyStringSchema(label)
+        .datetime(`${label} must be a valid date time`)
+        .transform((date) => formatDate(date, format || "MMM DD, YYYY hh:mmA"));
+
 export const TimestampSchema = z.object({
-    created_at: z.string({
-        message: "createdAt must be a valid date string",
-    }),
-    updated_at: z.string({
-        message: "updatedAt must be a valid date string",
-    }),
+    createdAt: DateSchema("createdAt"),
+    updatedAt: DateSchema("updatedAt"),
 });
 
 export const SystemStatusSchema = z
@@ -59,3 +79,7 @@ export const SystemStatusSchema = z
 export const PaymentStatusSchema = z
     .nativeEnum(PaymentStatusEnum)
     .transform((status) => PaymentStatusMap[status]);
+
+export const AccessTypeSchema = z
+    .nativeEnum(AccessTypeEnum)
+    .transform((status) => AccessTypeMap[status]);

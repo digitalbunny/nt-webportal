@@ -6,16 +6,16 @@ import type { LoaderFunctionArgs } from "react-router";
 import { z } from "zod";
 
 export const CampaignSchema = z.object({
-    created_by: NoneEmptyStringSchema("created by must be string"),
-    end_date: z.string({ message: "end date must be a string" }).optional(),
+    createdBy: NoneEmptyStringSchema("created by must be string"),
+    endDate: z.string({ message: "end date must be a string" }).optional(),
     groups: z.array(GroupSchema),
     id: z.coerce.number({
         message: "id must be a number",
     }),
     name: NoneEmptyStringSchema("name must be a string"),
     schedule: NoneEmptyStringSchema("schedule must be a string"),
-    sender_id: NoneEmptyStringSchema("sender_id must be a string"),
-    start_date: z.string({ message: "start date must be a string" }).optional(),
+    senderId: NoneEmptyStringSchema("sender_id must be a string"),
+    startDate: z.string({ message: "start date must be a string" }).optional(),
     time: z.string({ message: "time must be a string" }).optional(),
 });
 
@@ -29,13 +29,13 @@ export const MessageSchema = z.object({
 });
 
 export const StatisticSchema = z.object({
-    delivered_messages: z.coerce.number({
+    deliveredMessages: z.coerce.number({
         message: "delivered messages must be a string",
     }),
-    delivery_rate: z.coerce.number({
+    deliveryRate: z.coerce.number({
         message: "delivery rate must be a string",
     }),
-    total_messages: z.coerce.number({
+    totalMessages: z.coerce.number({
         message: "total messages must be a string",
     }),
 });
@@ -58,10 +58,14 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const campaignId = String(params.campaignId);
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.get<TypeCampaignDetailResponse>(
+    const response = await apiRequest.get<TypeCampaignDetailResponse>(
         `/campaigns/${campaignId}`,
         CampaignDetailResponseSchema
     );
+
+    console.dir(response, { depth: null });
+
+    return response;
 };
 
 export type CampaignOptions = FetchOptionsWithoutResource & {

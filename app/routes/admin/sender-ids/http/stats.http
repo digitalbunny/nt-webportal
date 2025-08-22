@@ -1,0 +1,15 @@
+#Sender Id Stats
+GET https://{{api_base_url}}/sms/senderId/stats
+Authorization: Bearer {{token}}
+
+##
+
+#Usage sender Id Stats
+GET https://{{api_base_url}}/sms/usage/stats/1
+Authorization: Bearer {{token}}
+
+###
+
+#Usage sender Id Details
+GET https://{{api_base_url}}/sms/sender-ids/10
+Authorization: Bearer {{token}}

@@ -7,36 +7,30 @@ import { useSearchParamsState } from "r3-utils/hooks";
 
 export type PaginationProps = {
     className?: string;
-    totalCount: number;
-    pageSize: number;
+    totalPages: number;
+    currentPage: number;
     displaySize?: number;
     onPageChange?: (page: number) => void;
 };
 
 const Pagination = (props: PaginationProps) => {
-    const [page, setPage] = useState<number>(1);
+    const [internalPage, setInternalPage] = useState<number>(1);
     const [searchParams, setSearchParams] = useSearchParamsState<{
         page: string;
     }>();
 
+    // Use external currentPage if provided, otherwise use internal state or URL param
     const currentPage = useMemo(() => {
-        if (props.onPageChange) return page;
+        if (props.onPageChange) return internalPage;
         return Number(searchParams.page ?? 1);
-    }, [page, searchParams]);
+    }, [internalPage, searchParams, props.onPageChange]);
 
-    const displaySize = props.displaySize ?? 6;
+    const displaySize = props.displaySize ?? 10;
 
-    const [pageNumber] = useState<number>(currentPage);
     const [pageRange, setPageRange] = useState<number[]>([]);
 
     const pageGenerator = (): number[] => {
-        const remainder = props.totalCount % props.pageSize > 0 ? 1 : 0;
-
-        const range =
-            parseInt((props.totalCount / props.pageSize).toString()) +
-            remainder;
-
-        return [...Array(range)].map((_, i) => i + 1);
+        return [...Array(props.totalPages)].map((_, i) => i + 1);
     };
 
     const handlePreviousPage = () => {
@@ -46,14 +40,14 @@ const Pagination = (props: PaginationProps) => {
     };
 
     const handleNextPage = () => {
-        if (currentPage <= props.totalCount) {
+        if (currentPage < props.totalPages) {
             onPageChange(currentPage + 1);
         }
     };
 
     const onPageChange = (page: number) => {
         if (props.onPageChange) {
-            setPage(page);
+            setInternalPage(page);
             props.onPageChange(page);
         } else {
             setSearchParams({ page: String(page) });
@@ -78,10 +72,10 @@ const Pagination = (props: PaginationProps) => {
 
     useEffect(() => {
         setPageRange(pageGenerator());
-    }, [pageNumber, props.totalCount, currentPage]);
+    }, [props.totalPages, currentPage]);
 
     return (
-        <Hide condition={props.totalCount < 1}>
+        <Hide condition={props.totalPages < 1}>
             <div
                 className={twMerge(
                     "flex items-center justify-center",
@@ -127,7 +121,7 @@ const Pagination = (props: PaginationProps) => {
 
                     <BasicButton
                         intent="primary"
-                        disabled={currentPage === props.totalCount}
+                        disabled={currentPage >= props.totalPages}
                         onClick={handleNextPage}
                         rightIcon={
                             <ArrowRightIcon
@@ -137,8 +131,9 @@ const Pagination = (props: PaginationProps) => {
                         }
                         className={twMerge(
                             "border-0 bg-transparent py-3 pr-4 !text-xs text-gray-600 hover:bg-transparent",
-                            currentPage === props.totalCount &&
-                                "cursor-not-allowed text-gray-400"
+                            currentPage >= props.totalPages
+                                ? "cursor-not-allowed text-gray-400"
+                                : "text-primary-800"
                         )}
                     >
                         Next

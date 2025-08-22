@@ -26,7 +26,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         TokenRequirement.NOT_REQUIRED
     );
 
-    return await apiRequest.patch("/verify-acc", {
+    return await apiRequest.post("/users/verify", {
         onSuccessRedirectUrl: "/auth/login",
         successMessage: "Successfully verified your account",
     });
@@ -94,7 +94,7 @@ const VerifyAccount = () => {
                 </BasicButton>
             </form>
 
-            <div className="space-y-2 pt-12 text-center text-xs text-gray-600 md:text-sm">
+            <div className="pt-12 text-center text-xs text-gray-600 md:text-sm">
                 <div className="center gap-2">
                     <p>{"Have an account?"}</p>
                     <Link
@@ -104,13 +104,6 @@ const VerifyAccount = () => {
                         Login
                     </Link>
                 </div>
-                <p>
-                    This page is protected by Google reCAPTCHA to ensure
-                    you&rsquo;re not a bot. &nbsp;
-                    <Link to={""} className={"text-gray-800 underline"}>
-                        Learn more.
-                    </Link>
-                </p>
             </div>
         </div>
     );

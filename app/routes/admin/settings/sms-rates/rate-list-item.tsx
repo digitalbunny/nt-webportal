@@ -22,7 +22,7 @@ const RateColumnItem = ({ rate }: RateColumnItemProps) => {
                 {rate.min_sms} - {rate.max_sms}
             </TableCell>
             <TableCell>{rate.price.toLocaleString()}</TableCell>
-            <TableCell>{new Date(rate.updated_at).toDateString()}</TableCell>
+            <TableCell>{new Date(rate.updatedAt).toDateString()}</TableCell>
             <TableCell>
                 <div className="flex gap-2">
                     <BasicButton

@@ -1,41 +1,35 @@
+import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
-import {
-    PaginatedListSchema,
-    PaymentStatusSchema,
-    TimestampSchema,
-} from "~/utils/zod-common";
-import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
+import { PaymentStatusSchema, TimestampSchema } from "~/utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
-import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import type { QueryOptions } from "~/types";
+import { serializeQueryParams } from "r3-utils/utils";
 import { z } from "zod";
 
 export const PaymentSchema = TimestampSchema.extend({
     amount: z.coerce.number({ message: "amount must be a number" }),
-    base_amount: z.coerce
+    baseAmount: z.coerce
         .number({ message: "base amount must be a number" })
         .optional(),
     id: z.coerce.number({
         message: "id must be a number",
     }),
-    quantity: z.coerce.number({ message: "quantity must be a number" }),
-    reference: NoneEmptyStringSchema("reference"),
+    referenceNumber: NoneEmptyStringSchema("reference"),
+    smsQuantity: z.coerce.number({ message: "quantity must be a number" }),
     status: PaymentStatusSchema,
-    user_id: z.coerce
-        .number({ message: "user_id must be a string" })
-        .optional(),
-    vat_amount: z.coerce
+    userId: z.coerce.number({ message: "user_id must be a string" }).optional(),
+    vatAmount: z.coerce
         .number({ message: "base amount must be a number" })
         .optional(),
-    vat_rate: z.coerce
+    vatRate: z.coerce
         .number({ message: "vate rate must be a number" })
         .optional(),
 });
 
 export type TypePayment = z.infer<typeof PaymentSchema>;
 
-export const PaymentResponseSchema = PaginatedListSchema(PaymentSchema);
+export const PaymentResponseSchema = ApiListSchema(PaymentSchema);
 export type TypePaymentResponse = z.infer<typeof PaymentResponseSchema>;
 
 export type PaymentOptions = QueryOptions & {
@@ -47,17 +41,17 @@ export type PaymentOptions = QueryOptions & {
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    const queryParams = parseSearchParams<PaymentOptions>(request.url);
-    const { startDate, endDate, ...otherParams } = queryParams;
+    //const queryParams = parseSearchParams<PaymentOptions>(request.url);
+    //const { startDate, endDate, ...otherParams } = queryParams;
 
     return await apiRequest.get<TypePaymentResponse>(
         `/payments`,
-        PaymentResponseSchema,
-        {
-            ...otherParams,
-            "end-date": startDate,
-            "start-date": endDate,
-        }
+        PaymentResponseSchema
+        // {
+        //     ...otherParams,
+        //     "end-date": startDate,
+        //     "start-date": endDate,
+        // }
     );
 };
 
