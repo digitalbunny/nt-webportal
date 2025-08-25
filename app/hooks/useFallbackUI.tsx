@@ -1,12 +1,12 @@
+import { type FC, memo } from "react";
 import {
     getErrorMessage,
     isCustomErrorResponse,
     parseErrorResponse,
 } from "r3-utils/utils";
-import { cn } from "~/utils/cn";
+import { cn } from "~/utils";
+import type { EmptyStateIllustrationProps } from "~/components/empty-state-illustration";
 import { GeneralFallbackUI } from "~/components/general-fallback-ui";
-import type { IconType } from "~/types";
-import { memo } from "react";
 import { useRouteError } from "react-router";
 
 const renderError = (error: unknown) => {
@@ -18,19 +18,25 @@ const renderError = (error: unknown) => {
 };
 
 export interface UseFallbackUIProps {
-    Icon: IconType;
+    Icon: FC<EmptyStateIllustrationProps>;
     title: string;
+    hideCta?: boolean;
     ctaLink?: string;
     ctaLabel?: string;
     description?: string;
+    illustration?: string;
+    illustrationClassName?: string;
 }
 
 export const useFallbackUI = ({
     Icon,
     title,
     ctaLink = ".",
+    hideCta = false,
     ctaLabel = "Reload",
     description,
+    illustration,
+    illustrationClassName,
 }: UseFallbackUIProps) => {
     const error = useRouteError();
     const message = renderError(error);
@@ -38,11 +44,15 @@ export const useFallbackUI = ({
     const FallbackUIComponent = memo(
         ({ className }: { className?: string }) => (
             <GeneralFallbackUI
-                illustration={Icon}
-                illustrationsClassName={"size-8 text-dark-green"}
+                Illustrations={Icon}
+                illustrationsClassName={cn(
+                    "size-24 text-dark-green",
+                    illustrationClassName
+                )}
+                illustration={illustration}
                 description={description ?? message}
                 title={title}
-                ctaLink={ctaLink}
+                ctaLink={hideCta ? undefined : ctaLink}
                 ctaLabel={ctaLabel}
                 wrapperClassName={cn("space-y-4", className)}
             />

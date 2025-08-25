@@ -1,13 +1,16 @@
 import { type ActionFunctionArgs, useFetcher } from "react-router";
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
 import type { APIResponse, MediaUploadResponse } from "~/types";
-import { ApiRequest } from "~/utils/api-request/api-request.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
-    const apiRequest = await ApiRequest.init(request);
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
-    return await apiRequest.post("/files/upload", {
+    return await apiRequest.post("/upload", {
         isFormData: true,
-        successMessage: "Successfully updated avatar image",
+        successMessage: "Successfully uploaded image",
     });
 };
 

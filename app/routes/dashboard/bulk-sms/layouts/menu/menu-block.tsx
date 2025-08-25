@@ -18,7 +18,7 @@ const BlockHeader = ({ text, className }: BlockHeaderProps) => {
     return (
         <h5
             className={cn(
-                "text-xs font-medium text-gray-400 uppercase",
+                "text-xs font-medium text-gray-500 uppercase",
                 "px-6 tracking-wider",
                 className
             )}
@@ -84,7 +84,7 @@ const BlockLinkGroup = ({ menu, children, className }: BlockLinkGroupProps) => {
             onOpenChange={setOpen}
             className={cn(
                 "w-4/5 space-y-2 overflow-hidden rounded-xl px-1.5 py-1",
-                open && "bg-primary-900/60",
+                open && "bg-primary-900/5",
                 className
             )}
         >

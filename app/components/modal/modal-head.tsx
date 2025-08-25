@@ -4,7 +4,7 @@ import { Dialog } from "radix-ui";
 import IconButton from "~/components/buttons/icon-button";
 
 export type ModalHeadProps = {
-    title: string;
+    title?: string;
     titleClassName?: string;
     description?: string;
     icon?: React.ReactNode;

@@ -13,7 +13,7 @@ import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
 export const PaginationSchema = z.object({
-    per_page: z.number({ message: "per page must be a number" }),
+    perPage: z.number({ message: "per page must be a number" }),
     total: z.number({ message: "total must be a number" }),
 });
 

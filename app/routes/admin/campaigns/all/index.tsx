@@ -35,8 +35,8 @@ const AllCampaigns = () => {
     // const totalRecords = campaigns?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no messages at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no messages at the moment.
         This section will populate after sending messages.`,
         noDataTitle: "No Messages Available!",
         shouldShow: campaigns?.data.length == 0 && !isLoading,

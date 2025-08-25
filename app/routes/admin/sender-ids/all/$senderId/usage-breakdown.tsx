@@ -25,8 +25,8 @@ const UsageBreakDown = () => {
     const { senderIdUsage, isLoading } = useGetSenderIdUsageList();
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no usage history at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no usage history at the moment.
         This section will populate once user start to use this sender id.`,
         noDataTitle: "No Usage Available!",
         shouldShow: senderIdUsage?.data.length == 0 && !isLoading,

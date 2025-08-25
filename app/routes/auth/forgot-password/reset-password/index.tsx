@@ -7,6 +7,7 @@ import {
 } from "react-router";
 import {
     ApiRequest,
+    HttpClientType,
     TokenRequirement,
 } from "~/utils/api-request/api-request.server";
 import {
@@ -27,6 +28,7 @@ import renderFormField from "~/utils/render-form-field";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(
         request,
+        HttpClientType.SMS,
         TokenRequirement.NOT_REQUIRED
     );
 

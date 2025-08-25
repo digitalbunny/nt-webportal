@@ -1,5 +1,6 @@
 import { memo, useMemo } from "react";
-import { cn } from "~/utils/cn";
+import { cn } from "~/utils";
+import EmptyStateIllustration from "~/components/empty-state-illustration";
 import Hide from "~/components/hide";
 import type { IconType } from "~/types";
 import { SearchIcon } from "~/components/icons";
@@ -7,36 +8,69 @@ import { useFallbackUI } from "~/hooks/useFallbackUI";
 import { useSearchParamsState } from "r3-utils/hooks";
 
 type EmptyStateProps = {
-    NoDataIcon: IconType;
+    illustration: string | IconType;
     searchNotFoundText?: string;
     noDataTitle: string;
     noDataText: string;
     shouldShow: boolean;
     ctaLink?: string;
+    ctaLabel?: string;
+    hideCta?: boolean;
 };
 
 export const useEmptyState = ({
-    NoDataIcon,
+    illustration,
     searchNotFoundText,
     noDataTitle,
     noDataText,
     shouldShow,
     ctaLink,
+    ctaLabel,
+    hideCta,
 }: EmptyStateProps) => {
     const [{ q: searchQuery }] = useSearchParamsState<{ q: string }>();
 
+    const defaultSearchNotFoundText =
+        searchNotFoundText || `No results found with keyword ${searchQuery}`;
+
     const emptyState = useMemo(() => {
+        if (searchQuery) {
+            return {
+                Icon: SearchIcon,
+                description: defaultSearchNotFoundText,
+                title: "Not Found",
+            };
+        }
+        const isIconComponent =
+            typeof illustration === "function" ||
+            (typeof illustration === "object" && illustration !== null);
+
         return {
-            Icon: searchQuery ? SearchIcon : NoDataIcon,
-            description: searchQuery ? searchNotFoundText : noDataText,
-            title: searchQuery ? "Not Found" : noDataTitle,
+            Icon: isIconComponent
+                ? (illustration as IconType)
+                : EmptyStateIllustration,
+            description: noDataText,
+            illustration: isIconComponent
+                ? undefined
+                : (illustration as string),
+            title: noDataTitle,
         };
-    }, [NoDataIcon, searchNotFoundText, noDataTitle, noDataText, searchQuery]);
+    }, [
+        illustration,
+        searchQuery,
+        defaultSearchNotFoundText,
+        noDataTitle,
+        noDataText,
+    ]);
 
     const EmptyState = useFallbackUI({
         Icon: emptyState.Icon,
-        ctaLink: searchQuery ? "" : ctaLink,
+        ctaLabel,
+        ctaLink,
         description: emptyState.description,
+        hideCta,
+        illustration,
+        illustrationClassName: searchQuery ? "size-10" : "size-16",
         title: emptyState.title,
     });
 
@@ -45,7 +79,7 @@ export const useEmptyState = ({
             <Hide condition={!shouldShow}>
                 <EmptyState
                     className={cn(
-                        "bg-surface-container/20 h-[73vh]",
+                        "bg-surface-container/20 h-full py-8",
                         className
                     )}
                 />

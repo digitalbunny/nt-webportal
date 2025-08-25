@@ -30,8 +30,8 @@ const SenderIdOverview = () => {
     });
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no sender id request at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no sender id request at the moment.
         This section will populate once user create new sender ids.`,
         noDataTitle: "No Sender ID Request Available!",
         shouldShow: senderIds?.data.length == 0 && !isLoading,

@@ -34,6 +34,7 @@ export interface QueryOptions extends ParsedSearchParams {
 }
 
 export interface FormErrorType<T = unknown> {
+    status: number;
     data?: T;
     errorMessage?: string;
 }
@@ -65,11 +66,18 @@ export type APIResponse<T> = {
 };
 
 export type MediaUploadResponse = {
-    url: string;
-    file_path: string;
+    fileUrl: string;
     original_name: string;
     size: number;
     mime_type: string;
     folder: string;
-    filename: string;
+    fileName: string;
 };
+
+/**
+ * Union type of LabelWithNumberValue and LabelWithStringValue.
+ */
+export interface LabelWithValue {
+    label: string;
+    value: number | string | boolean;
+}

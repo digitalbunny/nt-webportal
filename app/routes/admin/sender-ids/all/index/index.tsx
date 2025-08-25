@@ -32,8 +32,8 @@ const SenderIds = () => {
     const { senderIds, isLoading } = useGetSenderIdList({ ...searchParams });
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no sender ids at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no sender ids at the moment.
         This area will populate once users start to request sender ids.`,
         noDataTitle: "No Sender IDs Available!",
         shouldShow: senderIds?.data.length == 0 && !isLoading,

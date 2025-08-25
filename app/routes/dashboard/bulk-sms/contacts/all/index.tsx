@@ -40,9 +40,9 @@ const Contacts = () => {
     //const totalRecords = contacts?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no contacts at the moment. 
-        To populate this section please click the create new group button 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no contacts at the moment.
+        To populate this section please click the create new group button
         to add contact group.`,
         noDataTitle: "No Contact Available!",
         shouldShow: contacts?.data.length == 0 && !isLoading,

@@ -31,7 +31,7 @@ const Templates = () => {
     });
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
+        illustration: FolderSearchIcon,
         noDataText: `There are no message templates at the moment. 
         This section will populate after creating new template.`,
         noDataTitle: "No Templates Available!",

@@ -1,4 +1,5 @@
 import clsx, { type ClassValue } from "clsx";
+import dayjs from "dayjs";
 import { twMerge } from "tailwind-merge";
 
 /**
@@ -92,4 +93,20 @@ export const extractStrings = (input: unknown): string[] => {
 
     traverse(input);
     return result;
+};
+
+/**
+ * Formats a given date string or the current date to "MMMM DD, YYYY" format or its specified format.
+ *
+ * @param  [date] - The date string to be formatted. If not provided, the current date will be used.
+ * @param format
+ * @returns {string} The formatted date string.
+ */
+
+export const formatDate = (
+    date: string,
+    format: string = "MMM DD, YYYY"
+): string => {
+    if (!date) throw new Error("Date is required");
+    return dayjs(date).format(format);
 };

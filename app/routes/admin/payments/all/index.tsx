@@ -36,8 +36,8 @@ const AllPayments = () => {
     const totalRecords = payments?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
-        NoDataIcon: <FolderSearchIcon />,
-        noDataText: `There are no payment records at the moment. 
+        illustration: <FolderSearchIcon />,
+        noDataText: `There are no payment records at the moment.
         This section will populate after user start purchasing messages.`,
         noDataTitle: "No Payments Available!",
         shouldShow: totalRecords == 0 && !isLoading,

@@ -18,54 +18,54 @@ import type { Menu } from "~/routes/dashboard/bulk-sms/layouts/menu/common";
 export const userMenu: Menu[] = [
     {
         icon: <HomeIcon className="size-5" />,
-        link: "/dashboard/home",
+        link: "/dashboard/bulk-sms/home",
         name: "Home",
-        pattern: new RegExp("^/dashboard/home*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/home*"),
     },
     {
         icon: <MegaphoneIcon className="size-5" />,
-        link: "/dashboard/campaigns/all",
+        link: "/dashboard/bulk-sms/campaigns/all",
         name: "Campaigns",
-        pattern: new RegExp("^/dashboard/campaigns*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/campaigns*"),
     },
     {
         icon: <ContactIcon className="size-5" />,
-        link: "/dashboard/contacts/all",
+        link: "/dashboard/bulk-sms/contacts/all",
         name: "Contacts",
-        pattern: new RegExp("^/dashboard/contacts*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/contacts*"),
     },
     {
         icon: <MessageIcon className="size-5" />,
-        link: "/dashboard/history",
+        link: "/dashboard/bulk-sms/history",
         name: "History",
-        pattern: new RegExp("^/dashboard/history*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/history*"),
     },
     // {
     //     icon: <ChartBarIcon className="size-5" />,
-    //     link: "/dashboard/analytics",
+    //     link: "/dashboard/bulk-sms/analytics",
     //     name: "Analytics",
-    //     pattern: new RegExp("^/dashboard/analytics*"),
+    //     pattern: new RegExp("^/dashboard/bulk-sms/analytics*"),
     // },
     {
         icon: <InvoiceIcon className="size-5" />,
-        link: "/dashboard/payments",
+        link: "/dashboard/bulk-sms/payments",
         name: "Payments",
-        pattern: new RegExp("^/dashboard/payments*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/payments*"),
     },
 ];
 
 export const developerMenu: Menu[] = [
     {
         icon: <SourceCodeIcon className="size-4" />,
-        link: "/dashboard/api",
+        link: "/dashboard/bulk-sms/api",
         name: "API Keys",
-        pattern: new RegExp("^/dashboard/api*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/api*"),
     },
     {
         icon: <CodeFolderIcon className="size-4" />,
-        link: "/dashboard/documentation",
+        link: "/dashboard/bulk-sms/documentation",
         name: "API Documentation",
-        pattern: new RegExp("^/dashboard/settings/documentation*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/settings/documentation*"),
     },
 ];
 
@@ -74,15 +74,15 @@ export const helpMenu: Menu[] = [
         group: [
             {
                 icon: <KeyIcon className="size-4" />,
-                link: "/dashboard/sender-ids",
+                link: "/dashboard/bulk-sms/sender-ids",
                 name: "Sender ID`s",
-                pattern: new RegExp("^/dashboard/sender-ids*"),
+                pattern: new RegExp("^/dashboard/bulk-sms/sender-ids*"),
             },
         ],
         icon: <SettingsIcon className="size-4" />,
-        link: "/dashboard/settings*",
+        link: "/dashboard/bulk-sms/settings*",
         name: "Settings",
-        pattern: new RegExp("^/dashboard/settings*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/settings*"),
     },
 ];
 
@@ -95,41 +95,41 @@ export const adminMenu: Menu[] = [
     },
     {
         icon: <KeyIcon className="size-5" />,
-        link: "/dashboard/sender-ids",
+        link: "/dashboard/bulk-sms/sender-ids",
         name: "Sender ID`s",
-        pattern: new RegExp("^/dashboard/sender-ids*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/sender-ids*"),
     },
     {
         icon: <UserGroupIcon className="size-5" />,
-        link: "/dashboard/customers",
+        link: "/dashboard/bulk-sms/customers",
         name: "Customers",
-        pattern: new RegExp("^/dashboard/customers*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/customers*"),
     },
     {
         icon: <ChartBarIcon className="size-5" />,
-        link: "/dashboard/analytics",
+        link: "/dashboard/bulk-sms/analytics",
         name: "Analytics",
-        pattern: new RegExp("^/dashboard/analytics*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/analytics*"),
     },
     {
         icon: <WalletIcon className="size-5" />,
-        link: "/dashboard/payments",
+        link: "/dashboard/bulk-sms/payments",
         name: "Payments",
-        pattern: new RegExp("^/dashboard/payments*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/payments*"),
     },
 ];
 
 export const adminHelpMenu: Menu[] = [
     {
         icon: <HeadsetIcon className="size-4" />,
-        link: "/dashboard/support",
+        link: "/dashboard/bulk-sms/support",
         name: "Help Center",
-        pattern: new RegExp("^/dashboard/help*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/help*"),
     },
     {
         icon: <SettingsIcon className="size-4" />,
-        link: "/dashboard/settings",
+        link: "/dashboard/bulk-sms/settings",
         name: "Settings",
-        pattern: new RegExp("^/dashboard/settings*"),
+        pattern: new RegExp("^/dashboard/bulk-sms/settings*"),
     },
 ];

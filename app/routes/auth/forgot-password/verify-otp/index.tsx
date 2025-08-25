@@ -7,6 +7,7 @@ import {
 } from "react-router";
 import {
     ApiRequest,
+    HttpClientType,
     TokenRequirement,
 } from "~/utils/api-request/api-request.server";
 import {
@@ -34,6 +35,7 @@ interface VerifyOTPResponse {
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(
         request,
+        HttpClientType.SMS,
         TokenRequirement.NOT_REQUIRED
     );
 

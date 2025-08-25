@@ -29,7 +29,7 @@ const ApiKeys = () => {
     const { apiTokenList, isLoadingApiTokens } = useGetApiKeys();
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
+        illustration: FolderSearchIcon,
         noDataText: `There are no API Keys at the moment. 
         This section will populate after creating API Keys.`,
         noDataTitle: "No API Keys Available!",

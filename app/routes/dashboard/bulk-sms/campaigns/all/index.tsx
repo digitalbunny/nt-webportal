@@ -3,7 +3,6 @@ import CampaignHeader from "~/routes/dashboard/bulk-sms/campaigns/campaign-heade
 import CampaignListItem from "~/routes/dashboard/bulk-sms/campaigns/campaign-list-item";
 import CampaignLoader from "~/routes/dashboard/bulk-sms/campaigns/loading-elements";
 import Card from "~/components/card";
-import { FolderSearchIcon } from "~/components/icons";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
@@ -35,8 +34,8 @@ const AllCampaings = () => {
     // const totalRecords = campaigns?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no messages at the moment. 
+        illustration: "",
+        noDataText: `There are no messages at the moment.
         This section will populate after sending messages.`,
         noDataTitle: "No Messages Available!",
         shouldShow: campaigns?.data.length == 0 && !isLoading,

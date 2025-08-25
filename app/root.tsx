@@ -9,13 +9,14 @@ import {
     Scripts,
     ScrollRestoration,
 } from "react-router";
-import { getToast } from "remix-toast";
-import type { ReactNode } from "react";
-import type { Route } from "./+types/root";
-
+import React, { type ReactNode } from "react";
 import AlertProvider from "~/providers/alerts";
+import { env } from "~/utils/env.server";
+import { getToast } from "remix-toast";
 import Notify from "~/components/notify";
+import type { Route } from "./+types/root";
 import stylesheet from "~/styles/tailwind.css?url";
+import TrainingProgressStatusProvider from "~/providers/progress-modal-provider";
 
 export const links: Route.LinksFunction = () => [
     { href: "https://fonts.googleapis.com", rel: "preconnect" },
@@ -54,8 +55,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const { toast, headers } = await getToast(request);
+
     return data(
         {
+            aiApiBaseUrl: env.AI_API_BASE_URL,
+            smsApiBaseUrl: env.SMS_API_BASE_URL,
             toast,
         },
         { headers }
@@ -64,13 +68,16 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 const cacheClient = new CacheClient();
 export default function App({ loaderData }: Route.ComponentProps) {
-    const { toast } = loaderData;
+    const { toast, ...rest } = loaderData;
+
     return (
         <CacheProvider cacheClient={cacheClient}>
-            <AlertProvider>
-                <Outlet />
-                {toast && <Notify toast={toast} />}
-            </AlertProvider>
+            <TrainingProgressStatusProvider {...rest}>
+                <AlertProvider>
+                    <Outlet />
+                    <Notify toast={toast} />
+                </AlertProvider>
+            </TrainingProgressStatusProvider>
         </CacheProvider>
     );
 }

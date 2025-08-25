@@ -53,7 +53,7 @@ export const useGetContacts = (options?: useGetContactOptions) => {
 
     const { data: contacts, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/contacts/all/resources?${params}`,
+        resource: `/dashboard/bulk-sms/contacts/all/resources?${params}`,
     });
 
     return { contacts, isLoading };

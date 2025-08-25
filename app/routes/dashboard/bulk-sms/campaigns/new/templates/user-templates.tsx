@@ -15,9 +15,9 @@ const UserTemplates = ({ maxItems }: UserTemplatesProps) => {
     const { data: templates, isLoading } = useGetTemplates();
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
         ctaLink: "?temp=form",
-        noDataText: `To populate this section please click the create new template button 
+        illustration: FolderSearchIcon,
+        noDataText: `To populate this section please click the create new template button
         to add message template.`,
         noDataTitle: "You havent create any template yet!",
         shouldShow: !isLoading && templates?.data.length == 0,

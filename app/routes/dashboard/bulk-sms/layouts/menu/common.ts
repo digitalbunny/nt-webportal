@@ -13,7 +13,7 @@ export const MenuVariants = cva(
             },
             {
                 active: false,
-                className: "text-white",
+                className: "",
                 intent: "primary",
             },
             // Secondary intent variants

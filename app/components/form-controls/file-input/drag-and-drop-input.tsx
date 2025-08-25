@@ -4,7 +4,7 @@ import {
     type DragAndDropFileInputProps,
 } from "~/components/form-controls/file-input/drag-&-drop-file-input-field";
 import { type FC, useEffect } from "react";
-import { useUploadFile } from "r3-utils/hooks";
+import { useUploadMediaAction } from "~/routes/resources/media-upload";
 
 interface DocumentUploaderProps
     extends Omit<DragAndDropFileInputProps, "onChange"> {
@@ -15,22 +15,21 @@ export const FileUploader: FC<DocumentUploaderProps> = ({
     onChange,
     ...rest
 }) => {
-    const { isUploading, uploadFile, data } = useUploadFile<{
-        url: string;
-        name: string;
-    }>({
-        action: "/",
-    });
+    const { isUploading, upload, data } = useUploadMediaAction();
 
     useEffect(() => {
         if (data) {
-            const response = { name: String(data.name), url: data.url };
+            const response = {
+                name: String(data.fileName),
+                url: data.fileUrl,
+            };
+            console.log(["File input response"], response);
             onChange?.(response);
         }
     }, [data, onChange]);
 
     const handleFileChange = (file: File) => {
-        uploadFile(file);
+        upload([file]);
     };
 
     return (
@@ -41,6 +40,7 @@ export const FileUploader: FC<DocumentUploaderProps> = ({
         />
     );
 };
+
 export interface FileInputFieldProps
     extends Omit<DragAndDropFileInputProps, "name" | "onBlur"> {
     control: Control;

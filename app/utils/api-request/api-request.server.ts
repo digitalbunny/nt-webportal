@@ -5,7 +5,7 @@ import {
     serializeQueryParams,
     throwError,
 } from "r3-utils/utils";
-import { auth, httpClient } from "~/utils/singletons";
+import { aiHttpClient, auth, smsHttpClient } from "~/utils/singletons";
 import {
     type GenerateMockData,
     type GeneratorFunc,
@@ -13,6 +13,7 @@ import {
 } from "~/utils/api-request/mock.server";
 import { redirectWithError, redirectWithSuccess } from "remix-toast";
 import type { ErrorType } from "~/types";
+import type { HttpClient } from "r3-utils/http-client";
 import type { ParsedSearchParams } from "~/utils/url-search-params";
 import { validateApiResponse } from "~/utils/api-request/data-validator.server";
 import { ZodSchema } from "zod";
@@ -20,6 +21,11 @@ import { ZodSchema } from "zod";
 export enum TokenRequirement {
     REQUIRED = 1,
     NOT_REQUIRED = 0,
+}
+
+export enum HttpClientType {
+    SMS = 1,
+    AI = 2,
 }
 
 interface PostOptions<TData = unknown> {
@@ -89,19 +95,45 @@ export class ApiRequest {
     #requireAuthToken = TokenRequirement.REQUIRED;
 
     /**
+     * The HTTP client to use for requests.
+     * @private
+     */
+    #httpClient: HttpClient;
+
+    /**
      * Private constructor for ApiRequest class.
      * Use the static init() method to create instances.
      *
      * @param {Request} request - The original HTTP request object.
      * @param {TokenRequirement} requireToken - Determines if authentication token is required.
+     * @param {HttpClientType} clientType - Determines the http client to use. Default is the SMS client
      * @private
      */
     private constructor(
         request: Request,
+        clientType = HttpClientType.SMS,
         requireToken = TokenRequirement.REQUIRED
     ) {
         this.#request = request;
         this.#requireAuthToken = requireToken;
+        this.#httpClient = this.#getHttpClient(clientType);
+    }
+
+    /**
+     * Selects the appropriate HTTP client based on the client type.
+     * @private
+     * @param {HttpClientType} clientType - The type of HTTP client to use.
+     * @returns The HTTP client instance to use for requests.
+     */
+    #getHttpClient(clientType: HttpClientType): HttpClient {
+        switch (clientType) {
+            case HttpClientType.AI:
+                return aiHttpClient;
+            case HttpClientType.SMS:
+                return smsHttpClient;
+            default:
+                return smsHttpClient; // Assuming default httpClient is imported and available
+        }
     }
 
     /**
@@ -112,6 +144,10 @@ export class ApiRequest {
      * @param {TokenRequirement} requireToken - Determines whether an authentication token is required.
      *                                         Use TokenRequirement.REQUIRED (default) for authenticated requests
      *                                         or TokenRequirement.NOT_REQUIRED for public endpoints.
+     * @param clientType - Determines the httpClient to be used for API requests
+     *                     Use HttpClientType.SMS for all authentication, and bulk sms api requests
+     *                     Use HttpClientType.AI for all AI chatbot API requests
+     *
      * @returns {Promise<ApiRequest>} - An instance of ApiRequest with the token stored if required.
      *
      * @example
@@ -124,9 +160,10 @@ export class ApiRequest {
      */
     static async init(
         request: Request,
+        clientType = HttpClientType.SMS,
         requireToken = TokenRequirement.REQUIRED
     ): Promise<ApiRequest> {
-        const apiRequest = new ApiRequest(request, requireToken);
+        const apiRequest = new ApiRequest(request, clientType, requireToken);
         await apiRequest.#insureTokenStored();
         return apiRequest;
     }
@@ -288,7 +325,7 @@ export class ApiRequest {
         >
     ) {
         const { onSuccessRedirectUrl, successMessage } = options;
-        const [error] = await httpClient.delete<unknown, ErrorType>(url, {
+        const [error] = await this.#httpClient.delete<unknown, ErrorType>(url, {
             token: this.#token,
         });
 
@@ -347,7 +384,7 @@ export class ApiRequest {
         data: TData,
         validationSchema: ZodSchema
     ): Promise<TData> {
-        await fakeNetwork(1000);
+        await fakeNetwork(3000);
         return validateApiResponse<TData>(data, validationSchema);
     }
 
@@ -391,18 +428,22 @@ export class ApiRequest {
 
         const [error, response] =
             method === "post"
-                ? await httpClient.post<TResponse>(url, transformedFormData(), {
-                      token: this.#token,
-                  })
+                ? await this.#httpClient.post<TResponse>(
+                      url,
+                      transformedFormData(),
+                      {
+                          token: this.#token,
+                      }
+                  )
                 : method === "patch"
-                  ? await httpClient.patch<TResponse>(
+                  ? await this.#httpClient.patch<TResponse>(
                         url,
                         transformedFormData(),
                         {
                             token: this.#token,
                         }
                     )
-                  : await httpClient.put<TResponse>(
+                  : await this.#httpClient.put<TResponse>(
                         url,
                         transformedFormData(),
                         {
@@ -471,10 +512,13 @@ export class ApiRequest {
         validationSchema: ZodSchema,
         urlSearchParams?: string
     ): Promise<TData> {
-        const [error, data] = await httpClient.get(
+        const [error, data] = await this.#httpClient.get(
             `${url}?${urlSearchParams}`,
-            { token: this.#token }
+            {
+                token: this.#token,
+            }
         );
+
         if (error) throwError(error);
 
         return validateApiResponse<TData>(data, validationSchema);

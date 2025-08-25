@@ -40,7 +40,7 @@ export default function useManageGroupForm() {
             hasError: !!errors.name?.message,
             label: "Group Name",
             name: "name",
-            placeholder: "Enter yout group name",
+            placeholder: "Enter your group name",
             register,
             type: "text",
         },

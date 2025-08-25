@@ -24,8 +24,8 @@ const Table = createTable<TypeOrder>();
 
 const PurchaseHistory = ({ orders }: PurchaseHistoryProps) => {
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no purchase history at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no purchase history at the moment.
         This section will populate once user purchase sms.`,
         noDataTitle: "No Purchase History Available!",
         shouldShow: orders?.length == 0,

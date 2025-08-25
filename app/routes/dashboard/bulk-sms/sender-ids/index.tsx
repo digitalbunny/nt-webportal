@@ -34,9 +34,9 @@ const SenderIds = () => {
     const { senderIds, isLoading } = useGetSenderIdList({ ...searchParams });
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no sender ids at the moment. 
-        To populate this section please click the create new sender id button 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no sender ids at the moment.
+        To populate this section please click the create new sender id button
         to add sender id.`,
         noDataTitle: "No Sender IDs Available!",
         shouldShow: senderIds?.data.length == 0 && !isLoading,
@@ -47,8 +47,8 @@ const SenderIds = () => {
             <Outlet />
             <PageHeader
                 title="Your Sender ID's"
-                description={`Below is a list of your submitted Sender ID requests. 
-                You can track their status and review sample messages associated 
+                description={`Below is a list of your submitted Sender ID requests.
+                You can track their status and review sample messages associated
                 with each.`}
             >
                 <LinkButton href={"new"} intent="primary">

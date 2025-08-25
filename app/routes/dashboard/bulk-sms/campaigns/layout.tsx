@@ -5,7 +5,7 @@ import { Outlet } from "react-router";
 const tabs: TabProps[] = [
     {
         name: "All",
-        pattern: RegExp("^/dashboard/campaigns/all*"),
+        pattern: RegExp("^/dashboard/bulk-sms/campaigns/all*"),
         url: "/dashboard/campaigns/all",
     },
     // Hidden until supported by the API
@@ -26,7 +26,7 @@ const tabs: TabProps[] = [
     // },
     {
         name: "Templates",
-        pattern: RegExp("^/dashboard/campaigns/templates*"),
+        pattern: RegExp("^/dashboard/bulk-sms/campaigns/templates*"),
         url: "/dashboard/campaigns/templates",
     },
 ];

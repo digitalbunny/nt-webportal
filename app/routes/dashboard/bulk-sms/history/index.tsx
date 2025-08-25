@@ -43,8 +43,8 @@ const History = () => {
     // const totalRecords = smsHistory?.data.outgoings.total ?? 0;
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no messages at the moment. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no messages at the moment.
         This section will populate after sending messages.`,
         noDataTitle: "No Messages Available!",
         shouldShow: smsHistory?.data.outgoings.data.length == 0 && !isLoading,
@@ -56,7 +56,7 @@ const History = () => {
 
             <PageHeader
                 title="SMS History"
-                description={`Below is a list of your sent messages. You can 
+                description={`Below is a list of your sent messages. You can
                 track their status to see delivered, sent and failed messages`}
             ></PageHeader>
 

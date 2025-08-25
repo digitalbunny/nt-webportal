@@ -43,8 +43,8 @@ function SmsRates() {
     }));
 
     const EmptyState = useEmptyState({
-        NoDataIcon: FolderSearchIcon,
-        noDataText: `There are no sms rate available for this scheme. 
+        illustration: FolderSearchIcon,
+        noDataText: `There are no sms rate available for this scheme.
         This section will populate once you create new rate.`,
         noDataTitle: "No Rates available Available!",
         shouldShow: totalRecords == 0 && !isLoading,

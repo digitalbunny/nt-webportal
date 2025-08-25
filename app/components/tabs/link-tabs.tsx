@@ -1,9 +1,11 @@
 import { Link, useLocation } from "react-router";
 import { type FC } from "react";
+import type { IconType } from "~/types";
 import { twMerge } from "tailwind-merge";
 
 export type TabProps = {
-    name: string;
+    icon?: IconType;
+    name?: string;
     pattern: RegExp;
     url: string;
 };
@@ -18,7 +20,7 @@ const Tabs: FC<{
     return (
         <div
             className={twMerge(
-                "relative flex w-fit gap-4 border-b border-gray-200",
+                "relative flex w-fit gap-4 border-b border-gray-200 px-4",
                 className
             )}
         >
@@ -39,13 +41,14 @@ const TabItem: FC<{ tab: TabProps }> = ({ tab }) => {
         <Link
             to={tab.url}
             className={twMerge(
-                "relative z-10 block cursor-pointer items-center gap-2 space-x-2 px-5 py-2",
+                "relative z-10 flex cursor-pointer items-center gap-2 space-x-2 px-5 py-2",
                 "border-b border-b-transparent bg-transparent text-gray-400",
                 "text-center text-sm whitespace-nowrap",
                 isActive &&
-                    "text-secondary-600 border-b-secondary-600 -mb-px font-semibold"
+                    "text-secondary-600 -mb-px rounded-t-xl border !border-b-0 border-gray-200 bg-white font-semibold"
             )}
         >
+            {tab.icon}
             {tab.name}
         </Link>
     );

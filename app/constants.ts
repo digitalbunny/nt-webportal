@@ -74,6 +74,12 @@ export type AccessMapValue = {
     value: number;
 };
 
+export type TrainingMapValue = {
+    intent: BadgeIntent;
+    label: string;
+    value: number;
+};
+
 export const SystemStatusMap: Record<SystemStatusEnum, SystemMapValue> = {
     [SystemStatusEnum.PENDING]: {
         intent: "warning",
@@ -199,6 +205,30 @@ export const PaymentStatusMap: Record<PaymentStatusEnum, PaymentMapValue> = {
     },
 };
 
+export enum TrainingStatusEnum {
+    PENDING = 1,
+    FAILED = 2,
+    SUCCESS = 3,
+}
+
+export const TrainingStatusMap: Record<TrainingStatusEnum, TrainingMapValue> = {
+    [TrainingStatusEnum.PENDING]: {
+        intent: "warning",
+        label: "Pending",
+        value: 1,
+    },
+    [TrainingStatusEnum.SUCCESS]: {
+        intent: "success",
+        label: "Success",
+        value: 3,
+    },
+    [TrainingStatusEnum.FAILED]: {
+        intent: "danger",
+        label: "Failed",
+        value: 2,
+    },
+};
+
 export const globalColors = {
     danger: "#d51e1e",
     info: "#166ced",
@@ -220,3 +250,16 @@ export const AccessTypeMap: Record<AccessTypeEnum, AccessMapValue> = {
     [AccessTypeEnum.PUBLIC]: { label: "PUBLIC", value: 1 },
     [AccessTypeEnum.PRIVATE]: { label: "PRIVATE", value: 2 },
 };
+
+export enum ConversationStatus {
+    INBOX = "INBOX",
+    RESOLVED = "RESOLVED",
+    HUMAN = "HUMAN",
+}
+
+export enum CHATBOT_STATUS {
+    FAILED = 0,
+    PENDING = 1,
+    STARTED = 2,
+    SUCCESS = 3,
+}
