@@ -6,7 +6,7 @@ import {
 import Card from "~/components/card";
 import { FolderSearchIcon } from "~/components/icons";
 import InsureData from "~/components/insure-data";
-import SenderIdLoader from "~/routes/dashboard/sender-ids/loading-elements";
+import SenderIdLoader from "~/routes/dashboard/bulk-sms/sender-ids/loading-elements";
 import UsageBreakdownListItem from "~/routes/admin/sender-ids/all/$senderId/usage-breakdown-list-item";
 import { useEmptyState } from "~/hooks/useEmptyState";
 

@@ -1,8 +1,8 @@
 import { ChevronLeftIcon } from "~/components/icons";
 import { cn } from "~/utils";
 import LinkButton from "~/components/buttons/link-button";
-import MenuBlock from "~/routes/dashboard/layouts/menu/menu-block";
-import NavMenu from "~/routes/dashboard/layouts/menu/nav-menu";
+import MenuBlock from "~/routes/dashboard/bulk-sms/layouts/menu/menu-block";
+import NavMenu from "~/routes/dashboard/bulk-sms/layouts/menu/nav-menu";
 import { userMenu } from "~/routes/profile/layouts/side-menu-list";
 
 const Sidebar = () => {

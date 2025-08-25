@@ -2,7 +2,7 @@ import { type ColumnHeader, createTable } from "~/components/table-v2";
 import {
     type TypeSenderId,
     useGetSenderIdList,
-} from "~/routes/dashboard/sender-ids/resources";
+} from "~/routes/dashboard/bulk-sms/sender-ids/resources";
 import Card from "~/components/card";
 import { FolderSearchIcon } from "~/components/icons";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
@@ -11,7 +11,7 @@ import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
 import SearchBox from "~/components/search-box";
 import SenderIdListItem from "~/routes/admin/sender-ids/all/all-sender-id-list-item";
-import SenderIdLoader from "~/routes/dashboard/sender-ids/loading-elements";
+import SenderIdLoader from "~/routes/dashboard/bulk-sms/sender-ids/loading-elements";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useSearchParamsState } from "r3-utils/hooks";
 

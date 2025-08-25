@@ -2,7 +2,7 @@ import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
 import { ApiDetailsSchema } from "r3-utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
-import { SenderIdSchema } from "~/routes/dashboard/sender-ids/resources";
+import { SenderIdSchema } from "~/routes/dashboard/bulk-sms/sender-ids/resources";
 import { z } from "zod";
 
 export const SenderIdDetailsSchema = ApiDetailsSchema(SenderIdSchema);

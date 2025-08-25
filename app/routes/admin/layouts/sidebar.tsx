@@ -6,8 +6,8 @@ import {
 import { ArrowLeftIcon } from "~/components/icons";
 import { cn } from "~/utils";
 import { Link } from "react-router";
-import MenuBlock from "~/routes/dashboard/layouts/menu/menu-block";
-import NavMenu from "~/routes/dashboard/layouts/menu/nav-menu";
+import MenuBlock from "~/routes/dashboard/bulk-sms/layouts/menu/menu-block";
+import NavMenu from "~/routes/dashboard/bulk-sms/layouts/menu/nav-menu";
 
 const Sidebar = () => {
     return (

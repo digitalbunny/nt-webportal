@@ -2,7 +2,7 @@ import { type ColumnHeader, createTable } from "~/components/table-v2";
 import {
     type TypeSenderId,
     useGetSenderIdList,
-} from "~/routes/dashboard/sender-ids/resources";
+} from "~/routes/dashboard/bulk-sms/sender-ids/resources";
 import Card from "~/components/card";
 import { FolderSearchIcon } from "~/components/icons";
 import InsureData from "~/components/insure-data";

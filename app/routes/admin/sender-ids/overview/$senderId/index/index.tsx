@@ -5,7 +5,7 @@ import Card from "~/components/card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { SlideOver } from "~/components/slider-over/slide-over";
-import type { TypeSenderId } from "~/routes/dashboard/sender-ids/resources";
+import type { TypeSenderId } from "~/routes/dashboard/bulk-sms/sender-ids/resources";
 import { useApproveSenderId } from "app/routes/admin/sender-ids/overview/$senderId/approve";
 import { useLocationState } from "r3-utils/hooks";
 import { useRejectSenderId } from "app/routes/admin/sender-ids/overview/$senderId/reject";

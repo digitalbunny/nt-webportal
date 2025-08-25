@@ -2,7 +2,7 @@ import { type ColumnHeader, createTable } from "~/components/table-v2";
 import {
     type TypeCampaign,
     useGetCampaigns,
-} from "~/routes/dashboard/campaigns/resources";
+} from "~/routes/dashboard/bulk-sms/campaigns/resources";
 import CampaignListItem from "~/routes/admin/campaigns/all/campaign-list-item";
 import CampaignLoader from "~/routes/admin/campaigns/all/loader";
 import Card from "~/components/card";

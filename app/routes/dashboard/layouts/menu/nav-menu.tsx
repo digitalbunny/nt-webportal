@@ -1,33 +1,17 @@
 import { type Menu } from "~/routes/dashboard/layouts/menu/common";
 import MenuBlock from "~/routes/dashboard/layouts/menu/menu-block";
 
-interface NavMenuProps extends Menu {
-    className?: string;
-}
-
-const NavMenu = ({
-    icon,
-    intent = "primary",
-    link,
-    name,
-    pattern,
-    group,
-    className,
-}: NavMenuProps) => {
-    const menuLink = { icon, intent, link, name, pattern };
+const NavMenu = ({ icon, intent = "primary", link, pattern, group }: Menu) => {
+    const menuLink = { icon, intent, link, pattern };
     if (group) {
         return (
             <MenuBlock.LinkGroup menu={{ ...menuLink, group }}>
-                <MenuBlock.Link
-                    link={menuLink}
-                    disabled
-                    className={className}
-                />
+                <MenuBlock.Link link={menuLink} disabled></MenuBlock.Link>
             </MenuBlock.LinkGroup>
         );
     }
 
-    return <MenuBlock.Link link={menuLink} className={className} />;
+    return <MenuBlock.Link link={menuLink}></MenuBlock.Link>;
 };
 
 export default NavMenu;
