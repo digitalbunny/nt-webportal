@@ -10,21 +10,21 @@ const DashboardHome = () => {
     const quickActions = [
         {
             description: "View and import contacts",
-            href: "/dashboard/contacts/all/import",
+            href: "/dashboard/bulk-sms/contacts/all/import",
             icon: <ContactIcon className="text-secondary-600 size-10" />,
             label: "Import here",
             title: "Import Contacts",
         },
         {
             description: "View and request sender ID",
-            href: "/dashboard/sender-ids/new",
+            href: "/dashboard/bulk-sms/sender-ids/new",
             icon: <KeyIcon className="text-secondary-600 size-10" />,
             label: "Apply Here",
             title: "Request Sender ID",
         },
         {
             description: "Send your message in groups",
-            href: "/dashboard/campaigns/new",
+            href: "/dashboard/bulk-sms/campaigns/new",
             icon: <MegaphoneIcon className="text-secondary-600 size-10" />,
             label: "Send Now",
             title: "Create Campaign",
