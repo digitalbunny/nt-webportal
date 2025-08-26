@@ -141,8 +141,8 @@ const CustomizeChatbotForm = () => {
                                     Cancel
                                 </LinkButton>
                                 <BasicButton
-                                    intent="secondary"
-                                    className="bg-secondary-400 border-none text-sm font-semibold text-black"
+                                    intent="primary"
+                                    className="border-none text-sm font-semibold"
                                     type="submit"
                                     loading={isSubmitting}
                                 >

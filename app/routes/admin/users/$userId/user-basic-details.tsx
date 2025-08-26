@@ -67,7 +67,7 @@ const UserBasicDetails = ({ user }: UserBasicDetailsProps) => {
             <div className="divide-y divide-gray-200">
                 <header className="flex flex-col items-center gap-4 py-5 text-sm text-gray-600">
                     <Avatar
-                        url={user?.avatarUrl ?? ""}
+                        url={user?.profileImage ?? ""}
                         size={80}
                         name={`${user?.lastName} ${user?.lastName}`}
                     />

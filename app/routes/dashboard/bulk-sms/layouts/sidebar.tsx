@@ -1,5 +1,6 @@
 import { AiUserIcon, PencilEditIcon } from "~/components/icons";
 import {
+    developerMenu,
     helpMenu,
     userMenu,
 } from "~/routes/dashboard/bulk-sms/layouts/side-menu-list";
@@ -11,7 +12,7 @@ import NavMenu from "~/routes/dashboard/bulk-sms/layouts/menu/nav-menu";
 
 const Sidebar = () => {
     return (
-        <aside className="flex h-screen flex-col justify-between overflow-y-scroll py-8 md:w-1/5 xl:w-72">
+        <aside className="flex h-screen flex-col justify-between overflow-y-scroll py-8 md:w-1/5 xl:w-60">
             <div className="space-y-12">
                 <section className="space-y-8 px-6">
                     <header className="flex items-center justify-between gap-4">
@@ -36,13 +37,21 @@ const Sidebar = () => {
                     <MenuBlock>
                         <MenuBlock.Header text="Menu" />
 
-                        <div className="space-y-2 pl-6">
+                        <div className="space-y-2 px-6">
                             {userMenu.map((menu, index) => (
                                 <NavMenu
                                     {...menu}
                                     key={index}
                                     intent={"primary"}
                                 />
+                            ))}
+                        </div>
+                    </MenuBlock>
+                    <MenuBlock>
+                        <MenuBlock.Header text="Developer" />
+                        <div className="space-y-2 px-6">
+                            {developerMenu.map((menu, index) => (
+                                <NavMenu {...menu} key={index} />
                             ))}
                         </div>
                     </MenuBlock>

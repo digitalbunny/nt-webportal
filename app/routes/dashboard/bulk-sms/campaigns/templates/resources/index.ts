@@ -1,9 +1,9 @@
 import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
+import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
 import type { QueryOptions } from "~/types";
-import { serializeQueryParams } from "r3-utils/utils";
 import { TimestampSchema } from "~/utils/zod-common";
 import { z } from "zod";
 
@@ -23,16 +23,13 @@ export type TypeTemplateResponse = z.infer<typeof TemplateResponseSchema>;
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    //const queryParams = parseSearchParams(request.url);
+    const queryParams = parseSearchParams(request.url);
 
-    const response = await apiRequest.get<TypeTemplateResponse>(
+    return await apiRequest.get<TypeTemplateResponse>(
         `/templates`,
-        TemplateResponseSchema
-        //queryParams
+        TemplateResponseSchema,
+        queryParams
     );
-
-    console.log(["=========templates"], response);
-    return response;
 };
 
 export type useGetTemplateOptions = QueryOptions & FetchOptionsWithoutResource;
@@ -48,7 +45,7 @@ export const useGetTemplates = (options?: useGetTemplateOptions) => {
 
     const { data: templates, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/campaigns/templates/resources?${params}`,
+        resource: `/dashboard/bulk-sms/campaigns/templates/resources?${params}`,
     });
     return { isLoading, templates };
 };

@@ -5,15 +5,15 @@ import { z } from "zod";
 export const UserSchema = z.object(
     {
         address: NoneEmptyStringSchema("address").optional(),
-        avatarUrl: z.string().optional(),
         balance: z.coerce.number(),
         createdAt: NoneEmptyStringSchema("createdAt"),
         email: NoneEmptyStringSchema("email"),
         firstName: NoneEmptyStringSchema("first name"),
         id: z.coerce.number(),
         lastName: NoneEmptyStringSchema("last name"),
-        phone: NoneEmptyStringSchema("phone"),
+        phone: NoneEmptyStringSchema("phoneNumber"),
         phoneVerifiedAt: z.string().optional(),
+        profileImage: z.string().optional(),
         roleId: z.coerce.number(),
         statusId: SystemStatusSchema,
         token: NoneEmptyStringSchema("token").optional(),

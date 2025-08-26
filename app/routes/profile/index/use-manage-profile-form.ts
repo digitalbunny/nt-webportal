@@ -10,13 +10,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const ProfileFormSchema = z.object({
     address: NoneEmptyStringSchema("address"),
-    avatarUrl: z.string().optional(),
     company_address: z.string().optional().optional(),
     company_name: NoneEmptyStringSchema("company name"),
     email: NoneEmptyStringSchema("email").email(),
     firstName: NoneEmptyStringSchema("first name").max(15),
     lastName: NoneEmptyStringSchema("last name").max(15),
     phone: NoneEmptyStringSchema("phone name"),
+    profileImage: z.string().optional(),
     tin: NoneEmptyStringSchema("tin").min(9),
     vrn: z.string().optional(),
 });
@@ -45,7 +45,7 @@ export function useManageProfileForm({ profile }: ManageProfileFormProps) {
     useEffect(() => {
         if (profile) {
             setValue("address", profile?.address ?? "");
-            setValue("avatarUrl", profile?.avatarUrl);
+            setValue("profileImage", profile?.profileImage);
             setValue("company_address", profile?.user_detail?.company_address);
             setValue("company_name", profile?.user_detail?.company_name ?? "");
             setValue("email", profile?.email);
@@ -113,11 +113,11 @@ export function useManageProfileForm({ profile }: ManageProfileFormProps) {
         },
         {
             control,
-            defaultValue: profile?.avatarUrl,
-            hasError: !!errors.avatarUrl?.message,
+            defaultValue: profile?.profileImage,
+            hasError: !!errors.profileImage?.message,
             inputType: "avatar-input",
             label: "Profile Picture",
-            name: "avatarUrl",
+            name: "profileImage",
             register,
         },
     ];

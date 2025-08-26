@@ -12,7 +12,9 @@ const DocumentListItem: FC<DocumentType> = (document) => {
 
     return (
         <TableRow rowId={document.id}>
-            <TableCell>{document.fileName}</TableCell>
+            <TableCell className={"max-w-[250px] truncate overflow-ellipsis"}>
+                {document.fileName}
+            </TableCell>
             <TableCell className="text-xs whitespace-nowrap text-neutral-500">
                 {document.createdOn}
             </TableCell>

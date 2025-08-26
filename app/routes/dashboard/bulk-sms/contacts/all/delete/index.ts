@@ -7,8 +7,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     const response = await apiRequest.post(`/contacts/bulk-delete`, {
-        onErrorRedirectUrl: "/dashboard/contacts/all",
-        onSuccessRedirectUrl: "/dashboard/contacts/all",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/contacts/all",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/all",
         successMessage: "Successfully deleted a contact",
     });
     return response;
@@ -32,7 +32,7 @@ export function useDeleteContact() {
                     contactIds: contactId,
                 },
                 {
-                    action: `/dashboard/contacts/all/delete`,
+                    action: `/dashboard/bulk-sms/contacts/all/delete`,
                     method: "DELETE",
                 }
             );

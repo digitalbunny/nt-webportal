@@ -9,6 +9,7 @@ import { FolderSearchIcon } from "~/components/icons";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
+import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import TemplateListItem from "~/routes/dashboard/bulk-sms/campaigns/templates/template-list-item";
 import TemplateLoader from "~/routes/dashboard/bulk-sms/campaigns/templates/loading-elements";
@@ -46,7 +47,7 @@ const Templates = () => {
                 title="All Templates"
                 description="Manage reusable message templates"
                 buttonText="Create Template"
-                buttonHref="/dashboard/campaigns/templates/new"
+                buttonHref="/dashboard/bulk-sms/campaigns/templates/new"
             />
 
             <Card className="space-y-4">
@@ -72,6 +73,10 @@ const Templates = () => {
                     </InsureData>
                 </Table>
                 <EmptyState />
+                <Pagination
+                    totalPages={templates?.pagination.totalPages ?? 1}
+                    currentPage={templates?.pagination.currentPage ?? 1}
+                />
             </Card>
         </div>
     );

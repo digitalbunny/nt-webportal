@@ -15,8 +15,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post("/contacts", {
-        onErrorRedirectUrl: "/dashboard/contacts/all",
-        onSuccessRedirectUrl: "/dashboard/contacts/all",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/contacts/all",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/all",
         successMessage: "Successfully created a contact",
     });
 };

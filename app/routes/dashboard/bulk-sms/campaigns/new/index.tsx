@@ -1,4 +1,9 @@
-import { type ActionFunctionArgs, Outlet, useRevalidator } from "react-router";
+import {
+    type ActionFunctionArgs,
+    Link,
+    Outlet,
+    useRevalidator,
+} from "react-router";
 import DataList, { type DataListItemProps } from "~/components/data-list";
 import { StickyNoteIcon } from "~/components/icons";
 
@@ -22,13 +27,11 @@ import { useGetBalance } from "~/routes/dashboard/bulk-sms/campaigns/resources/b
 import { useGetContactGroups } from "~/routes/dashboard/bulk-sms/contacts/groups/resources";
 import { useGetSenderIdList } from "~/routes/dashboard/bulk-sms/sender-ids/resources";
 
-import { StackedCoinsIcon } from "~/components/icons";
-
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post("/campaigns/create", {
-        onSuccessRedirectUrl: "/dashboard/campaigns/all",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/campaigns/all",
         successMessage: "Successfully created the campaign",
     });
 };
@@ -145,17 +148,14 @@ const ComposeCampaign = () => {
                                             <p className="text-sm text-green-800">
                                                 <strong>Note:</strong> PUNGUZO
                                                 is for testing purposes only. To
-                                                send actual messages, please{" "}
-                                                <LinkButton
-                                                    href="/dashboard/buy-messages"
-                                                    intent="ghost"
-                                                    rightIcon={
-                                                        <StackedCoinsIcon className="size-4" />
-                                                    }
-                                                    className="rounded-sm border-0 p-0 font-medium hover:bg-transparent hover:text-amber-600"
+                                                send actual messages, please
+                                                {"  "}
+                                                <Link
+                                                    to="/dashboard/buy-messages"
+                                                    className="rounded-sm border-0 p-0 font-medium underline hover:bg-transparent hover:text-amber-600"
                                                 >
-                                                    buy messages
-                                                </LinkButton>
+                                                    Buy messages
+                                                </Link>
                                             </p>
                                         </div>
                                     )}

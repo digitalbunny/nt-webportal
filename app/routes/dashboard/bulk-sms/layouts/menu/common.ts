@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 
 export const MenuVariants = cva(
-    "flex w-full items-center gap-4 px-4 py-2 text-xs xl:text-sm rounded-l-3xl font-medium transition-colors",
+    "flex w-full items-center gap-4 px-4 py-2 text-xs xl:text-sm rounded-3xl font-medium transition-colors",
     {
         compoundVariants: [
             // Primary intent variants

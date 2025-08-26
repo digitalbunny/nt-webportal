@@ -71,7 +71,7 @@ export const useGetPaymentList = (options?: UseGetPaymentOptions) => {
 
     const { data: payments, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/payments/resources?${params}`,
+        resource: `/dashboard/bulk-sms/payments/resources?${params}`,
     });
 
     return { isLoading, payments };

@@ -589,20 +589,20 @@ export const LinkNewIcon: FC<IconType> = ({ className, strokeWidth = 1.5 }) => {
             />
             <path
                 d="M8.14196 14.1166L7.54714 14.7357C6.35442 15.977 4.42064 15.977 3.22791 14.7357C2.03519 13.4944 2.03519 11.4818 3.22791 10.2405L5.92743 7.43099C7.12015 6.18967 9.05394 6.18967 10.2467 7.43098C10.4087 7.59961 10.5487 7.78247 10.6667 7.9757"
-                stroke="#002106"
+                stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
             />
             <path
                 d="M16.5002 12.3335H14.7678M12.3335 16.5002L12.3335 14.7678"
-                stroke="#002106"
+                stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
             <path
                 d="M1.50012 5.66667H3.23253M5.66679 1.5L5.66679 3.23241"
-                stroke="#002106"
+                stroke="currentColor"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -2205,3 +2205,38 @@ export function RefreshIcon(props: SVGProps<SVGSVGElement>) {
         </svg>
     );
 }
+
+export const UploadDocumentIcon: FC<IconType> = ({ className }) => {
+    return (
+        <svg
+            width="16"
+            height="20"
+            viewBox="0 0 16 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className={className}
+        >
+            <path
+                d="M8.41675 1.6665H8.64402C11.3617 1.6665 12.7205 1.6665 13.6642 2.33137C13.9346 2.52186 14.1746 2.74777 14.377 3.00224C15.0834 3.8904 15.0834 5.1693 15.0834 7.72711V9.84832C15.0834 12.3176 15.0834 13.5523 14.6926 14.5384C14.0644 16.1237 12.7358 17.3741 11.0514 17.9654C10.0037 18.3332 8.69191 18.3332 6.06826 18.3332C4.56904 18.3332 3.81943 18.3332 3.22073 18.123C2.25824 17.7851 1.49904 17.0706 1.14005 16.1647C0.916748 15.6012 0.916748 14.8957 0.916748 13.4847V9.99984"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M15.0833 10C15.0833 11.5341 13.8397 12.7778 12.3056 12.7778C11.7507 12.7778 11.0966 12.6806 10.5572 12.8251C10.0779 12.9535 9.70353 13.3279 9.5751 13.8072C9.43056 14.3466 9.52778 15.0007 9.52778 15.5556C9.52778 17.0897 8.28412 18.3333 6.75 18.3333"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+            <path
+                d="M1.75 3.74984C2.15961 3.32842 3.24981 1.6665 3.83333 1.6665M5.91667 3.74984C5.50706 3.32842 4.41686 1.6665 3.83333 1.6665M3.83333 1.6665L3.83333 8.33317"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    );
+};

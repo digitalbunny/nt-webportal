@@ -10,7 +10,7 @@ const Sidebar = () => {
         <aside
             className={cn(
                 "h-screen border-r border-gray-200 bg-white",
-                "flex flex-col justify-between overflow-y-scroll py-8 md:w-1/5 xl:w-72"
+                "flex flex-col justify-between overflow-y-scroll py-8 md:w-1/5 xl:w-60"
             )}
         >
             <div className="space-y-10">
@@ -28,7 +28,7 @@ const Sidebar = () => {
                 <section className="space-y-8">
                     <MenuBlock>
                         <MenuBlock.Header text="Account Settings" />
-                        <div className="space-y-2 pl-6">
+                        <div className="space-y-2 px-6">
                             {userMenu.map((menu, index) => (
                                 <NavMenu
                                     {...menu}

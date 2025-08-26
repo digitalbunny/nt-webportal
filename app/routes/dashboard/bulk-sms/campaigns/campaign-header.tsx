@@ -14,7 +14,7 @@ const CampaignHeader = (props: CampaignHeaderProps) => {
         title,
         description,
         buttonText = "Create Campaign",
-        buttonHref = "/dashboard/campaigns/new",
+        buttonHref = "/dashboard/bulk-sms/campaigns/new",
     } = props;
 
     return (

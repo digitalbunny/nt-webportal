@@ -68,7 +68,7 @@ export const useGetCampaigns = (options?: CampaignOptions) => {
 
     const { data: campaigns, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/campaigns/resources?${params}`,
+        resource: `/dashboard/bulk-sms/campaigns/resources?${params}`,
     });
     return { campaigns, isLoading };
 };

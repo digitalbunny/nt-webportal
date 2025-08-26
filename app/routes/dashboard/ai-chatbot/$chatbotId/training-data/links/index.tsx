@@ -59,7 +59,7 @@ const Links = () => {
                     <div className={"flex gap-2"}>
                         <LinkButton
                             leftIcon={<LinkNewIcon className={"size-4"} />}
-                            intent={"secondary"}
+                            intent={"primary"}
                             className={"flex flex-row items-center gap-2"}
                             href={"new"}
                         >

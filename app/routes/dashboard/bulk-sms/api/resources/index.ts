@@ -46,7 +46,7 @@ export const useGetApiKeys = (options?: useGetApiTokenOptions) => {
         typeof loader
     >({
         ...fetchOptions,
-        resource: `/dashboard/api/resources?${params}`,
+        resource: `/dashboard/bulk-sms/api/resources?${params}`,
     });
     return { apiTokenList, isLoadingApiTokens };
 };

@@ -9,11 +9,11 @@ import DocumentLoading from "~/routes/dashboard/ai-chatbot/$chatbotId/training-d
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import LinkButton from "~/components/buttons/link-button";
-import { LinkNewIcon } from "~/components/icons";
 import { Outlet } from "react-router";
 import Pagination from "~/components/pagination";
 import React from "react";
 import SearchBox from "~/components/search-box";
+import { UploadDocumentIcon } from "~/components/icons";
 import { useEmptyState } from "~/hooks/useEmptyState";
 
 const columnHeaders: ColumnHeader[] = [
@@ -58,8 +58,12 @@ const Documents = () => {
                     </div>
                     <div className={"flex gap-2"}>
                         <LinkButton
-                            leftIcon={<LinkNewIcon className={"size-4"} />}
-                            intent={"secondary"}
+                            leftIcon={
+                                <UploadDocumentIcon
+                                    className={"size-4 text-white"}
+                                />
+                            }
+                            intent={"primary"}
                             className={"flex flex-row items-center gap-2"}
                             href={"new"}
                         >

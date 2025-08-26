@@ -85,7 +85,7 @@ export const useGetSmsHistory = (options?: useGetSmsHistoryOptions) => {
 
     const { data: smsHistory, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/history/resources?${params}`,
+        resource: `/dashboard/bulk-sms/history/resources?${params}`,
     });
     return { isLoading, smsHistory };
 };

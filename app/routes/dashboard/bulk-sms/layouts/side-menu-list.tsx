@@ -1,6 +1,5 @@
 import {
     ChartBarIcon,
-    CodeFolderIcon,
     ContactIcon,
     HeadsetIcon,
     HomeIcon,
@@ -61,12 +60,12 @@ export const developerMenu: Menu[] = [
         name: "API Keys",
         pattern: new RegExp("^/dashboard/bulk-sms/api*"),
     },
-    {
-        icon: <CodeFolderIcon className="size-4" />,
-        link: "/dashboard/bulk-sms/documentation",
-        name: "API Documentation",
-        pattern: new RegExp("^/dashboard/bulk-sms/settings/documentation*"),
-    },
+    // {
+    //     icon: <CodeFolderIcon className="size-4" />,
+    //     link: "/dashboard/bulk-sms/documentation",
+    //     name: "API Documentation",
+    //     pattern: new RegExp("^/dashboard/bulk-sms/settings/documentation*"),
+    // },
 ];
 
 export const helpMenu: Menu[] = [

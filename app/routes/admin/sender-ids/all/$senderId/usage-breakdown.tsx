@@ -32,8 +32,6 @@ const UsageBreakDown = () => {
         shouldShow: senderIdUsage?.data.length == 0 && !isLoading,
     });
 
-    console.log("senderIdUsage", senderIdUsage?.data);
-
     return (
         <div className="space-y-5">
             <h4 className="font-medium">Usage Breakdown</h4>

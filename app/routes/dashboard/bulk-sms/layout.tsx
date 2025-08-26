@@ -1,7 +1,6 @@
 import { type LoaderFunctionArgs, Outlet, useLoaderData } from "react-router";
 import { AlertContainer } from "~/providers/alerts";
 import { auth } from "~/utils/singletons";
-import ChatBubbleCard from "~/components/cards/chat-bubble-card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import Navbar from "~/routes/dashboard/bulk-sms/layouts/navbar";
 import Sidebar from "~/routes/dashboard/bulk-sms/layouts/sidebar";
@@ -27,7 +26,6 @@ const DashboardLayout = () => {
                         <Outlet />
                     </section>
                 </section>
-                <ChatBubbleCard className="absolute right-10 bottom-10 z-20" />
             </section>
         </>
     );

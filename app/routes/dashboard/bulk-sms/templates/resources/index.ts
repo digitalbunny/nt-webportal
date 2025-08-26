@@ -44,6 +44,6 @@ export const useGetTemplates = (options?: TemplateOptions) => {
 
     return useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/templates/resources?${params}`,
+        resource: `/dashboard/bulk-sms/templates/resources?${params}`,
     });
 };

@@ -37,7 +37,7 @@ const Navbar = ({ user }: Props) => {
 
             <div className="flex items-center gap-4">
                 <LinkButton
-                    href="/dashboard/home/buy-messages"
+                    href="/dashboard/bulk-sms/buy-messages"
                     intent={"ghost"}
                     leftIcon={<StackedCoinsIcon className="size-4" />}
                 >
@@ -55,7 +55,7 @@ const Navbar = ({ user }: Props) => {
                     trigger={
                         <Avatar
                             name={`${user.firstName} ${user.lastName}`}
-                            url={`${user.avatarUrl}`}
+                            url={`${user.profileImage}`}
                             size={32}
                             className="rounded-full"
                         />

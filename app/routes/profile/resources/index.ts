@@ -30,8 +30,9 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.get<TypeProfileResponse>(
-        `/profile`,
-        ProfileResponseSchema
+        `/users/me`,
+        //ProfileResponseSchema
+        z.any()
     );
 };
 

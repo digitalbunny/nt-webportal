@@ -39,7 +39,7 @@ const CampaignListItem = ({ campaign }: CampaignListItemProps) => {
             </TableCell>
             <TableCell>
                 <LinkButton
-                    href={`/dashboard/campaigns/all/${campaign.id}`}
+                    href={`/dashboard/bulk-sms/campaigns/all/${campaign.id}`}
                     intent="ghost"
                     className="bg-secondary-700/10 hover:bg-secondary-700/20 gap-1.5 border-none px-3 py-2"
                     rightIcon={<ArrowUpRightIcon className="size-4" />}

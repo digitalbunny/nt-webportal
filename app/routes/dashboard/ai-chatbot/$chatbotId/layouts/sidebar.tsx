@@ -18,7 +18,7 @@ const Sidebar = () => {
     };
 
     return (
-        <aside className="flex h-screen flex-col justify-between overflow-y-scroll md:w-1/5 xl:w-64">
+        <aside className="flex h-screen flex-col justify-between overflow-y-scroll md:w-1/5 xl:w-60">
             <div className="">
                 <section className={"flex items-center gap-2 px-6 py-5"}>
                     <IconButton
@@ -29,7 +29,7 @@ const Sidebar = () => {
                 </section>
                 <section className="space-y-8">
                     <MenuBlock>
-                        <div className="space-y-2 pl-6">
+                        <div className="space-y-2 px-6">
                             {aiMenu(chatbotId!).map((menu, index) => (
                                 <NavMenu
                                     {...menu}
@@ -41,7 +41,7 @@ const Sidebar = () => {
                     </MenuBlock>
                     <MenuBlock>
                         <MenuBlock.Header text="Settings" />
-                        <div className="space-y-2 pl-6">
+                        <div className="space-y-2 px-6">
                             {settingsMenu(chatbotId!).map((menu, index) => (
                                 <NavMenu {...menu} key={index} />
                             ))}

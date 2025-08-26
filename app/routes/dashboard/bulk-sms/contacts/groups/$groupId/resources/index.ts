@@ -32,7 +32,7 @@ export const useGetGroupDetail = (options?: GroupDetailOptions) => {
 
     const { data: group, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/contacts/groups/${groupId}/resources`,
+        resource: `/dashboard/bulk-sms/contacts/groups/${groupId}/resources`,
     });
 
     return { group, isLoading };

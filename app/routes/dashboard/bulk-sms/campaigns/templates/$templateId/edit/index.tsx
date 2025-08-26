@@ -7,7 +7,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.patch(`/templates/${templateId}`, {
-        onSuccessRedirectUrl: "/dashboard/campaigns/templates",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/campaigns/templates",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/campaigns/templates",
         successMessage: "Successfully updated template",
     });
 };

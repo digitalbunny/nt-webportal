@@ -22,7 +22,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post("/templates", {
-        onSuccessRedirectUrl: "/dashboard/campaigns/new/templates",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/campaigns/new/templates",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/campaigns/new/templates",
         successMessage: "Successfully created a message template",
     });
 };
@@ -114,7 +115,9 @@ const Templates = () => {
                             <BasicButton
                                 intent="secondary"
                                 onClick={() =>
-                                    navigate("/dashboard/campaigns/templates")
+                                    navigate(
+                                        "/dashboard/bulk-sms/campaigns/templates"
+                                    )
                                 }
                                 className="w-full max-w-xs"
                             >

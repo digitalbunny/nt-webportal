@@ -6,7 +6,7 @@ const tabs: TabProps[] = [
     {
         name: "All",
         pattern: RegExp("^/dashboard/bulk-sms/campaigns/all*"),
-        url: "/dashboard/campaigns/all",
+        url: "/dashboard/bulk-sms/campaigns/all",
     },
     // Hidden until supported by the API
     // {
@@ -27,7 +27,7 @@ const tabs: TabProps[] = [
     {
         name: "Templates",
         pattern: RegExp("^/dashboard/bulk-sms/campaigns/templates*"),
-        url: "/dashboard/campaigns/templates",
+        url: "/dashboard/bulk-sms/campaigns/templates",
     },
 ];
 

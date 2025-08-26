@@ -1,10 +1,9 @@
+import { Link, useLocation } from "react-router";
 import {
-    ActiveMenuVariants,
     type Menu,
     type MenuLink,
     MenuVariants,
 } from "~/routes/dashboard/bulk-sms/layouts/menu/common";
-import { Link, useLocation } from "react-router";
 import { type ReactNode, useState } from "react";
 import { cn } from "~/utils/cn";
 import { Collapsible } from "radix-ui";
@@ -58,12 +57,6 @@ const BlockLink = ({ link, disabled = false, className }: BlockLinkProps) => {
             >
                 {link.icon}
                 <span>{link.name}</span>
-
-                {isActive && (
-                    <div className="absolute inset-y-0 right-0 z-10 px-2 py-1.5">
-                        <div className={ActiveMenuVariants({ intent })} />
-                    </div>
-                )}
             </div>
         </WrapperComponent>
     );

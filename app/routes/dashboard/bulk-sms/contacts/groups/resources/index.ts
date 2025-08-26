@@ -58,7 +58,7 @@ export const useGetContactGroups = (options?: useGetContactGroupOptions) => {
 
     const { data: groups, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/contacts/groups/resources?${params}`,
+        resource: `/dashboard/bulk-sms/contacts/groups/resources?${params}`,
     });
 
     return { groups, isLoading };

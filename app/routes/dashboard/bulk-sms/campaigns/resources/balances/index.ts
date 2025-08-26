@@ -57,7 +57,7 @@ export const useGetBalance = (options?: BalanceOptions) => {
 
     const { data: balance, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/campaigns/resources/balances?${params}`,
+        resource: `/dashboard/bulk-sms/campaigns/resources/balances?${params}`,
     });
 
     return { balance, isLoading };

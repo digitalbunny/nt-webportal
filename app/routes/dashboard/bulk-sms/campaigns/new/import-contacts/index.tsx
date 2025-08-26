@@ -7,7 +7,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     return await apiRequest.post("/contacts/upload-file", {
         isFormData: true,
-        onSuccessRedirectUrl: "/dashboard/campaigns/new",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/campaigns/new",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/campaigns/new",
         successMessage: "Successfully uploaded a contact",
     });
 };

@@ -58,7 +58,7 @@ export const useGetSenderIdList = (options?: useGetSenderIdOptions) => {
 
     const { data: senderIds, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/sender-ids/resources?${params}`,
+        resource: `/dashboard/bulk-sms/sender-ids/resources?${params}`,
     });
 
     return { isLoading, senderIds };

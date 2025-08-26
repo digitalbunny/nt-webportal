@@ -12,12 +12,12 @@ const ContactActionMenus = () => {
         {
             icon: <UserIcon />,
             name: "Add Manually",
-            onClick: () => navigate("/dashboard/contacts/all/new"),
+            onClick: () => navigate("/dashboard/bulk-sms/contacts/all/new"),
         },
         {
             icon: <UploadIcon />,
             name: "Import Contacts",
-            onClick: () => navigate("/dashboard/contacts/all/import"),
+            onClick: () => navigate("/dashboard/bulk-sms/contacts/all/import"),
         },
     ];
 

@@ -13,8 +13,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.remove(`/templates/${templateId}`, {
-        onErrorRedirectUrl: "/dashboard/campaigns/templates",
-        onSuccessRedirectUrl: "/dashboard/campaigns/templates",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/campaigns/templates",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/campaigns/templates",
         successMessage: "Successfully deleted the template",
     });
 };
@@ -34,7 +34,7 @@ export function useDeleteTemplate() {
 
         if (confirmed) {
             submit(null, {
-                action: `/dashboard/campaigns/templates/${template}/delete`,
+                action: `/dashboard/bulk-sms/campaigns/templates/${template}/delete`,
                 method: "DELETE",
             });
         }
