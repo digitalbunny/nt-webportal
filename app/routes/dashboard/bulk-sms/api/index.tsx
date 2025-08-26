@@ -12,7 +12,7 @@ import InsureData from "~/components/insure-data";
 import LinkButton from "~/components/buttons/link-button";
 import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
-//import Pagination from "~/components/pagination";
+import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { useEmptyState } from "~/hooks/useEmptyState";
 
@@ -77,7 +77,10 @@ const ApiKeys = () => {
 
                     <EmptyState />
 
-                    {/*<Pagination totalCount={totalRecords} pageSize={10} />*/}
+                    <Pagination
+                        totalPages={apiTokenList?.pagination.totalPages ?? 1}
+                        currentPage={apiTokenList?.pagination.currentPage ?? 1}
+                    />
                 </Card>
             </div>
         </>

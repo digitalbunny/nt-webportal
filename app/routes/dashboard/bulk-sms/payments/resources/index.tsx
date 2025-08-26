@@ -1,10 +1,10 @@
 import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
+import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { PaymentStatusSchema, TimestampSchema } from "~/utils/zod-common";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
 import type { QueryOptions } from "~/types";
-import { serializeQueryParams } from "r3-utils/utils";
 import { z } from "zod";
 
 export const PaymentSchema = TimestampSchema.extend({
@@ -41,12 +41,13 @@ export type PaymentOptions = QueryOptions & {
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    //const queryParams = parseSearchParams<PaymentOptions>(request.url);
+    const queryParams = parseSearchParams<PaymentOptions>(request.url);
     //const { startDate, endDate, ...otherParams } = queryParams;
 
     return await apiRequest.get<TypePaymentResponse>(
         `/payments`,
-        PaymentResponseSchema
+        PaymentResponseSchema,
+        queryParams
         // {
         //     ...otherParams,
         //     "end-date": startDate,

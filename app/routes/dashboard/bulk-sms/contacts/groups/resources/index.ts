@@ -1,9 +1,9 @@
 import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
+import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
 import type { QueryOptions } from "~/types";
-import { serializeQueryParams } from "r3-utils/utils";
 import { TimestampSchema } from "~/utils/zod-common";
 import { z } from "zod";
 
@@ -34,12 +34,12 @@ export type TypeContactGroupList = z.infer<typeof ContactGroupListSchema>;
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    //const queryParams = parseSearchParams(request.url);
+    const queryParams = parseSearchParams(request.url);
 
     return await apiRequest.get<TypeContactGroupList>(
         "/groups",
-        ContactGroupListSchema
-        //queryParams
+        ContactGroupListSchema,
+        queryParams
     );
 };
 

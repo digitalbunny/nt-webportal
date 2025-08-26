@@ -14,6 +14,7 @@ import Hide from "~/components/hide";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
+import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { useDeleteContact } from "~/routes/dashboard/bulk-sms/contacts/all/delete";
 import { useEmptyState } from "~/hooks/useEmptyState";
@@ -36,8 +37,6 @@ const Contacts = () => {
     const [selectedRows, setSelectedRows] = useState<TypeContact[]>([]);
 
     const { contacts, isLoading } = useGetContacts({ ...searchParams });
-
-    //const totalRecords = contacts?.pagination.total ?? 0;
 
     const EmptyState = useEmptyState({
         illustration: FolderSearchIcon,
@@ -106,7 +105,10 @@ const Contacts = () => {
                 </Table>
                 <EmptyState />
 
-                {/*<Pagination totalCount={totalRecords} pageSize={10} />*/}
+                <Pagination
+                    totalPages={contacts?.pagination.totalPages ?? 1}
+                    currentPage={contacts?.pagination.currentPage ?? 1}
+                />
             </Card>
         </div>
     );

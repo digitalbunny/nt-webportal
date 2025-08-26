@@ -10,6 +10,7 @@ import InsureData from "~/components/insure-data";
 import LinkButton from "~/components/buttons/link-button";
 import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
+import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import SenderIdListItem from "~/routes/dashboard/bulk-sms/sender-ids/sender-id-list-item";
 import SenderIdLoader from "~/routes/dashboard/bulk-sms/sender-ids/loading-elements";
@@ -79,6 +80,10 @@ const SenderIds = () => {
                     </InsureData>
                 </Table>
                 <EmptyState />
+                <Pagination
+                    totalPages={senderIds?.pagination.totalPages ?? 1}
+                    currentPage={senderIds?.pagination.currentPage ?? 1}
+                />
             </Card>
         </div>
     );

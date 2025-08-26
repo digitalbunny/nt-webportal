@@ -6,13 +6,14 @@ import Card from "~/components/card";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
-//import Pagination from "~/components/pagination";
+import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
-import { useGetCampaigns } from "~/routes/dashboard/bulk-sms/campaigns/resources";
-
 import type { TypeCampaign } from "~/routes/dashboard/bulk-sms/campaigns/resources";
 import { useEmptyState } from "~/hooks/useEmptyState";
+import { useGetCampaigns } from "~/routes/dashboard/bulk-sms/campaigns/resources";
 import { useSearchParamsState } from "r3-utils/hooks";
+//import StatisticsCard from "~/components/cards/statistics-card";
+//import { MessageDoneIcon, MessageIcon, RocketIcon, StackedCoinsIcon } from "~/components/icons";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "id", label: "Campaign Name" },
@@ -31,8 +32,6 @@ const AllCampaings = () => {
         ...searchParams,
     });
 
-    // const totalRecords = campaigns?.pagination.total ?? 0;
-
     const EmptyState = useEmptyState({
         illustration: "",
         noDataText: `There are no messages at the moment.
@@ -44,25 +43,25 @@ const AllCampaings = () => {
     // This data will be enabled once implementation is complete
     // const summary = [
     //     {
+    //         icon: <StackedCoinsIcon className="size-5" />,
     //         name: "Total Compains Sent",
     //         value: "112",
-    //         icon: <StackedCoinsIcon className="size-5" />,
     //     },
     //     {
+    //         icon: <MessageIcon className="size-5" />,
     //         name: "Total Message Sent",
     //         value: "2,310",
-    //         icon: <MessageIcon className="size-5" />,
     //     },
     //     {
+    //         icon: <MessageDoneIcon className="size-5" />,
     //         name: "Average Delivery Rate",
     //         value: "85%",
-    //         icon: <MessageDoneIcon className="size-5" />,
     //     },
     //     {
-    //         name: "Average Delivery Time",
-    //         value: "1.34",
-    //         unit: "ms",
     //         icon: <RocketIcon className="size-5" />,
+    //         name: "Average Delivery Time",
+    //         unit: "ms",
+    //         value: "1.34",
     //     },
     // ];
 
@@ -75,18 +74,18 @@ const AllCampaings = () => {
                 description="Manage all campaigns and view report"
             />
 
-            {/* <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-                {summary.map((item) => (
-                    <div className="text-gray-500" key={item.name}>
-                        <StatisticsCard
-                            title={item.name}
-                            value={item.value}
-                            unit={item.unit}
-                            icon={item.icon}
-                        />
-                    </div>
-                ))}
-            </div> */}
+            {/*<div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">*/}
+            {/*    {summary.map((item) => (*/}
+            {/*        <div className="text-gray-500" key={item.name}>*/}
+            {/*            <StatisticsCard*/}
+            {/*                title={item.name}*/}
+            {/*                value={item.value}*/}
+            {/*                unit={item.unit}*/}
+            {/*                icon={item.icon}*/}
+            {/*            />*/}
+            {/*        </div>*/}
+            {/*    ))}*/}
+            {/*</div>*/}
 
             <Card className="space-y-4">
                 <div className="flex flex-wrap justify-between gap-4 px-5">
@@ -109,7 +108,10 @@ const AllCampaings = () => {
                 </Table>
                 <EmptyState />
 
-                {/*<Pagination totalCount={totalRecords} pageSize={10} />*/}
+                <Pagination
+                    totalPages={campaigns?.pagination.totalPages ?? 1}
+                    currentPage={campaigns?.pagination.currentPage ?? 1}
+                />
             </Card>
         </div>
     );

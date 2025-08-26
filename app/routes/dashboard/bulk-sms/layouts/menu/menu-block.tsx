@@ -44,7 +44,9 @@ const BlockLink = ({ link, disabled = false, className }: BlockLinkProps) => {
     return (
         <WrapperComponent
             {...WrapperProps}
-            className={cn("relative flex w-full items-center space-x-4")}
+            className={cn(
+                "hover:bg-secondary-100 relative flex w-full items-center space-x-4 hover:rounded-full"
+            )}
         >
             <div
                 className={cn(

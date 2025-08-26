@@ -12,6 +12,7 @@ import GroupLoader from "~/routes/dashboard/bulk-sms/contacts/groups/loading-ele
 import InsureData from "~/components/insure-data";
 import { Outlet } from "react-router";
 import PageHeader from "~/components/page-header";
+import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useSearchParamsState } from "r3-utils/hooks";
@@ -75,7 +76,10 @@ const ContactGroups = () => {
 
                 <EmptyState />
 
-                {/*<Pagination totalCount={totalRecords} pageSize={5} />*/}
+                <Pagination
+                    totalPages={groups?.pagination.totalPages ?? 1}
+                    currentPage={groups?.pagination.currentPage ?? 1}
+                />
             </Card>
         </div>
     );

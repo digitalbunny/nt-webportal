@@ -1,9 +1,9 @@
 import { ApiListSchema, NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
+import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import type { LoaderFunctionArgs } from "react-router";
 import type { QueryOptions } from "~/types";
-import { serializeQueryParams } from "r3-utils/utils";
 import { z } from "zod";
 
 export const ApiTokenSchema = z.object({
@@ -23,10 +23,12 @@ export type ApiTokenListType = z.infer<typeof ApiTokenListSchema>;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
+    const queryParams = parseSearchParams(request.url);
 
     return await apiRequest.get<ApiTokenListType>(
         `/api/api-key`,
-        ApiTokenListSchema
+        ApiTokenListSchema,
+        queryParams
     );
 };
 

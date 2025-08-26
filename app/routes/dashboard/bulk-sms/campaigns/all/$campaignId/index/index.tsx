@@ -72,7 +72,7 @@ const CampaignDetails = () => {
             value: `${statistics?.totalMessages}`,
         },
         {
-            label: "Message Delievered",
+            label: "Message Delivered",
             value: `${statistics?.deliveredMessages}`,
         },
         {

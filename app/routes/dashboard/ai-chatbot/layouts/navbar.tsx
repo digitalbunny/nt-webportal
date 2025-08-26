@@ -51,7 +51,7 @@ const Navbar = ({ user }: Props) => {
                     trigger={
                         <Avatar
                             name={`${user.firstName} ${user.lastName}`}
-                            url={`${user.profileImage}`}
+                            url={user.profileImage}
                             size={32}
                             className="rounded-full"
                         />
