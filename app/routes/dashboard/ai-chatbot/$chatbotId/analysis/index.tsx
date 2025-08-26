@@ -4,7 +4,6 @@ import VisitorLocationsMap from "~/components/world-map";
 import StatisticsCard from "~/components/cards/statistics-card";
 
 import { BarChart, LineChart } from "~/components/charts";
-import BasicButton from "~/components/buttons/basic-button";
 
 import {
     AiChatIcon,
@@ -12,6 +11,7 @@ import {
     MessageIcon2,
     UserCheckIcon,
 } from "~/components/icons";
+import LinkButton from "~/components/buttons/link-button";
 
 const Analysis = () => {
     const visitorData = [
@@ -66,12 +66,13 @@ const Analysis = () => {
             <header className="sticky top-0 z-10 border-b border-gray-300 bg-white px-6 py-4">
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-semibold">Dashboard</h1>
-                    <BasicButton
+                    <LinkButton
                         className="flex items-center gap-2 rounded-full border-none bg-green-500 px-6 py-2 text-sm font-medium text-white hover:bg-green-600"
                         intent="secondary"
+                        href=""
                     >
                         Test Chatbot
-                    </BasicButton>
+                    </LinkButton>
                 </div>
             </header>
 
