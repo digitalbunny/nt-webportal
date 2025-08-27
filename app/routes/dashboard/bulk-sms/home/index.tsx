@@ -51,7 +51,7 @@ const DashboardHome = () => {
                         </p>
                     </div>
                     <LinkButton
-                        href="/dashboard/campaigns/new"
+                        href="/dashboard/bulk-sms/campaigns/new"
                         intent="primary"
                         leftIcon={<MegaphoneIcon className="size-4" />}
                     >

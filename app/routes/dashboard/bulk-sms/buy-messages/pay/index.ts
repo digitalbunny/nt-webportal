@@ -19,7 +19,7 @@ export function usePaymentRequest() {
 
     async function pay(payload: PaymentPayload) {
         submit(payload, {
-            action: "/dashboard/buy-messages/pay",
+            action: "/dashboard/bulk-sms/buy-messages/pay",
             method: "POST",
         });
     }

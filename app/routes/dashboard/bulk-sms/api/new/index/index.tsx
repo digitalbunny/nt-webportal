@@ -19,7 +19,8 @@ import SaveApiKey from "~/routes/dashboard/bulk-sms/api/new/index/save-api-key";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
     const response = await apiRequest.post(`/api/api-key`, {
-        onErrorRedirectUrl: `/dashboard/api/new`,
+        onErrorRedirectUrl: `/dashboard/bulk-sms/api/new`,
+        onSuccessRedirectUrl: `/dashboard/bulk-sms/api`,
         successMessage: "Successfully Created API Key",
     });
 

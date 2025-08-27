@@ -7,8 +7,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     const response = await apiRequest.post(`/groups/group-delete`, {
-        onErrorRedirectUrl: "/dashboard/contacts/groups",
-        onSuccessRedirectUrl: "/dashboard/contacts/groups",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/contacts/groups",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/groups",
         successMessage: "Successfully deleted a group!",
     });
     return response;
@@ -32,7 +32,7 @@ export function useDeleteGroup() {
                     groupIds: groupId,
                 },
                 {
-                    action: `/dashboard/contacts/groups/delete`,
+                    action: `/dashboard/bulk-sms/contacts/groups/delete`,
                     method: "DELETE",
                 }
             );

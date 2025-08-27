@@ -6,8 +6,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post(`/smses/file/disapprove`, {
-        onErrorRedirectUrl: "/dashboard/home",
-        onSuccessRedirectUrl: "/dashboard/home",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/home",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/home",
         successMessage: "Successfully cancel quick send",
     });
 };
@@ -21,7 +21,7 @@ export function useDisapproveQuickSend() {
                 smsesIds: messageIds,
             },
             {
-                action: `/dashboard/home/quick-send/disapprove`,
+                action: `/dashboard/bulk-sms/home/quick-send/disapprove`,
                 method: "POST",
             }
         );

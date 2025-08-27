@@ -13,8 +13,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.remove(`/api/api-key/${apiKey}`, {
-        onErrorRedirectUrl: "/dashboard/api",
-        onSuccessRedirectUrl: "/dashboard/api",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/api",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/api",
         successMessage: "Successfully deleted the API Key",
     });
 };
@@ -25,7 +25,7 @@ export function useDeleteAPIKey() {
     const { headingLocation, isBusy } = useNavigationState();
     const { apiKey } = useParams();
 
-    const currentLocation = `/dashboard/api/${apiKey}/delete`;
+    const currentLocation = `/dashboard/bulk-sms/api/${apiKey}/delete`;
     const isDeleting = currentLocation === headingLocation && isBusy;
 
     async function handleDelete(apiKey: string) {
@@ -39,7 +39,7 @@ export function useDeleteAPIKey() {
 
         if (confirmed) {
             submit(null, {
-                action: `/dashboard/api/${apiKey}/delete`,
+                action: `/dashboard/bulk-sms/api/${apiKey}/delete`,
                 method: "DELETE",
             });
         }

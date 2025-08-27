@@ -51,7 +51,7 @@ const AIChatbots = () => {
                 <PageHeader title={"AI ChatBot Assistants"} description={""} />
                 <div
                     className={
-                        "no-scrollbar grid max-h-[85vh] grid-cols-4 gap-4 overflow-y-scroll py-8 2xl:grid-cols-5"
+                        "no-scrollbar grid max-h-[90vh] grid-cols-4 gap-4 overflow-y-scroll py-8 2xl:grid-cols-5"
                     }
                 >
                     {!isLoadingChatbots &&

@@ -20,8 +20,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     return await apiRequest.post("/contacts/import", {
         isFormData: true,
-        onErrorRedirectUrl: "/dashboard/contacts/import",
-        onSuccessRedirectUrl: "/dashboard/contacts/all",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/contacts/import",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/all",
         successMessage: "Successfully uploaded a contact",
     });
 };

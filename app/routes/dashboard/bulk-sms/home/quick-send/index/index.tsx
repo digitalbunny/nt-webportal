@@ -52,14 +52,14 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     if (isFormData)
         return await apiRequest.post("/sms/file-upload", {
             isFormData: true,
-            onErrorRedirectUrl: "/dashboard/home/quick-send",
-            onSuccessRedirectUrl: "/dashboard/home/quick-send",
+            onErrorRedirectUrl: "/dashboard/bulk-sms/home/quick-send",
+            onSuccessRedirectUrl: "/dashboard/bulk-sms/home/quick-send",
         });
 
     return await apiRequest.post("/sms/messages", {
         isFormData: false,
-        onErrorRedirectUrl: "/dashboard/home?tab=single",
-        onSuccessRedirectUrl: "/dashboard/home",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/home?tab=single",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/home",
         successMessage: "Successfully sent message!",
     });
 };
