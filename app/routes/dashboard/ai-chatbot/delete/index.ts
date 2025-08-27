@@ -1,10 +1,10 @@
+import { type ActionFunctionArgs, useResolvedPath } from "react-router";
 import {
     ApiRequest,
     HttpClientType,
 } from "~/utils/api-request/api-request.server";
-import type { ActionFunctionArgs } from "react-router";
+import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { useAlerts } from "~/providers/alerts";
-import { useSubmitData } from "r3-utils/hooks";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const clonedRequest = request.clone();
@@ -22,6 +22,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 export function useDeleteChatbot() {
     const { confirm } = useAlerts();
     const submit = useSubmitData();
+    const { pathname } = useResolvedPath("");
+    const { isBusy, headingLocation } = useNavigationState();
+
+    const isDeletingChatbot = isBusy && headingLocation === pathname;
 
     async function handleDelete(chatbotId: string) {
         const confirmed = await confirm({
@@ -46,5 +50,5 @@ export function useDeleteChatbot() {
         }
     }
 
-    return { handleDelete };
+    return { handleDelete, isDeletingChatbot };
 }

@@ -7,7 +7,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.patch(`/groups/${groupId}`, {
-        onSuccessRedirectUrl: "/dashboard/contacts/groups",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/groups",
         successMessage: "Successfully edited a contact group",
     });
 };

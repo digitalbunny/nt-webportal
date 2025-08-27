@@ -8,8 +8,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post(`/groups/${groupId}/remove-contacts`, {
-        onErrorRedirectUrl: `/dashboard/contacts/groups/${groupId}`,
-        onSuccessRedirectUrl: `/dashboard/contacts/groups/${groupId}`,
+        onErrorRedirectUrl: `/dashboard/bulk-sms/contacts/groups/${groupId}`,
+        onSuccessRedirectUrl: `/dashboard/bulk-sms/contacts/groups/${groupId}`,
         successMessage: "Successfully removed contact from group!",
     });
 };
@@ -31,7 +31,7 @@ export function useRemoveContact() {
             submit(
                 { contactIds },
                 {
-                    action: `/dashboard/contacts/groups/${groupId}/remove-contacts`,
+                    action: `/dashboard/bulk-sms/contacts/groups/${groupId}/remove-contacts`,
                     method: "POST",
                 }
             );

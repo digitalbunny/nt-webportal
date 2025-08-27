@@ -6,8 +6,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.patch(`/smses/file/approve`, {
-        onErrorRedirectUrl: "/dashboard/home",
-        onSuccessRedirectUrl: "/dashboard/home",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/home",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/home",
         successMessage: "Successfully approved successfully",
     });
 };
@@ -22,7 +22,7 @@ export function useApproveQuickSend() {
                 smsesIds: messageIds,
             },
             {
-                action: `/dashboard/home/quick-send/approve`,
+                action: `/dashboard/bulk-sms/home/quick-send/approve`,
                 method: "PATCH",
             }
         );

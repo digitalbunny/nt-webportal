@@ -15,8 +15,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post("/groups", {
-        onErrorRedirectUrl: "/dashboard/contacts/groups/new",
-        onSuccessRedirectUrl: "/dashboard/contacts/groups",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/contacts/groups/new",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/groups",
         successMessage: "Successfully created a contact group",
     });
 };

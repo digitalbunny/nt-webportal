@@ -6,11 +6,9 @@ import type { FC } from "react";
 import IconButton from "~/components/buttons/icon-button";
 import { Link } from "react-router";
 import { useDeleteChatbot } from "~/routes/dashboard/ai-chatbot/delete";
-import { useNavigationState } from "r3-utils/hooks";
 
 const CardListItem: FC<ChatbotType> = (chatbot) => {
-    const { handleDelete } = useDeleteChatbot();
-    const { isBusy } = useNavigationState();
+    const { handleDelete, isDeletingChatbot } = useDeleteChatbot();
 
     return (
         <div className={"group relative"}>
@@ -19,7 +17,7 @@ const CardListItem: FC<ChatbotType> = (chatbot) => {
             >
                 <IconButton
                     icon={
-                        isBusy ? (
+                        isDeletingChatbot ? (
                             <RingSpinnerIcon />
                         ) : (
                             <TrashIcon className={"text-red-500"} />

@@ -5,12 +5,12 @@ const tabs: TabProps[] = [
     {
         name: "All Contacts",
         pattern: RegExp("^/dashboard/contacts/all*"),
-        url: "/dashboard/contacts/all",
+        url: "/dashboard/bulk-sms/contacts/all",
     },
     {
         name: "Contact Groups",
-        pattern: RegExp("^/dashboard/contacts/groups*"),
-        url: "/dashboard/contacts/groups",
+        pattern: RegExp("^/dashboard/bulk-sms/contacts/groups*"),
+        url: "/dashboard/bulk-sms/contacts/groups",
     },
 ];
 

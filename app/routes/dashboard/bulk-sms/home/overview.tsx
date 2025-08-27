@@ -68,7 +68,7 @@ const Home = () => {
 
                     <div>
                         <LinkButton
-                            href="/dashboard/sender-ids/"
+                            href="/dashboard/bulk-sms/sender-ids/"
                             intent="ghost"
                             rightIcon={<ChevronRightIcon className="size-4" />}
                         >

@@ -51,7 +51,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         successMessage: "Successfully started training",
     });
 
-    console.log(response);
     if (response.knowledge_id && response.chatbot_id) {
         return redirectWithSuccess(
             `/dashboard/ai-chatbot/new/awaiting-training?knowledge_id=${response.knowledge_id}&&chatbot_id=${response.chatbot_id}`,
@@ -75,7 +74,6 @@ const NewChatbotForm = () => {
     const onsubmit = (formData: NewChatbotFormType) => {
         const jsonData = {
             chatbot_name: formData.chatbot_name,
-            created_by: formData.created_by,
             knowledge_type: formData.knowledge_type,
             urls: [formData.urls],
         };
@@ -102,7 +100,7 @@ const NewChatbotForm = () => {
                             </p>
                         </div>
                         <div className={"space-y-6"}>
-                            {fields.slice(0, 2).map((field, i) => (
+                            {fields.slice(0, 1).map((field, i) => (
                                 <Fragment key={i}>
                                     {renderFormField(field)}
                                 </Fragment>
@@ -133,7 +131,7 @@ const NewChatbotForm = () => {
                                 }
                             >
                                 <div className="">
-                                    {fields.slice(2, 3).map((field, i) => (
+                                    {fields.slice(1, 2).map((field, i) => (
                                         <Fragment key={i}>
                                             {renderFormField(field)}
                                         </Fragment>
@@ -159,7 +157,7 @@ const NewChatbotForm = () => {
                                 }
                             >
                                 <div className="">
-                                    {fields.slice(3, 4).map((field, i) => (
+                                    {fields.slice(2, 3).map((field, i) => (
                                         <Fragment key={i}>
                                             {renderFormField(field)}
                                         </Fragment>
@@ -178,8 +176,8 @@ const NewChatbotForm = () => {
                         </LinkButton>
                         <BasicButton
                             loading={isSubmitting}
-                            intent="secondary"
-                            className="bg-secondary-500 border-none text-sm font-semibold text-black"
+                            intent="primary"
+                            className="border-none text-sm font-semibold"
                             type="submit"
                         >
                             Start Training
