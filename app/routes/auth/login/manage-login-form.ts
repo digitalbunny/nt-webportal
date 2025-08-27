@@ -8,7 +8,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const LoginFormSchema = z.object({
     password: NoneEmptyStringSchema("password"),
-    phoneNumber: NoneEmptyStringSchema("phoneNumber"),
+    phoneNumber: z
+        .string()
+        .regex(/^\d{12}$/, "Phone number must be exactly 12 digits"),
 });
 
 export type LoginFormType = z.infer<typeof LoginFormSchema>;
@@ -29,6 +31,7 @@ const useManageLoginForm = () => {
             hasError: !!errors.phoneNumber?.message,
             inputType: "textInput",
             label: "Phone number",
+            maxLength: 12,
             name: "phoneNumber",
             placeholder: "eg: 255743123456",
             register,

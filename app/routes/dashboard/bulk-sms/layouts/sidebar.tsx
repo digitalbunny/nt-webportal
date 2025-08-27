@@ -58,7 +58,7 @@ const Sidebar = () => {
 
                     <MenuBlock>
                         <MenuBlock.Header text="Help Center" />
-                        <div className="space-y-2 pl-6">
+                        <div className="space-y-2 px-6">
                             {helpMenu.map((menu, index) => (
                                 <NavMenu {...menu} key={index} />
                             ))}
@@ -69,7 +69,7 @@ const Sidebar = () => {
                 <section className="px-8">
                     <AccessControl
                         attributes={{
-                            role_id: 1,
+                            roleId: 1,
                         }}
                     >
                         <Link

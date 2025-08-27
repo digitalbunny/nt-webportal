@@ -45,7 +45,7 @@ const BlockLink = ({ link, disabled = false, className }: BlockLinkProps) => {
         <WrapperComponent
             {...WrapperProps}
             className={cn(
-                "hover:bg-secondary-100 relative flex w-full items-center space-x-4 hover:rounded-full"
+                "hover:bg-primary-50 relative flex w-full items-center space-x-4 hover:rounded-full"
             )}
         >
             <div
@@ -78,7 +78,7 @@ const BlockLinkGroup = ({ menu, children, className }: BlockLinkGroupProps) => {
             open={open}
             onOpenChange={setOpen}
             className={cn(
-                "w-4/5 space-y-2 overflow-hidden rounded-xl px-1.5 py-1",
+                "w-full space-y-2 overflow-hidden rounded-xl px-1.5 py-1",
                 open && "bg-primary-900/5",
                 className
             )}

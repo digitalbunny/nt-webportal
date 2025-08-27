@@ -90,7 +90,7 @@ const Login = () => {
                         <p>{"Don't have an account?"}</p>
                         <Link
                             to={"/auth/register"}
-                            className={"text-secondary-600 font-bold underline"}
+                            className={"text-secondary-600 underline"}
                         >
                             Sign up
                         </Link>

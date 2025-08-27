@@ -15,7 +15,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post("/contacts", {
-        onErrorRedirectUrl: "/dashboard/bulk-sms/contacts/all",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/contacts/all/new",
         onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/all",
         successMessage: "Successfully created a contact",
     });
@@ -35,8 +35,6 @@ const ContactForm = () => {
             names: `${values.firstName} ${values.lastName}`,
             number: values.phoneNumber,
         };
-
-        console.log("Submitting:", JSON.stringify(contact));
         submit(contact);
     };
 

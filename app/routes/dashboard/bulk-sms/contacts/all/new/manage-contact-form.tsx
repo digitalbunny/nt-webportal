@@ -10,7 +10,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const ContactFormSchema = z.object({
-    email: NoneEmptyStringSchema("email").email().optional(),
+    email: NoneEmptyStringSchema("email")
+        .email({ message: "Invalid E-Mail" })
+        .optional(),
     firstName: NoneEmptyStringSchema("first name"),
     groupIds: z.array(
         z.object({
@@ -110,5 +112,10 @@ export default function useManageContactForm() {
         },
     ];
 
-    return { fields, getValues, handleSubmit, isEditing: !!activeContact };
+    return {
+        fields,
+        formState: { errors },
+        handleSubmit,
+        isEditing: !!activeContact,
+    };
 }
