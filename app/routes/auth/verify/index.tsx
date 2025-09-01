@@ -10,13 +10,13 @@ import {
     HttpClientType,
     TokenRequirement,
 } from "~/utils/api-request/api-request.server";
+import { Fragment, useEffect, useState } from "react";
 import useManageVerifyAccountForm, {
     type TypeVerifyAccountForm,
 } from "~/routes/auth/verify/manage-verify-account-form";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { auth } from "~/utils/singletons";
 import BasicButton from "~/components/buttons/basic-button";
-import { Fragment } from "react";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import { ModalFormError } from "~/components/modal/modal-form-error";
 import renderFormField from "~/utils/render-form-field";
@@ -53,10 +53,25 @@ export const meta: MetaFunction = () => {
 const VerifyAccount = () => {
     const { handleSubmit, fields } = useManageVerifyAccountForm();
     const submit = useSubmitData();
+    const [resendTimer, setResendTimer] = useState(60);
     const { isSubmitting } = useNavigationState();
 
     const onSubmit = (data: TypeVerifyAccountForm) => {
-        return submit({ ...data, phone: Number(data.phone) });
+        return submit({ ...data, intent: "verify", phone: Number(data.phone) });
+    };
+
+    useEffect(() => {
+        if (resendTimer > 0) {
+            const timer = setTimeout(
+                () => setResendTimer(resendTimer - 1),
+                1000
+            );
+            return () => clearTimeout(timer);
+        }
+    }, [resendTimer]);
+
+    const handleResendOTP = async () => {
+        setResendTimer(60);
     };
 
     return (
@@ -94,6 +109,22 @@ const VerifyAccount = () => {
                 >
                     Confirm
                 </BasicButton>
+                <div className="text-center">
+                    <button
+                        type="button"
+                        onClick={handleResendOTP}
+                        disabled={resendTimer > 0}
+                        className={`text-sm ${
+                            resendTimer > 0
+                                ? "cursor-not-allowed text-gray-400"
+                                : "text-secondary-600 cursor-pointer hover:underline"
+                        }`}
+                    >
+                        {resendTimer > 0
+                            ? `Resend OTP in ${resendTimer}s`
+                            : "Resend OTP"}
+                    </button>
+                </div>
             </form>
 
             <div className="pt-12 text-center text-xs text-gray-600 md:text-sm">
