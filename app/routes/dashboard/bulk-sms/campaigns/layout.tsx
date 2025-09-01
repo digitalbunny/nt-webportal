@@ -11,18 +11,18 @@ const tabs: TabProps[] = [
     // Hidden until supported by the API
     // {
     //     name: "Scheduled",
-    //     pattern: RegExp("^/dashboard/campaigns/scheduled*"),
-    //     url: "/dashboard/campaigns/scheduled",
+    //     pattern: RegExp("^/dashboard/bulk-sms/campaigns/scheduled*"),
+    //     url: "/dashboard/bulk-sms/campaigns/scheduled",
     // },
     // {
     //     name: "Archived",
-    //     pattern: RegExp("^/dashboard/campaigns/archived*"),
-    //     url: "/dashboard/campaigns/archived",
+    //     pattern: RegExp("^/dashboard/bulk-sms/campaigns/archived*"),
+    //     url: "/dashboard/bulk-sms/campaigns/archived",
     // },
     // {
     //     name: "Draft",
-    //     pattern: RegExp("^/dashboard/campaigns/draft*"),
-    //     url: "/dashboard/campaigns/draft",
+    //     pattern: RegExp("^/dashboard/bulk-sms/campaigns/draft*"),
+    //     url: "/dashboard/bulk-sms/campaigns/draft",
     // },
     {
         name: "Templates",

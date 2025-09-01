@@ -7,7 +7,7 @@ import useRouteModal from "~/hooks/useRouteModal";
 const ContactGroupDetailLayout = () => {
     const { open, closeModal } = useRouteModal({
         navigateTo: {
-            url: "/dashboard/contacts/groups",
+            url: "/dashboard/bulk-sms/contacts/groups",
         },
     });
 

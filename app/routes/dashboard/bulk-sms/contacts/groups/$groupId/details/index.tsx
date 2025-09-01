@@ -82,7 +82,7 @@ const ContactGroupDetail = () => {
                             </h4>
 
                             <LinkButton
-                                href={`/dashboard/contacts/groups/${groupId}/details/add-contacts`}
+                                href={`/dashboard/bulk-sms/contacts/groups/${groupId}/details/add-contacts`}
                                 intent="primary"
                                 className="text-xs"
                             >

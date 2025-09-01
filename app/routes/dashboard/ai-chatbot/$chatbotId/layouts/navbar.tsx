@@ -37,7 +37,7 @@ const Navbar = ({ user }: Props) => {
 
             <div className="flex items-center gap-4">
                 <LinkButton
-                    href="/dashboard/home/buy-messages"
+                    href="/dashboard/bulk-sms/home/buy-messages"
                     intent={"ghost"}
                     leftIcon={<StackedCoinsIcon className="size-4" />}
                 >

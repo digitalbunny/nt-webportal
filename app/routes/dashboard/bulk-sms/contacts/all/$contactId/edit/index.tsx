@@ -7,7 +7,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.put(`/contacts/update/${contactId}`, {
-        onSuccessRedirectUrl: "/dashboard/contacts/all",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/all",
         successMessage: "Successfully updated a contact",
     });
 };

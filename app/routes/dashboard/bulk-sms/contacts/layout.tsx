@@ -4,7 +4,7 @@ import { Outlet } from "react-router";
 const tabs: TabProps[] = [
     {
         name: "All Contacts",
-        pattern: RegExp("^/dashboard/contacts/all*"),
+        pattern: RegExp("^/dashboard/bulk-sms/contacts/all*"),
         url: "/dashboard/bulk-sms/contacts/all",
     },
     {

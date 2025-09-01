@@ -59,7 +59,7 @@ const UserTemplates = ({ maxItems }: UserTemplatesProps) => {
                                             className="border-none bg-gray-200"
                                             onClick={() =>
                                                 navigate(
-                                                    "/dashboard/campaigns/new",
+                                                    "/dashboard/bulk-sms/campaigns/new",
                                                     { state: temp }
                                                 )
                                             }

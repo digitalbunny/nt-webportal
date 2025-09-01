@@ -29,7 +29,7 @@ export function useDeleteSenderId() {
 
         if (confirmed) {
             submit(null, {
-                action: `/dashboard/sender-ids/${senderId}/delete`,
+                action: `/dashboard/bulk-sms/sender-ids/${senderId}/delete`,
                 method: "DELETE",
             });
         }

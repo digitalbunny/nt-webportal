@@ -151,7 +151,7 @@ const ComposeCampaign = () => {
                                                 send actual messages, please
                                                 {"  "}
                                                 <Link
-                                                    to="/dashboard/buy-messages"
+                                                    to="/dashboard/bulk-sms/buy-messages"
                                                     className="rounded-sm border-0 p-0 font-medium underline hover:bg-transparent hover:text-amber-600"
                                                 >
                                                     Buy messages
