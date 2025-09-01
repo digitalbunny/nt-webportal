@@ -23,7 +23,10 @@ const ContactActionMenus = () => {
 
     return (
         <div className="flex items-center gap-4">
-            <LinkButton href="/dashboard/contacts/groups/new" intent={"ghost"}>
+            <LinkButton
+                href="/dashboard/bulk-sms/contacts/groups/new"
+                intent={"ghost"}
+            >
                 Create New Group
             </LinkButton>
 
