@@ -18,6 +18,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.post("/sms/sender-ids", {
+        onErrorRedirectUrl: "/dashboard/bulk-sms/sender-ids/new",
         onSuccessRedirectUrl: "/dashboard/bulk-sms/sender-ids",
         successMessage: "Successfully created sender id",
     });

@@ -7,7 +7,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.put(`/sender-ids/update/${senderId}`, {
-        onSuccessRedirectUrl: "/dashboard/sender-ids",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/sender-ids/",
         successMessage: "Successfully updated a sender id information",
     });
 };

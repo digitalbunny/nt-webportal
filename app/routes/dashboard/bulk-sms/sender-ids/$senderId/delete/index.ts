@@ -8,8 +8,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     return await apiRequest.remove(`/sender-ids/delete/${senderId}`, {
-        onErrorRedirectUrl: "/dashboard/sender-ids",
-        onSuccessRedirectUrl: "/dashboard/sender-ids",
+        onErrorRedirectUrl: "/dashboard/bulk-sms/sender-ids/",
+        onSuccessRedirectUrl: "/dashboard/bulk-sms/sender-ids/",
         successMessage: "Successfully deleted a sender id",
     });
 };
