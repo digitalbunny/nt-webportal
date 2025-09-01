@@ -16,7 +16,7 @@ import { useGetProfile } from "~/routes/profile/resources";
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.patch("/profile", {
+    return await apiRequest.patch("/users/me", {
         onErrorRedirectUrl: "/profile/",
         onSuccessRedirectUrl: "/profile/",
         successMessage: "Successfully updated profile information",
@@ -72,16 +72,20 @@ const Profile = () => {
                     </div>
                 </Card>
 
-                <Card className="space-y-8 p-6 lg:rounded-3xl">
+                <Card className="h-full space-y-8 p-6 lg:rounded-3xl">
                     <h5 className="font-medium">Contact Information</h5>
-                    <div className={"space-y-4"}>
+                    <div className={"h-full space-y-4"}>
                         {contactFields.map((field) => (
                             <Fragment key={field.name}>
                                 {renderFormField(field)}
                             </Fragment>
                         ))}
 
-                        <BasicButton intent="primary" loading={isSubmitting}>
+                        <BasicButton
+                            intent="primary"
+                            loading={isSubmitting}
+                            className={"mt-auto"}
+                        >
                             Save changes
                         </BasicButton>
                     </div>

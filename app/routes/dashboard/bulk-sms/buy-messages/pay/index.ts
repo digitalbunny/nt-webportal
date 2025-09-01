@@ -7,7 +7,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request);
 
     const response = await apiRequest.post(
-        "/payments/sms-credits/confirm-payment"
+        "/payments/sms-credits/confirm-payment",
+        {
+            onErrorRedirectUrl: "/dashboard/bulk-sms/buy-messages",
+            onSuccessRedirectUrl: "/dashboard/bulk-sms",
+            successMessage: "Payment made successfully.",
+        }
     );
     return response;
 };
