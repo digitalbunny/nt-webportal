@@ -85,7 +85,7 @@ const ContactImportForm = () => {
 
                         <div className="flex justify-end">
                             <Link
-                                to={"/docs/contact-import.xlxs"}
+                                to={"/docs/contact-import.xlsx"}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="text-secondary-600 text-xs font-medium"

@@ -31,7 +31,8 @@ const NewSenderId = () => {
     const { isSubmitting } = useNavigationState();
     const { open, closeModal } = useRouteModal();
 
-    const { handleSubmit, fields, setValue } = useManageSenderIdForm();
+    const { handleSubmit, isEditing, fields, setValue } =
+        useManageSenderIdForm();
 
     // Set default access value based on user role
     useEffect(() => {
@@ -103,7 +104,7 @@ const NewSenderId = () => {
                         intent="primary"
                         loading={isSubmitting}
                     >
-                        Request
+                        {isEditing ? "Save Changes" : "Request"}
                     </BasicButton>
                 </SlideOver.Footer>
             </SlideOver.Panel>

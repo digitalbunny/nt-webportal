@@ -151,7 +151,7 @@ const VerifyOTP = () => {
                 <div className="center gap-2">
                     <p>Need to change phone number?</p>
                     <Link
-                        to={"/auth/index.tsx"}
+                        to={"/auth/login"}
                         className={"text-secondary-600 underline"}
                     >
                         Go Back

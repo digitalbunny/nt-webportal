@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 export const TemplateFormSchema = z.object({
     message: NoneEmptyStringSchema("message"),
-    title: NoneEmptyStringSchema("title").max(10),
+    title: NoneEmptyStringSchema("title").max(16),
 });
 
 export type TypeTemplateForm = z.infer<typeof TemplateFormSchema>;

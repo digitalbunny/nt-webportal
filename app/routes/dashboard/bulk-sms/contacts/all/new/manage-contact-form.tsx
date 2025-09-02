@@ -10,9 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // --------------  validation schema --------------
 
 export const ContactFormSchema = z.object({
-    email: NoneEmptyStringSchema("email")
-        .email({ message: "Invalid E-Mail" })
-        .optional(),
+    email: z.string({ message: "email must be a string" }).optional(),
     firstName: NoneEmptyStringSchema("first name"),
     groupIds: z.array(
         z.object({
@@ -43,15 +41,14 @@ export default function useManageContactForm() {
         handleSubmit,
         register,
         control,
-        getValues,
         formState: { errors },
     } = useForm<TypeContactForm>({
         defaultValues: activeContact && {
-            email: activeContact.email ?? "",
-            firstName: activeContact.names.split(" ")[0],
+            email: activeContact?.email ?? "",
+            firstName: activeContact?.names?.split(" ")[0] ?? "",
             groupIds: defaultGroups,
-            lastName: activeContact.names.split(" ")[1] ?? "",
-            phoneNumber: activeContact.number,
+            lastName: activeContact?.names?.split(" ")[1] ?? "",
+            phoneNumber: activeContact?.number,
         },
         resolver: zodResolver(ContactFormSchema),
     });
@@ -63,7 +60,6 @@ export default function useManageContactForm() {
     }));
 
     console.log(errors);
-    console.log(["=====,values"], getValues());
 
     const fields: FormField<TypeContactForm>[] = [
         {

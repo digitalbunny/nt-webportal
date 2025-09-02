@@ -6,7 +6,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const contactId = String(params.contactId);
     const apiRequest = await ApiRequest.init(request);
 
-    return await apiRequest.put(`/contacts/update/${contactId}`, {
+    return await apiRequest.patch(`/contacts/${contactId}`, {
+        onErrorRedirectUrl: `/dashboard/bulk-sms/contacts/all/${contactId}/edit`,
         onSuccessRedirectUrl: "/dashboard/bulk-sms/contacts/all",
         successMessage: "Successfully updated a contact",
     });

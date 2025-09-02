@@ -45,6 +45,7 @@ const SaveApiKey = ({ data, onClose }: SaveApiKeyProps) => {
             </Modal.Content>
             <Modal.Footer
                 submitLabel={"Done"}
+                onCancel={handleClose}
                 onSave={handleClose}
                 isSubmitting={isBusy}
             />

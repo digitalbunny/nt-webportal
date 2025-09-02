@@ -16,7 +16,7 @@ const Sidebar = () => {
             <div className="space-y-10">
                 <section className="space-y-8 px-6">
                     <LinkButton
-                        href="/dashboard/home"
+                        href="/dashboard"
                         intent={"ghost"}
                         className="w-full border-none text-sm text-gray-800"
                         leftIcon={<ChevronLeftIcon className="size-5" />}
