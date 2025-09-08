@@ -30,12 +30,17 @@ export default function useManageContactForm() {
     const activeContact = useLocationState<TypeContact>();
     const { groups, isLoading } = useGetContactGroups();
 
-    const defaultGroups = activeContact?.groups?.map((group) => ({
-        label: group.name,
-        value: group.id,
+    const groupsOptions = groups?.data.map((el) => ({
+        label: `${el.name} (${el.contactCount} contacts)`,
+        selected: false,
+        value: el.id,
     }));
 
-    const defaultGroupValues = defaultGroups?.map((group) => group.value);
+    const defaultGroups = activeContact?.groups?.map((group) => ({
+        label: group.name,
+        selected: false,
+        value: group.id,
+    }));
 
     const {
         handleSubmit,
@@ -52,12 +57,6 @@ export default function useManageContactForm() {
         },
         resolver: zodResolver(ContactFormSchema),
     });
-
-    const groupsOptions = groups?.data.map((el) => ({
-        label: `${el.name} (${el.contactCount} contacts)`,
-        selected: false,
-        value: el.id,
-    }));
 
     console.log(errors);
 
@@ -82,7 +81,6 @@ export default function useManageContactForm() {
             hasError: !!errors.phoneNumber?.message,
             label: "Phone Number",
             name: "phoneNumber",
-            register,
             type: "phone",
         },
         {
@@ -95,7 +93,6 @@ export default function useManageContactForm() {
         },
         {
             control,
-            defaultValue: defaultGroupValues,
             hasError: !!errors.groupIds?.message,
             inputType: "combobox",
             label: "Group",
@@ -104,7 +101,7 @@ export default function useManageContactForm() {
             name: "groupIds",
             options: groupsOptions,
             placeholder: "Groups",
-            register,
+            resetOn: !!activeContact,
         },
     ];
 

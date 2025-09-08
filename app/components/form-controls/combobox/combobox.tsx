@@ -53,6 +53,7 @@ export const Combobox = <T extends SelectInputOptionType>({
         <ComboboxContext.Provider
             value={{
                 close,
+                defaultValue,
                 handleOptionSelect,
                 handleOptionsSelectionComplete,
                 isOptionSelected,

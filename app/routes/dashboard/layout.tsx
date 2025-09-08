@@ -11,7 +11,6 @@ import Sidebar from "~/routes/dashboard/layouts/sidebar";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
     const user = await auth.requireUserOrRedirect(request);
-
     return data({ request, user });
 };
 

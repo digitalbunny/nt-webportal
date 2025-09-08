@@ -6,7 +6,7 @@ import {
 } from "~/components/form-controls/file-input/file-cards";
 import { cn } from "~/utils/cn";
 
-const MAX_SIZE_IN_MB = 1;
+const MAX_SIZE_IN_MB = 10;
 
 export type HandleInputChangeFunction = (
     e: ChangeEvent<HTMLInputElement>

@@ -29,6 +29,8 @@ export const useUploadMediaAction = () => {
         });
     };
 
+    console.log("======uploaded file", fetcher.data?.data);
+
     return {
         data: fetcher.data?.data,
         error: fetcher.data,

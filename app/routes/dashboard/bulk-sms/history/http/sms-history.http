@@ -1,3 +1,0 @@
-#Usage sender Id Details
-GET https://{{api_base_url}}/sms/messages/history
-Authorization: Bearer {{token}}

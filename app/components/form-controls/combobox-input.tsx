@@ -60,6 +60,7 @@ export const ComboboxInput = <T extends SelectInputOptionType>({
 }: ComboBoxProps<T>) => {
     return (
         <Controller
+            defaultValue={defaultValue}
             render={({ field: { onChange: handleChange } }) => (
                 <Combobox
                     defaultValue={defaultValue}

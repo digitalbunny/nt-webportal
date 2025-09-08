@@ -4,6 +4,7 @@ import {
     type LoaderFunctionArgs,
     type MetaFunction,
     redirect,
+    useFetcher,
 } from "react-router";
 import {
     ApiRequest,
@@ -55,6 +56,7 @@ const VerifyAccount = () => {
     const submit = useSubmitData();
     const [resendTimer, setResendTimer] = useState(60);
     const { isSubmitting } = useNavigationState();
+    const fetcher = useFetcher();
 
     const onSubmit = (data: TypeVerifyAccountForm) => {
         return submit({ ...data, intent: "verify", phone: Number(data.phone) });
@@ -70,7 +72,19 @@ const VerifyAccount = () => {
         }
     }, [resendTimer]);
 
-    const handleResendOTP = async () => {
+    const handleResendOTP = () => {
+        const dataToSend = {
+            phoneNumber: Number(),
+        };
+
+        // Submit using fetcher
+        fetcher.submit(dataToSend, {
+            action: "/auth/forgot-password/resend-otp",
+            encType: "application/json",
+            method: "POST",
+        });
+
+        // Reset the timer
         setResendTimer(60);
     };
 

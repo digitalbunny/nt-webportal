@@ -3,6 +3,7 @@ import {
     Link,
     type MetaFunction,
     useActionData,
+    useFetcher,
     useNavigate,
 } from "react-router";
 import {
@@ -44,8 +45,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         successMessage: "OTP verified successfully",
     });
 
-    console.log(["=========response"], response);
-
     return response;
 };
 
@@ -67,6 +66,7 @@ const VerifyOTP = () => {
     const activePhone = useLocationState<{ phoneNumber: string }>();
     const actionData = useActionData<VerifyOTPResponse>();
     const navigate = useNavigate();
+    const fetcher = useFetcher();
 
     const onSubmit = (data: TypeVerifyOtpForm) => {
         return submit({ token: data.token });
@@ -82,7 +82,19 @@ const VerifyOTP = () => {
         }
     }, [resendTimer]);
 
-    const handleResendOTP = async () => {
+    const handleResendOTP = () => {
+        const dataToSend = {
+            phoneNumber: Number(activePhone?.phoneNumber),
+        };
+
+        // Submit using fetcher
+        fetcher.submit(dataToSend, {
+            action: "/auth/forgot-password/resend-otp",
+            encType: "application/json",
+            method: "POST",
+        });
+
+        // Reset the timer
         setResendTimer(60);
     };
 

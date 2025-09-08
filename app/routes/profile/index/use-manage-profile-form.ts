@@ -159,7 +159,7 @@ export function useManageProfileForm({ profile }: ManageProfileFormProps) {
         {
             control,
             defaultValue: profile?.phone,
-            disabled: true,
+
             hasError: !!errors.phone?.message,
             label: "Phone Number",
             name: "phone",
