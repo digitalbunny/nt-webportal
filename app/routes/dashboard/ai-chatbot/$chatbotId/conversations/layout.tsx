@@ -1,15 +1,28 @@
+import { ChatbotSolidIcon, WhatsappIcon } from "~/components/icons";
 import ConversationList from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/conversation-list";
 import { type ConversationOptions } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/resources";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import { Outlet } from "react-router";
+import type { ReactNode } from "react";
 import { Tab } from "@headlessui/react";
 import { useSearchParamsState } from "r3-utils/hooks";
 
-const conversationTabs: { label: string; value: "chatbubble" | "whatsapp" }[] =
-    [
-        { label: "Chat Bubble", value: "chatbubble" },
-        { label: "Whatsapp", value: "whatsapp" },
-    ];
+const conversationTabs: {
+    Icon: ReactNode;
+    label: string;
+    value: "chatbubble" | "whatsapp";
+}[] = [
+    {
+        Icon: <ChatbotSolidIcon className={"size-6"} />,
+        label: "Web Chat Bubble",
+        value: "chatbubble",
+    },
+    {
+        Icon: <WhatsappIcon className={"size-8"} />,
+        label: "Whatsapp Integration",
+        value: "whatsapp",
+    },
+];
 
 const ConversationsLayout = () => {
     const [searchParams, setSearchParams] =
@@ -25,7 +38,11 @@ const ConversationsLayout = () => {
                 }
             >
                 <h1 className={"flex-shrink-0 p-4 text-lg font-medium"}>
-                    Assigned to me
+                    {
+                        conversationTabs.find(
+                            (tab) => tab.value == searchParams.session_type
+                        )?.label
+                    }
                 </h1>
 
                 <Tab.Group
@@ -35,7 +52,7 @@ const ConversationsLayout = () => {
                     <Tab.List
                         className={"flex w-full border-b border-gray-200"}
                     >
-                        {conversationTabs.map(({ label, value }) => (
+                        {conversationTabs.map(({ Icon, value }) => (
                             <Tab
                                 key={value}
                                 value={value}
@@ -45,12 +62,12 @@ const ConversationsLayout = () => {
                                 className={({ selected }) =>
                                     ` ${
                                         selected
-                                            ? "border-b border-black outline-none"
-                                            : "text-gray-600 hover:text-gray-400"
-                                    } flex-1 cursor-pointer px-4 py-2 text-sm font-medium`
+                                            ? "border-secondary-500 text-secondary-500 border-b outline-none"
+                                            : "text-gray-500 hover:opacity-60"
+                                    } center flex-1 cursor-pointer px-4 py-2 text-sm font-medium`
                                 }
                             >
-                                {label}
+                                {Icon}
                             </Tab>
                         ))}
                     </Tab.List>

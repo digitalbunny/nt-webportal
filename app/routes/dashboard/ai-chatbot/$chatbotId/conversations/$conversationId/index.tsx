@@ -4,7 +4,6 @@ import {
 } from "~/utils/api-request/api-request.server";
 import { type ActionFunctionArgs } from "react-router";
 import ChatPage from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/chat-page";
-import CustomerConversationDetails from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/customer-details/customer-conversation-details";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
@@ -24,9 +23,9 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 
 const ConversationDetails = () => {
     return (
-        <div className={"grid h-full grid-cols-3 overflow-hidden"}>
+        <div className={"grid h-full overflow-hidden"}>
             <ChatPage />
-            <CustomerConversationDetails />
+            {/*<CustomerConversationDetails />*/}
         </div>
     );
 };

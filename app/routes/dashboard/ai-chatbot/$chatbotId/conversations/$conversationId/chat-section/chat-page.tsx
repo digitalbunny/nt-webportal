@@ -3,7 +3,6 @@ import {
     useGetMessageList,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/resources";
 import { type FC, useEffect, useRef } from "react";
-import ChatbotInput from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/chat-message-input";
 import MessageCard from "~/components/cards/message-card";
 import { RingSpinnerIcon } from "~/components/icons";
 import { twMerge } from "tailwind-merge";
@@ -11,11 +10,9 @@ import { useParams } from "react-router";
 
 const ChatPage = () => {
     const { conversationId } = useParams();
-    const { messageList, isLoadingMessages, isFetching } = useGetMessageList({
+    const { messageList, isLoadingMessages } = useGetMessageList({
         conversationId: conversationId,
     });
-
-    const isLoading = isLoadingMessages || isFetching;
 
     const messagesContainerRef = useRef<HTMLDivElement>(null);
 
@@ -52,17 +49,19 @@ const ChatPage = () => {
                     "no-scrollbar flex size-full flex-col-reverse gap-6 overflow-y-scroll p-4"
                 }
             >
-                {isLoading ? (
+                {isLoadingMessages ? (
                     <div className={"center h-full"}>
                         <RingSpinnerIcon className={"size-12"} />
                     </div>
+                ) : !messageList?.data.length ? (
+                    <EmptyChatMessages />
                 ) : (
-                    messageList?.data.map((message) => (
+                    messageList.data.map((message) => (
                         <MessageContentCard {...message} key={message.id} />
                     ))
                 )}
             </div>
-            <ChatbotInput />
+            {/*<ChatbotInput />*/}
         </div>
     );
 };
@@ -106,6 +105,23 @@ export const MessageContentCard: FC<ConversationMessageType> = (message) => {
                     </span>
                 </div>
             </MessageCard>
+        </div>
+    );
+};
+
+export const EmptyChatMessages = () => {
+    return (
+        <div className={"center size-full flex-col gap-y-2"}>
+            <img
+                src={"/images/empty-chat.png"}
+                alt={"empty chat"}
+                className={"h-44"}
+            />
+            <p className={"text-lg font-semibold"}>No Opened Message</p>
+            <p className={"text-primary-400 max-w-md text-center text-sm"}>
+                You do not have any message yet please select a person from the
+                left menu or start a new conversation.
+            </p>
         </div>
     );
 };

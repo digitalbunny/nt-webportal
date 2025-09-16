@@ -21,13 +21,14 @@ const ConversationList: FC<{ searchParams: ConversationOptions }> = ({
 }) => {
     const navigate = useNavigate();
     const { conversationId } = useParams();
+    const queryParams = serializeQueryParams({ ...searchParams });
 
     const { conversationList, isLoadingConversations } =
         useGetConversationList(searchParams);
 
     useEffect(() => {
         if (conversationList?.data.length && !conversationId) {
-            navigate(String(conversationList?.data[0].sessionId), {
+            navigate(`${conversationList?.data[0].sessionId}?${queryParams}`, {
                 replace: true,
             });
         }

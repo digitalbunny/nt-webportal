@@ -1,11 +1,12 @@
 import { Controller, useFormContext } from "react-hook-form";
-import React, { type FC, Fragment } from "react";
+import React, { type FC, Fragment, useState } from "react";
 import renderFormField, { type FormField } from "~/utils/render-form-field";
 import { Accordion } from "~/components/accordion";
 import type { ChatbotStyleType } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { cn } from "~/utils";
 import type { CustomizeChatbotFormType } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
+import CustomPromptExamples from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/custom-prompt-examples";
 import { GaugeSelect } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/gauge-input";
 
 export interface ChatBehaviourFieldsProps {
@@ -18,6 +19,7 @@ const ChatBehaviour: FC<ChatBehaviourFieldsProps> = ({
     chatbotStyle,
 }) => {
     const { control } = useFormContext<CustomizeChatbotFormType>();
+    const [openExamples, setOpenExamples] = useState(false);
 
     return (
         <Accordion.Item
@@ -74,6 +76,24 @@ const ChatBehaviour: FC<ChatBehaviourFieldsProps> = ({
                             </Fragment>
                         ))}
                     </div>
+                    <div className="relative space-y-4">
+                        <button
+                            type={"button"}
+                            onClick={() => setOpenExamples(!openExamples)}
+                            className="hover:text-secondary-400 text-secondary-600 absolute top-0 right-0 cursor-pointer text-xs"
+                        >
+                            Examples
+                        </button>
+                        {fields.slice(4, 5).map((field, i) => (
+                            <Fragment key={i}>
+                                {renderFormField(field)}
+                            </Fragment>
+                        ))}
+                    </div>
+                    <CustomPromptExamples
+                        onClose={() => setOpenExamples(false)}
+                        open={openExamples}
+                    />
                 </div>
             </Accordion.Content>
         </Accordion.Item>
