@@ -10,6 +10,12 @@ import type { Menu } from "~/routes/dashboard/bulk-sms/layouts/menu/common";
 export const aiMenu = (chatbotId: string): Menu[] => [
     {
         icon: <MessageIcon className="size-5" />,
+        link: `/dashboard/ai-chatbot/${chatbotId}/preview`,
+        name: "Preview Chatbot",
+        pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/preview*"),
+    },
+    {
+        icon: <MessageIcon className="size-5" />,
         link: `/dashboard/ai-chatbot/${chatbotId}/conversations`,
         name: "Conversations",
         pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/conversations*"),

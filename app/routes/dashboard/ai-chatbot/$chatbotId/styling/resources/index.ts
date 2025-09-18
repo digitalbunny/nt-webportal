@@ -27,6 +27,7 @@ export const ChatbotColorsThemesSchema = z.object({
         "userMessageBackground"
     ).optional(),
 });
+export type ChatbotColorsThemesType = z.infer<typeof ChatbotColorsThemesSchema>;
 
 export const ChatbotStyleSchema = z.object({
     chatbotName: NoneEmptyStringSchema("chatbotName").optional(),
