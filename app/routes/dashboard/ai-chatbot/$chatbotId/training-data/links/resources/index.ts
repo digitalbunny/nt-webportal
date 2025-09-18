@@ -5,10 +5,10 @@ import {
 } from "~/utils/api-request/api-request.server";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
+import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
 import { TrainingStatusEnum, TrainingStatusMap } from "~/constants";
 import { DateTimeSchema } from "~/utils/zod-common";
 import type { QueryOptions } from "~/types";
-import { serializeQueryParams } from "r3-utils/utils";
 import { z } from "zod";
 
 export const TrainingStatusSchema = z
@@ -32,10 +32,12 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
 
     const chatbotId = params.chatbotId;
+    const parsedParams = parseSearchParams(request.url);
 
     return await apiRequest.get<LinkListType>(
         `/knowledge/website/${chatbotId}`,
-        LinkListSchema
+        LinkListSchema,
+        parsedParams
     );
 };
 

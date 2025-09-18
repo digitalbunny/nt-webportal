@@ -18,9 +18,10 @@ const Modal = (props: ModalProps) => {
         <Dialog.Root open={props.isOpen} onOpenChange={() => props.onClose()}>
             <Dialog.Portal>
                 <Dialog.Overlay
+                    onClick={() => props.onClose()}
                     className={cn(
-                        "from-primary-950/80 fixed inset-0 top-0 z-20 bg-gradient-to-t",
-                        "to-gray-900/50 backdrop-blur-[2px] transition-opacity",
+                        "from-primary-500/60 fixed inset-0 top-0 z-20 bg-gradient-to-t",
+                        "to-gray-900/20 backdrop-blur-[2px] transition-opacity",
 
                         "data-[state=open]:animate-in duration-200",
                         "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",

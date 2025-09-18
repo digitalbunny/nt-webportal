@@ -50,11 +50,11 @@ const CustomPromptExamples: FC<{ open: boolean; onClose: () => void }> = ({
                     onClose={onClose}
                     title={"Custom Prompt Examples"}
                 />
-                <Modal.Content className={"max-w-md"}>
+                <Modal.Content className={"max-w-lg"}>
                     <Tabs.Root defaultValue={"1"} className={"space-y-4"}>
                         <Tabs.List
                             className={
-                                "items-between bg-primary-800 items-start rounded-full p-2"
+                                "items-between bg-primary-800 items-start rounded-full p-1"
                             }
                         >
                             {examples.map((example) => (
@@ -62,7 +62,7 @@ const CustomPromptExamples: FC<{ open: boolean; onClose: () => void }> = ({
                                     value={example.value}
                                     key={example.value}
                                     className={cn(
-                                        "text-primary-100 flex-1 cursor-pointer px-4 py-1.5 text-sm",
+                                        "text-primary-100 flex-1 cursor-pointer px-4 py-1.5 text-xs",
                                         "hover:text-primary-50 rounded-full",
                                         "data-[state=active]:bg-primary-50 data-[state=active]:text-primary-800"
                                     )}
@@ -77,11 +77,17 @@ const CustomPromptExamples: FC<{ open: boolean; onClose: () => void }> = ({
                                 key={example.value}
                                 value={example.value}
                                 className={
-                                    "bg-primary-50 min-h-64 w-full rounded-lg p-4"
+                                    "bg-primary-50 flex min-h-64 w-full flex-col gap-4 rounded-lg p-4"
                                 }
                             >
-                                <p className={"text-sm"}>{example.content}</p>
-                                <div className={"flex justify-end"}>
+                                <p className={"h-full text-sm"}>
+                                    {example.content}
+                                </p>
+                                <div
+                                    className={
+                                        "flex flex-1 items-end justify-end"
+                                    }
+                                >
                                     <button
                                         type={"button"}
                                         onClick={() =>

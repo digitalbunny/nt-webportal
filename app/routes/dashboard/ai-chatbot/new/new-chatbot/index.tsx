@@ -4,7 +4,7 @@ import {
     HttpClientType,
 } from "~/utils/api-request/api-request.server";
 import {
-    ArrowTurnUpRightIcon,
+    ArrowTurnDownRightIcon,
     DocumentIcon,
     LinkIcon,
 } from "@heroicons/react/24/outline";
@@ -63,6 +63,14 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         "Failed to start training"
     );
 };
+
+const toolTips = [
+    "The url should be written in the following format: https://www.example.com/page-name",
+    "The url should be a public website.",
+    "You can copy and paste the url of your preferred website.",
+    "The bot will read and understand only public content.",
+    "Any private content will not be read from the website.",
+];
 
 const NewChatbotForm = () => {
     const { fields, handleSubmit, control, watch } = useManageNewChatBotForm();
@@ -137,19 +145,27 @@ const NewChatbotForm = () => {
                                         </Fragment>
                                     ))}
                                 </div>
-                                <p
+                                <div
                                     className={
-                                        "flex items-center gap-2 text-[10px] text-zinc-400"
+                                        "space-y-2 text-[10px] text-zinc-400"
                                     }
                                 >
-                                    <span>
-                                        <ArrowTurnUpRightIcon
-                                            className={"size-3"}
-                                        />
-                                    </span>
-                                    The bot will read and index public page
-                                    content.
-                                </p>
+                                    {toolTips.map((tip, i) => (
+                                        <p
+                                            key={i}
+                                            className={
+                                                "flex items-center gap-2"
+                                            }
+                                        >
+                                            <span>
+                                                <ArrowTurnDownRightIcon
+                                                    className={"size-3"}
+                                                />
+                                            </span>
+                                            {tip}
+                                        </p>
+                                    ))}
+                                </div>
                             </Hide>
                             <Hide
                                 condition={

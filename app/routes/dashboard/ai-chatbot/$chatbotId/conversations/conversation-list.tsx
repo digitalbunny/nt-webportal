@@ -10,7 +10,6 @@ import { cn } from "~/utils";
 import ConversationListLoading from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/conversation-list-loading";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
-import { MessageIcon2 } from "~/components/icons";
 import SearchBox from "~/components/search-box";
 import { serializeQueryParams } from "r3-utils/utils";
 import { useEmptyState } from "~/hooks/useEmptyState";
@@ -35,7 +34,8 @@ const ConversationList: FC<{ searchParams: ConversationOptions }> = ({
     }, [conversationList?.data]);
 
     const EmptyState = useEmptyState({
-        illustration: MessageIcon2,
+        illustration: "/images/empty-chat.png",
+        illustrationClassName: "h-24 w-auto",
         noDataText: `There are no conversations at the moment.`,
         noDataTitle: "No Conversations Available!",
         shouldShow: !conversationList?.data.length && !isLoadingConversations,
@@ -96,7 +96,8 @@ export const ConversationCard: FC<ConversationType> = (conversation) => {
             <div className={"flex flex-col gap-2"}>
                 <div className={"flex flex-col"}>
                     <h1 className={"w-40 truncate text-sm font-bold"}>
-                        {conversation.sessionId}
+                        {conversation.title ||
+                            `New Chat - ${conversation.lastUpdate}`}
                     </h1>
                     <p className={"line-clamp-1 text-xs overflow-ellipsis"}>
                         {conversation.lastMessage}

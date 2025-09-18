@@ -9,6 +9,7 @@ import { useSearchParamsState } from "r3-utils/hooks";
 
 type EmptyStateProps = {
     illustration: string | IconType;
+    illustrationClassName?: string;
     searchNotFoundText?: string;
     noDataTitle: string;
     noDataText: string;
@@ -20,6 +21,7 @@ type EmptyStateProps = {
 
 export const useEmptyState = ({
     illustration,
+    illustrationClassName,
     searchNotFoundText,
     noDataTitle,
     noDataText,
@@ -70,7 +72,9 @@ export const useEmptyState = ({
         description: emptyState.description,
         hideCta,
         illustration,
-        illustrationClassName: searchQuery ? "size-10" : "size-16",
+        illustrationClassName: searchQuery
+            ? "size-10"
+            : illustrationClassName || "size-16",
         title: emptyState.title,
     });
 

@@ -15,7 +15,9 @@ type TrainingProgress =
 interface ProgressModalInfo {
     title: string;
     description: string;
-    status: "PENDING" | (typeof CHATBOT_STATUS)[keyof typeof CHATBOT_STATUS];
+    status:
+        | CHATBOT_STATUS.PENDING
+        | (typeof CHATBOT_STATUS)[keyof typeof CHATBOT_STATUS];
 }
 
 /**
@@ -108,7 +110,7 @@ export const ProgressModalContent = memo<{
             default:
                 return {
                     description: "Waiting for training to start.",
-                    status: "PENDING",
+                    status: CHATBOT_STATUS.PENDING,
                     title: "Your chatbot is preparing",
                 };
         }

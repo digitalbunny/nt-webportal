@@ -15,6 +15,7 @@ import React from "react";
 import SearchBox from "~/components/search-box";
 import { UploadDocumentIcon } from "~/components/icons";
 import { useEmptyState } from "~/hooks/useEmptyState";
+import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "fileName", label: "File Name" },
@@ -27,10 +28,14 @@ const columnHeaders: ColumnHeader[] = [
 const Table = createTable<DocumentType>();
 
 const Documents = () => {
-    const { documentList, isLoadingDocuments } = useGetDocumentList();
+    const [searchParams] = useSearchParamsState();
+    const { documentList, isLoadingDocuments } =
+        useGetDocumentList(searchParams);
 
     const EmptyState = useEmptyState({
-        illustration: "",
+        ctaLabel: "Upload Document",
+        ctaLink: "new",
+        illustration: "/images/empty-folder.png",
         noDataText: `There are no Documents at the moment.
         To populate this section please click the add new document button
         to add documents.`,
@@ -51,10 +56,12 @@ const Documents = () => {
                         <h1 className={"mb-1 text-lg font-semibold"}>
                             Uploaded Documents
                         </h1>
-                        <p className={"text-sm text-gray-400"}>
-                            Last Update : Today at{" "}
-                            {documentList?.data[0]?.lastUpdate}
-                        </p>
+
+                        {!!documentList?.data.length && (
+                            <p className={"text-sm text-gray-400"}>
+                                Last Update: {documentList.data[0].lastUpdate}
+                            </p>
+                        )}
                     </div>
                     <div className={"flex gap-2"}>
                         <LinkButton

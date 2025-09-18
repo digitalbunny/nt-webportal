@@ -1,6 +1,7 @@
 import { AppMenuIcon, LogoutIcon, UserIcon } from "~/components/icons";
 import { ActionDropdownMenu } from "~/components/dropdown-menus";
 import Avatar from "~/components/avatar";
+import Hide from "~/components/hide";
 import LinkButton from "~/components/buttons/link-button";
 import { NotificationIcon } from "~/components/icons";
 import { useNavigate } from "react-router";
@@ -36,13 +37,23 @@ const Navbar = ({ user }: Props) => {
             </header>
 
             <div className="flex items-center gap-4">
-                <LinkButton href="" intent={"ghost"} className="border-0 p-0">
-                    <NotificationIcon className="size-5" />
-                </LinkButton>
+                <Hide>
+                    <LinkButton
+                        href=""
+                        intent={"ghost"}
+                        className="pointer-events-none border-0 p-0 opacity-50"
+                    >
+                        <NotificationIcon className="size-5" />
+                    </LinkButton>
 
-                <LinkButton href="" intent={"ghost"} className="border-0 p-0">
-                    <AppMenuIcon className="size-4" />
-                </LinkButton>
+                    <LinkButton
+                        href=""
+                        intent={"ghost"}
+                        className="pointer-events-none border-0 p-0 opacity-50"
+                    >
+                        <AppMenuIcon className="size-4" />
+                    </LinkButton>
+                </Hide>
 
                 <div className="h-5 w-px bg-gray-300" />
 

@@ -15,6 +15,7 @@ import Pagination from "~/components/pagination";
 import React from "react";
 import SearchBox from "~/components/search-box";
 import { useEmptyState } from "~/hooks/useEmptyState";
+import { useSearchParamsState } from "r3-utils/hooks";
 
 const columnHeaders: ColumnHeader[] = [
     { id: "domainPath", label: "Domain Path" },
@@ -27,10 +28,13 @@ const columnHeaders: ColumnHeader[] = [
 const Table = createTable<LinkType>();
 
 const Links = () => {
-    const { linkList, isLoadingLinks } = useGetLinkList();
+    const [searchParams] = useSearchParamsState();
+    const { linkList, isLoadingLinks } = useGetLinkList(searchParams);
 
     const EmptyState = useEmptyState({
-        illustration: "",
+        ctaLabel: "Add Link",
+        ctaLink: "new",
+        illustration: "/images/empty-folder.png",
         noDataText: `There are no Links at the moment.
         To populate this section please click the add new urls button
         to add website links.`,
@@ -51,10 +55,11 @@ const Links = () => {
                         <h1 className={"mb-1 text-lg font-semibold"}>
                             Website Urls
                         </h1>
-                        <p className={"text-sm text-gray-400"}>
-                            Last Update : Today at{" "}
-                            {linkList?.data[0]?.lastUpdate}
-                        </p>
+                        {!!linkList?.data.length && (
+                            <p className={"text-sm text-gray-400"}>
+                                Last Update: {linkList.data[0].lastUpdate}
+                            </p>
+                        )}
                     </div>
                     <div className={"flex gap-2"}>
                         <LinkButton

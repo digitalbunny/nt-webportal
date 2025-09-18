@@ -1,4 +1,4 @@
-import { ChatbotSolidIcon, WhatsappIcon } from "~/components/icons";
+import { AiChatIcon, WhatsappIcon } from "~/components/icons";
 import ConversationList from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/conversation-list";
 import { type ConversationOptions } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/resources";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
@@ -13,7 +13,7 @@ const conversationTabs: {
     value: "chatbubble" | "whatsapp";
 }[] = [
     {
-        Icon: <ChatbotSolidIcon className={"size-6"} />,
+        Icon: <AiChatIcon className={"size-8 p-1"} />,
         label: "Web Chat Bubble",
         value: "chatbubble",
     },

@@ -51,10 +51,10 @@ const ContactGroupForm = () => {
     useEffect(() => {
         if (actionData) {
             navigate(
-                `/dashboard/ai-chatbot/${actionData.data.chatbot_id}/training-data/links`
+                `/dashboard/ai-chatbot/${actionData.data.chatbotId}/training-data/links`
             );
             toast.success("Successfully added url");
-            setKnowledgeId(actionData.data.knowledge_id);
+            setKnowledgeId(actionData.data.knowledgeId);
         }
     }, [actionData]);
 
