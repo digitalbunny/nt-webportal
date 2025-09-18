@@ -64,12 +64,20 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     );
 };
 
-const toolTips = [
+const webToolTips = [
     "The url should be written in the following format: https://www.example.com/page-name",
     "The url should be a public website.",
     "You can copy and paste the url of your preferred website.",
     "The bot will read and understand only public content.",
     "Any private content will not be read from the website.",
+];
+
+const docToolTips = [
+    "The document should be a pdf file.",
+    "The document should contain content that is relevant to your chatbot.",
+    "You document should have all crucial information for your chatbot to understand.",
+    "The document should also have a FAQ section, to help your chatbot answer questions.",
+    "All your services and contact info should also be included in the document.",
 ];
 
 const NewChatbotForm = () => {
@@ -94,112 +102,105 @@ const NewChatbotForm = () => {
 
     return (
         <form
-            className="flex h-[83vh] flex-col"
+            className="flex h-full w-full flex-col justify-between"
             onSubmit={handleSubmit(onsubmit)}
         >
-            <div className="mx-auto h-full w-full max-w-md">
-                <div className="flex h-full flex-col justify-between">
-                    <div className={"flex flex-col space-y-8"}>
-                        <div>
-                            <h1 className="font-semibold">Create Chatbot</h1>
-                            <p className="text-sm font-light text-zinc-400">
-                                Give your chatbot a clear identity and choose
-                                its knowledge base.
-                            </p>
-                        </div>
-                        <div className={"space-y-6"}>
-                            {fields.slice(0, 1).map((field, i) => (
-                                <Fragment key={i}>
-                                    {renderFormField(field)}
-                                </Fragment>
+            <div className={"flex h-full flex-col space-y-8"}>
+                <div>
+                    <h1 className="font-semibold">Create Chatbot</h1>
+                    <p className="text-sm font-light text-zinc-400">
+                        Give your chatbot a clear identity and choose its
+                        knowledge base.
+                    </p>
+                </div>
+                <div className={"space-y-6"}>
+                    {fields.slice(0, 1).map((field, i) => (
+                        <Fragment key={i}>{renderFormField(field)}</Fragment>
+                    ))}
+                </div>
+                <div className="space-y-4 pt-4">
+                    <h1 className="text-sm font-semibold">
+                        Train your assistant
+                    </h1>
+                    <div>
+                        <Controller
+                            name="knowledge_type"
+                            control={control}
+                            render={({ field }) => (
+                                <RadioInput
+                                    value={field.value}
+                                    onChange={(value) => {
+                                        field.onChange(value);
+                                    }}
+                                    options={trainingMethods}
+                                />
+                            )}
+                        />
+                    </div>
+                    <Hide condition={selectedRadio !== TRAINING_METHOD.URL}>
+                        {fields.slice(1, 2).map((field, i) => (
+                            <Fragment key={i}>
+                                {renderFormField(field)}
+                            </Fragment>
+                        ))}
+                        <div className={"space-y-2 text-[10px] text-zinc-400"}>
+                            {webToolTips.map((tip, i) => (
+                                <p
+                                    key={i}
+                                    className={"flex items-center gap-2"}
+                                >
+                                    <span>
+                                        <ArrowTurnDownRightIcon
+                                            className={"size-3"}
+                                        />
+                                    </span>
+                                    {tip}
+                                </p>
                             ))}
                         </div>
-                        <div className="space-y-4 pt-4">
-                            <h1 className="text-sm font-semibold">
-                                Train your assistant
-                            </h1>
-                            <div>
-                                <Controller
-                                    name="knowledge_type"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <RadioInput
-                                            value={field.value}
-                                            onChange={(value) => {
-                                                field.onChange(value);
-                                            }}
-                                            options={trainingMethods}
-                                        />
-                                    )}
-                                />
-                            </div>
-                            <Hide
-                                condition={
-                                    selectedRadio !== TRAINING_METHOD.URL
-                                }
-                            >
-                                <div className="">
-                                    {fields.slice(1, 2).map((field, i) => (
-                                        <Fragment key={i}>
-                                            {renderFormField(field)}
-                                        </Fragment>
-                                    ))}
-                                </div>
-                                <div
-                                    className={
-                                        "space-y-2 text-[10px] text-zinc-400"
-                                    }
+                    </Hide>
+                    <Hide
+                        condition={selectedRadio !== TRAINING_METHOD.DOCUMENT}
+                    >
+                        {fields.slice(2, 3).map((field, i) => (
+                            <Fragment key={i}>
+                                {renderFormField(field)}
+                            </Fragment>
+                        ))}
+                        <div className={"space-y-2 text-[10px] text-zinc-400"}>
+                            {docToolTips.map((tip, i) => (
+                                <p
+                                    key={i}
+                                    className={"flex items-center gap-2"}
                                 >
-                                    {toolTips.map((tip, i) => (
-                                        <p
-                                            key={i}
-                                            className={
-                                                "flex items-center gap-2"
-                                            }
-                                        >
-                                            <span>
-                                                <ArrowTurnDownRightIcon
-                                                    className={"size-3"}
-                                                />
-                                            </span>
-                                            {tip}
-                                        </p>
-                                    ))}
-                                </div>
-                            </Hide>
-                            <Hide
-                                condition={
-                                    selectedRadio !== TRAINING_METHOD.DOCUMENT
-                                }
-                            >
-                                <div className="">
-                                    {fields.slice(2, 3).map((field, i) => (
-                                        <Fragment key={i}>
-                                            {renderFormField(field)}
-                                        </Fragment>
-                                    ))}
-                                </div>
-                            </Hide>
+                                    <span>
+                                        <ArrowTurnDownRightIcon
+                                            className={"size-3"}
+                                        />
+                                    </span>
+                                    {tip}
+                                </p>
+                            ))}
                         </div>
-                    </div>
-                    <div className="mt-auto flex justify-end gap-2 pb-2">
-                        <LinkButton
-                            intent="ghost"
-                            href="/dashboard/ai-chatbot"
-                            className="border-none text-sm font-semibold shadow-sm"
-                        >
-                            Cancel
-                        </LinkButton>
-                        <BasicButton
-                            loading={isSubmitting}
-                            intent="primary"
-                            className="border-none text-sm font-semibold"
-                            type="submit"
-                        >
-                            Start Training
-                        </BasicButton>
-                    </div>
+                    </Hide>
                 </div>
+            </div>
+            <div className="flex justify-end gap-2 pb-2">
+                <LinkButton
+                    intent="ghost"
+                    href="/dashboard/ai-chatbot"
+                    className="border-none text-sm font-semibold shadow-sm"
+                >
+                    Cancel
+                </LinkButton>
+                <BasicButton
+                    loading={isSubmitting}
+                    intent="primary"
+                    className="border-none text-sm font-semibold"
+                    type="submit"
+                >
+                    Start Training
+                </BasicButton>
             </div>
         </form>
     );

@@ -54,7 +54,7 @@ const WhatsappIntegration = () => {
     }, [actionData]);
 
     return (
-        <div className={"w-[30vw] space-y-4"}>
+        <div className={"space-y-4"}>
             <Hide condition={confirmed}>
                 <div className={"space-y-1"}>
                     <h3 className={"text-sm font-medium"}>

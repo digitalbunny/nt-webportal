@@ -1,10 +1,9 @@
-import CodeBlock from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/code-block";
-import InsureData from "~/components/insure-data";
+import ChatBubbleIntegration from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/chat-bubble";
+import { cn } from "~/utils/cn";
+import DirectLinkIntegration from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/direct-link";
 import PageHeader from "~/components/page-header";
 import { SkeletonLoader } from "~/components/loaders";
-import { Tab } from "@headlessui/react";
-import { useGetChatbotDirectLink } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/direct-link";
-import { useGetChatBubbleScript } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/chatbot-embed-bubble";
+import { Tabs } from "radix-ui";
 
 const integrationMethods = [
     { label: "ChatBubble", value: "chat-bubble" },
@@ -12,62 +11,43 @@ const integrationMethods = [
 ];
 
 const IntegrateChatbotWidget = () => {
-    const { chatBubbleLink, isLoadingChatBubbleLink } =
-        useGetChatBubbleScript();
-    const { chatbotDirectLink, isLoadingChatbotDirectLink } =
-        useGetChatbotDirectLink();
-
     return (
-        <div className={"space-y-8"}>
+        <div className={"h-80 space-y-8"}>
             <PageHeader
                 title={"Integrate Chatbot Widget"}
                 description={`You can integrate your chatbot widget in your website using
                     the following methods.`}
             />
-
-            <Tab.Group>
-                <Tab.List className={"flex gap-2"}>
+            <Tabs.Root
+                defaultValue={integrationMethods[0].value}
+                className={"space-y-4"}
+            >
+                <Tabs.List
+                    className={
+                        "items-between bg-primary-800 w-fit items-start rounded-full p-1"
+                    }
+                >
                     {integrationMethods.map(({ label, value }) => (
-                        <Tab
+                        <Tabs.Trigger
+                            className={cn(
+                                "text-primary-100 flex-1 cursor-pointer px-4 py-1.5 text-xs",
+                                "hover:text-primary-50 rounded-full",
+                                "data-[state=active]:bg-primary-50 data-[state=active]:text-primary-800"
+                            )}
                             key={value}
                             value={value}
-                            className={({ selected }) =>
-                                `rounded-full border border-gray-200 px-4 py-2 text-sm ${
-                                    selected ? "bg-gray-100" : ""
-                                }`
-                            }
                         >
                             {label}
-                        </Tab>
+                        </Tabs.Trigger>
                     ))}
-                </Tab.List>
-                <Tab.Panels>
-                    <Tab.Panel>
-                        <InsureData
-                            data={chatBubbleLink}
-                            loading={isLoadingChatBubbleLink}
-                            loadingElement={<LoadingIntegrationCodeBlock />}
-                        >
-                            <CodeBlock
-                                language="JavaScript"
-                                code={String(chatBubbleLink)}
-                            />
-                        </InsureData>
-                    </Tab.Panel>
-                    <Tab.Panel>
-                        <InsureData
-                            data={chatbotDirectLink}
-                            loading={isLoadingChatbotDirectLink}
-                            loadingElement={<LoadingIntegrationCodeBlock />}
-                        >
-                            <CodeBlock
-                                language="typescript"
-                                code={String(chatbotDirectLink)}
-                            />
-                        </InsureData>
-                    </Tab.Panel>
-                </Tab.Panels>
-            </Tab.Group>
+                </Tabs.List>
+                <Tabs.Content value={integrationMethods[0].value}>
+                    <ChatBubbleIntegration />
+                </Tabs.Content>
+                <Tabs.Content value={integrationMethods[1].value}>
+                    <DirectLinkIntegration />
+                </Tabs.Content>
+            </Tabs.Root>
         </div>
     );
 };

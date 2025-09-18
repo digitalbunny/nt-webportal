@@ -9,15 +9,27 @@ import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
 export enum PLATFORM_STATUS {
+    UNREGISTERED = 0,
     PENDING = 1,
-    ACTIVE = 2,
+    REGISTERED = 2,
+    ACTIVE = 3,
 }
 
 const platformStatusMap: EnumLabelValueMap = {
+    [PLATFORM_STATUS.UNREGISTERED]: {
+        badgeType: "danger",
+        label: "Un-Registered",
+        value: PLATFORM_STATUS.UNREGISTERED,
+    },
     [PLATFORM_STATUS.PENDING]: {
         badgeType: "warning",
         label: "Pending",
         value: PLATFORM_STATUS.PENDING,
+    },
+    [PLATFORM_STATUS.REGISTERED]: {
+        badgeType: "info",
+        label: "Registered",
+        value: PLATFORM_STATUS.REGISTERED,
     },
     [PLATFORM_STATUS.ACTIVE]: {
         badgeType: "success",
@@ -70,10 +82,6 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
         `/chatbot/integrations/${chatbotId}`,
         ChatbotPlatformListSchema
     );
-    // return await apiRequest.mockDetails<ChatbotPlatformListType>(
-    //     integrationDetails,
-    //     ChatbotPlatformListSchema
-    // );
 };
 
 export const useGetChatbotPlatformList = (

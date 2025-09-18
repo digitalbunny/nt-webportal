@@ -1,11 +1,12 @@
 import PlatformCard, {
     LoadingIntegrationPlatforms,
-} from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/platform-card";
+} from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/platforms/platform-card";
 import Hide from "~/components/hide";
 import InsureData from "~/components/insure-data";
+import PageHeader from "~/components/page-header";
 import { useGetPlatformList } from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/resources/platforms";
 
-const OtherIntegrations = () => {
+const PlatformIntegrations = () => {
     const { platformList, isLoadingPlatforms } = useGetPlatformList();
 
     return (
@@ -17,7 +18,10 @@ const OtherIntegrations = () => {
             {(platforms) => (
                 <Hide condition={!platforms.length}>
                     <div className={"flex flex-col space-y-4"}>
-                        <h1 className={"font-medium"}>Other Integrations</h1>
+                        <PageHeader
+                            title={"Platform Integrations"}
+                            description={`You can integrate your chatbot widget with the following platforms.`}
+                        />
                         <div className={"grid grid-cols-3 gap-4"}>
                             {platforms.map((platform) => (
                                 <PlatformCard key={platform.id} {...platform} />
@@ -30,4 +34,4 @@ const OtherIntegrations = () => {
     );
 };
 
-export default OtherIntegrations;
+export default PlatformIntegrations;

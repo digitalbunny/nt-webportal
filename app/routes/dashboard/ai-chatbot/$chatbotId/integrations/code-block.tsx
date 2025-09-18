@@ -1,8 +1,18 @@
-import React, { useState } from "react";
+import { type FC, useState } from "react";
+import IntegrationTooltip, {
+    type IntegrationToolTipProps,
+} from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/integration-tooltip";
+import Hide from "~/components/hide";
 import IconButton from "~/components/buttons/icon-button";
 import { Square2StackIcon } from "@heroicons/react/24/outline";
 
-const CodeBlock = ({ code }: { code: string; language?: string }) => {
+interface CodeBlockProps {
+    code: string;
+    language?: string;
+    toolTip?: IntegrationToolTipProps;
+}
+
+const CodeBlock: FC<CodeBlockProps> = ({ code, toolTip }) => {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async () => {
@@ -16,27 +26,33 @@ const CodeBlock = ({ code }: { code: string; language?: string }) => {
     };
 
     return (
-        <div className={"relative w-96 rounded-2xl bg-zinc-100 p-2"}>
+        <div className={"h-fit w-96 rounded-2xl bg-zinc-100 p-2"}>
             <div
                 className={
                     "flex items-center justify-between text-xs font-light"
                 }
             >
-                <div>Copy and paste this script into your head tag:</div>
-                <IconButton
-                    icon={<Square2StackIcon className={"size-4"} />}
-                    onClick={handleCopy}
-                />
+                <p>Copy and paste this script into your head tag:</p>
+                <div className={"center"}>
+                    <IconButton
+                        title={"Copy"}
+                        icon={<Square2StackIcon className={"size-4"} />}
+                        onClick={handleCopy}
+                    />
+                    <Hide condition={!toolTip}>
+                        <IntegrationTooltip {...toolTip!} />
+                    </Hide>
+                </div>
             </div>
-            <div
+            <p
                 className={
                     "flex-1 overflow-hidden rounded-md bg-[#ffffff] p-2 text-xs text-wrap break-all"
                 }
             >
                 {code}
-            </div>
+            </p>
             {copied && (
-                <div className="absolute -top-4 right-2 text-xs">Copied!</div>
+                <p className="absolute -top-4 right-2 text-xs">Copied!</p>
             )}
         </div>
     );

@@ -9,7 +9,7 @@ export const CardText: FC = () => (
     <div className={"space-y-1 text-xs"}>
         <p className={"font-medium"}>
             <span className={"text-primary pr-1"}>Click to upload</span>
-            <span>or drag and drop</span>
+            {/*<span>or drag and drop</span>*/}
         </p>
         <p className={"text-xs text-gray-500"}>
             SVG, PNG, JPG or GIF (max. {MAX_SIZE_IN_MB} MB)

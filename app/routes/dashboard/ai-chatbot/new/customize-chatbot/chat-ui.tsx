@@ -191,10 +191,15 @@ const ChatUi = () => {
                                 </p>
                             </div>
                             <div
-                                style={{ backgroundColor: brandColor }}
+                                style={{
+                                    backgroundColor: brandColor,
+                                    color: getContrastingTextColor(
+                                        actualBrandColor
+                                    ),
+                                }}
                                 className={"bg-primary-200 rounded-full p-2"}
                             >
-                                <SendMessageIcon className={"text-white"} />
+                                <SendMessageIcon />
                             </div>
                         </div>
                         <div className={"flex items-center gap-2"}>

@@ -1,4 +1,4 @@
-import { type ActionFunctionArgs, useSubmit } from "react-router";
+import { type ActionFunctionArgs, useNavigate, useSubmit } from "react-router";
 import {
     ApiRequest,
     HttpClientType,
@@ -15,7 +15,6 @@ import ChatBehaviour from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/c
 import ChatUi from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-ui";
 import ColoursTheme from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/colours-theme";
 import DefaultQuestions from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/default-questions";
-import LinkButton from "~/components/buttons/link-button";
 import renderFormField from "~/utils/render-form-field";
 import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
 import { useNavigationState } from "r3-utils/hooks";
@@ -40,6 +39,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
 const CustomizeChatbotForm = () => {
     const { chatbotStyles } = useGetChatbotStyleFromCustomization();
+    const navigate = useNavigate();
 
     const { chatbotStyle, fields, formMethods } = useManageCustomizeChatBotForm(
         { chatbotStyle: chatbotStyles?.data }
@@ -117,13 +117,14 @@ const CustomizeChatbotForm = () => {
                         </div>
                     </div>
                     <div className="mt-auto flex justify-end gap-2 pb-0.5">
-                        <LinkButton
+                        <BasicButton
+                            type={"button"}
+                            onClick={() => navigate(-1)}
                             intent="ghost"
-                            href="/dashboard/ai-chatbot"
                             className="border-none text-sm font-semibold shadow-sm"
                         >
                             Cancel
-                        </LinkButton>
+                        </BasicButton>
                         <BasicButton
                             intent="primary"
                             className="border-none text-sm font-semibold"

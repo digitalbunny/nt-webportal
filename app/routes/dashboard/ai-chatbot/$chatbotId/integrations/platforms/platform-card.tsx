@@ -19,7 +19,9 @@ const PlatformCard: FC<PlatformTpe> = ({ description, id, logoUrl, name }) => {
                 />
             </div>
             <h1 className={"text-lg font-semibold"}>{name}</h1>
-            <p className={"text-xs font-light"}>{description}</p>
+            <p className={"line-clamp-4 h-full text-xs font-light"}>
+                {description}
+            </p>
             <div className={"mt-4 border-t border-gray-200 pt-4"}>
                 <LinkButton
                     intent={"secondary"}
