@@ -12,6 +12,7 @@ import useManageDocumentForm, {
     type DocumentFormType,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/new/index/manage-document-form";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
+import { ArrowTurnDownRightIcon } from "@heroicons/react/24/outline";
 import { Controller } from "react-hook-form";
 import { DragAndDropFileInput } from "~/components/form-controls/file-input/drag-&-drop-file-input-field";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
@@ -30,6 +31,14 @@ export const action = async ({ params, request }: ActionFunctionArgs) => {
         onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/documents/new`,
     });
 };
+
+const docToolTips = [
+    "The document should be a pdf file.",
+    "The document should contain content that is relevant to your chatbot.",
+    "You document should have all crucial information for your chatbot to understand.",
+    "The document should also have a FAQ section, to help your chatbot answer questions.",
+    "All your services and contact info should also be included in the document.",
+];
 
 const ContactGroupForm = () => {
     const submit = useSubmitData();
@@ -87,6 +96,18 @@ const ContactGroupForm = () => {
                             />
                         )}
                     />
+                    <div className={"space-y-2 text-[10px] text-zinc-400"}>
+                        {docToolTips.map((tip, i) => (
+                            <p key={i} className={"flex items-center gap-2"}>
+                                <span>
+                                    <ArrowTurnDownRightIcon
+                                        className={"size-3"}
+                                    />
+                                </span>
+                                {tip}
+                            </p>
+                        ))}
+                    </div>
                 </div>
             </Modal.Content>
             <Modal.Footer

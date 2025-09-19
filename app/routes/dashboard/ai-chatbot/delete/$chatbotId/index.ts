@@ -1,16 +1,14 @@
-import { type ActionFunctionArgs, useResolvedPath } from "react-router";
 import {
     ApiRequest,
     HttpClientType,
 } from "~/utils/api-request/api-request.server";
-import { useNavigationState, useSubmitData } from "r3-utils/hooks";
+import { type ActionFunctionArgs } from "react-router";
 import { useAlerts } from "~/providers/alerts";
+import { useSubmitData } from "r3-utils/hooks";
 
-export const action = async ({ request }: ActionFunctionArgs) => {
-    const clonedRequest = request.clone();
-    const formData = await clonedRequest.formData();
-    const chatbotId = formData.get("chatbotId") as string;
+export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
+    const chatbotId = params.chatbotId;
 
     return await apiRequest.remove(`/user/${chatbotId}`, {
         onErrorRedirectUrl: "/dashboard/ai-chatbot",
@@ -22,10 +20,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 export function useDeleteChatbot() {
     const { confirm } = useAlerts();
     const submit = useSubmitData();
-    const { pathname } = useResolvedPath("");
-    const { isBusy, headingLocation } = useNavigationState();
-
-    const isDeletingChatbot = isBusy && headingLocation === pathname;
 
     async function handleDelete(chatbotId: string) {
         const confirmed = await confirm({
@@ -37,18 +31,12 @@ export function useDeleteChatbot() {
         });
 
         if (confirmed) {
-            await submit(
-                {
-                    chatbotId: chatbotId,
-                },
-                {
-                    action: `/dashboard/ai-chatbot/delete`,
-                    encType: "multipart/form-data",
-                    method: "DELETE",
-                }
-            );
+            await submit(null, {
+                action: `/dashboard/ai-chatbot/delete/${chatbotId}`,
+                method: "DELETE",
+            });
         }
     }
 
-    return { handleDelete, isDeletingChatbot };
+    return { handleDelete };
 }

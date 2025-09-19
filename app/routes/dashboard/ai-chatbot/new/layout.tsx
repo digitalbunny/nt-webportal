@@ -16,7 +16,7 @@ const NewChatbotLayout = () => {
                     Back to AI Chatbots
                 </LinkButton>
             </div>
-            <div className="mx-auto h-full max-w-4xl flex-1 overflow-y-auto pb-12">
+            <div className="center h-full w-full overflow-y-auto pb-12">
                 <Outlet />
             </div>
         </section>

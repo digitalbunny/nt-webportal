@@ -26,7 +26,10 @@ const HeroSection = () => {
                         Build, Automate & Scale Your Business with AI chatbot
                     </h2>
                     <div className={"center justify-start gap-4"}>
-                        <LinkButton href={"new"} intent={"primary"}>
+                        <LinkButton
+                            href={"/dashboard/ai-chatbot/new"}
+                            intent={"primary"}
+                        >
                             Create Chatbot
                         </LinkButton>
                         <BasicButton

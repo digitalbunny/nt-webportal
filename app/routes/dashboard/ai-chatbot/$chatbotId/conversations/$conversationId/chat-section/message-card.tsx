@@ -3,10 +3,10 @@ import type { ConversationMessageType } from "~/routes/dashboard/ai-chatbot/$cha
 import type { FC } from "react";
 import { getContrastingTextColor } from "~/utils/color-util";
 import MessageCard from "~/components/cards/message-card";
-import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
+import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
 
 const MessageContentCard: FC<ConversationMessageType> = (message) => {
-    const { chatbotStyles } = useGetChatbotStyleFromCustomization();
+    const { chatbotStyles } = useGetChatbotStyleFromStyling();
     const { userMessageBackground, botMessageBackground } =
         chatbotStyles?.data.coloursThemes || {};
 

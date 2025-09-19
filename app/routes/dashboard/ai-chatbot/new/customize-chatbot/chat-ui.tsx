@@ -57,7 +57,7 @@ const ChatUi = () => {
     const actualLogoUrl = logoUrl || defaultLogoUrl;
 
     return (
-        <div className={"rounded-2xl bg-gray-200 px-4 pt-8 pb-4"}>
+        <div className={"w-full rounded-2xl bg-gray-200 px-4 pt-8 pb-4"}>
             <div
                 className={
                     "relative overflow-hidden rounded-2xl bg-[#21292F] px-1 pt-4 pb-1"

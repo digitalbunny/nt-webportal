@@ -1,10 +1,10 @@
 import { FormProvider, useForm } from "react-hook-form";
+import { useActionData, useParams } from "react-router";
+import { useEffect, useState } from "react";
 import ChatbotInput from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/chatbot-input";
 import { cn } from "~/utils/cn";
 import dayjs from "dayjs";
 import { generateSessionId } from "~/utils/generate-session";
-import { getContrastingTextColor } from "~/utils/color-util";
-import MessageCard from "~/components/cards/message-card";
 import MessagesSection from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/messages-section";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { usePreviewContext } from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/preview-context";
@@ -13,6 +13,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 const PreviewChatbotMessagesSection = () => {
+    const actionData = useActionData();
     const {
         chatbotCustomization,
         customThemes,
@@ -21,8 +22,10 @@ const PreviewChatbotMessagesSection = () => {
         setSession,
         playSound,
     } = usePreviewContext();
-    const { welcomeMessage, defaultQuestions } = chatbotCustomization || {};
-    const { botMessageBackground, brandColor } = customThemes;
+    const { chatbotId } = useParams();
+    const [sessionId, setSessionId] = useState<string | undefined>();
+    const { defaultQuestions } = chatbotCustomization || {};
+    const { brandColor } = customThemes;
     const formMethods = useForm<{ message: string }>({
         resolver: zodResolver(
             z.object({ message: NoneEmptyStringSchema("message") })
@@ -31,11 +34,11 @@ const PreviewChatbotMessagesSection = () => {
 
     const submit = useSubmitData();
     const onSubmit = async (formValues: { message: string }) => {
-        let currentSessionId = session;
+        let currentSessionId = sessionId;
 
         if (!currentSessionId) {
             currentSessionId = await generateSessionId();
-            setSession(currentSessionId);
+            setSessionId(currentSessionId);
         }
 
         playSound("/send.mp3");
@@ -48,12 +51,23 @@ const PreviewChatbotMessagesSection = () => {
             timestamp: dayjs().format(),
         });
 
-        formMethods.reset();
+        console.log(["Preview Message +=====>"], formValues, currentSessionId);
 
+        formMethods.reset();
         await submit(formValues, {
+            action: `/dashboard/ai-chatbot/${chatbotId}/preview?sessionId=${currentSessionId}`,
             method: "POST",
         });
     };
+
+    useEffect(() => {
+        if (session) {
+            setSessionId(session);
+        }
+        if (actionData) {
+            setSession(actionData.session_id);
+        }
+    }, [session, actionData]);
 
     return (
         <FormProvider {...formMethods}>
@@ -63,26 +77,6 @@ const PreviewChatbotMessagesSection = () => {
                     "relative z-10 flex h-[60vh] flex-col items-center justify-end rounded-2xl bg-white px-2 pb-4"
                 }
             >
-                <div className={"mb-4 flex w-full justify-start"}>
-                    <MessageCard
-                        text={
-                            welcomeMessage ||
-                            "Hello👋, How can I assist you today"
-                        }
-                        textClassName={`text-xs border-none`}
-                        style={{
-                            backgroundColor: botMessageBackground,
-                            color: getContrastingTextColor(
-                                botMessageBackground!
-                            ),
-                        }}
-                        className={"max-w-[250px]"}
-                    >
-                        <div className="flex items-center justify-start gap-2">
-                            <span className={"text-xs"}>09:28 AM</span>
-                        </div>
-                    </MessageCard>
-                </div>
                 {session && <MessagesSection session={session} />}
 
                 <div className={"mb-4 flex w-full justify-end"}>

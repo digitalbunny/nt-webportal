@@ -5,10 +5,15 @@ import type { ChatbotType } from "~/routes/dashboard/ai-chatbot/resources";
 import type { FC } from "react";
 import IconButton from "~/components/buttons/icon-button";
 import { Link } from "react-router";
-import { useDeleteChatbot } from "~/routes/dashboard/ai-chatbot/delete";
+import { useDeleteChatbot } from "~/routes/dashboard/ai-chatbot/delete/$chatbotId";
+import { useNavigationState } from "r3-utils/hooks";
 
 const CardListItem: FC<ChatbotType> = (chatbot) => {
-    const { handleDelete, isDeletingChatbot } = useDeleteChatbot();
+    const { handleDelete } = useDeleteChatbot();
+    const { isBusy, headingLocation } = useNavigationState();
+
+    const isDeletingChatbot =
+        isBusy && headingLocation?.includes(chatbot.chatbotId);
 
     return (
         <div className={"group relative"}>

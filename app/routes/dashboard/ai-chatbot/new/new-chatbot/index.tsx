@@ -21,6 +21,7 @@ import Hide from "~/components/hide";
 import LinkButton from "~/components/buttons/link-button";
 import { RadioInput } from "~/routes/dashboard/ai-chatbot/new/new-chatbot/radio-input";
 import renderFormField from "~/utils/render-form-field";
+import { serializeQueryParams } from "r3-utils/utils";
 import { useNavigationState } from "r3-utils/hooks";
 
 export enum TRAINING_METHOD {
@@ -52,8 +53,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     });
 
     if (response.knowledge_id && response.chatbot_id) {
+        const params = serializeQueryParams({
+            chatbotId: response.chatbot_id,
+            knowledgeId: response.knowledge_id,
+        });
         return redirectWithSuccess(
-            `/dashboard/ai-chatbot/new/awaiting-training?knowledge_id=${response.knowledge_id}&&chatbot_id=${response.chatbot_id}`,
+            `/dashboard/ai-chatbot/new/awaiting-training?${params}`,
             "Successfully started training"
         );
     }
@@ -102,7 +107,7 @@ const NewChatbotForm = () => {
 
     return (
         <form
-            className="flex h-full w-full flex-col justify-between"
+            className="flex h-full w-full max-w-lg flex-col justify-between"
             onSubmit={handleSubmit(onsubmit)}
         >
             <div className={"flex h-full flex-col space-y-8"}>

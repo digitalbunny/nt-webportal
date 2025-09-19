@@ -1,10 +1,11 @@
-import { type ActionFunctionArgs, redirect } from "react-router";
 import {
     ApiRequest,
     HttpClientType,
     TokenRequirement,
 } from "~/utils/api-request/api-request.server";
+import { type ActionFunctionArgs } from "react-router";
 import ChatbotPreviewHeader from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/chatbot-header";
+import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
 import PageHeader from "~/components/page-header";
 import { parseSearchParams } from "r3-utils/utils";
@@ -12,7 +13,7 @@ import PreviewChatbotMessagesSection from "~/routes/dashboard/ai-chatbot/$chatbo
 import PreviewChatbotPage from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/chatbot-background";
 import PreviewProvider from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/preview-context";
 import { RingSpinnerIcon } from "~/components/icons";
-import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
+import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(
@@ -27,13 +28,12 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const response = await apiRequest.post(
         `/message/${chatbotId}/session/${sessionId}`
     );
-
-    if (response) return redirect(`/chat/${chatbotId}`);
+    return response;
 };
 
 const ChatbotPreviewPage = () => {
     const { chatbotStyles, isLoadingChatbotStyles } =
-        useGetChatbotStyleFromCustomization();
+        useGetChatbotStyleFromStyling();
 
     return (
         <InsureData
@@ -47,7 +47,7 @@ const ChatbotPreviewPage = () => {
         >
             {(theme) => (
                 <PreviewProvider chatbotCustomization={theme}>
-                    <div className={"px-8 py-4"}>
+                    <div className={"px-8 pt-4"}>
                         <PageHeader
                             title={"Preview Chatbot"}
                             description={"You can test out your chatbot here!"}
@@ -66,3 +66,4 @@ const ChatbotPreviewPage = () => {
 };
 
 export default ChatbotPreviewPage;
+export const ErrorBoundary = () => <GeneralErrorBoundary />;

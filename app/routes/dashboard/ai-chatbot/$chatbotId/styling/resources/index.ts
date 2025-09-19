@@ -56,11 +56,10 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 
 export type ProfileOptions = FetchOptionsWithoutResource;
 
-export const useGetChatbotStyleFromStyling = (options?: ProfileOptions) => {
-    const { ...fetchOptions } = options ?? {};
-
-    const params = useParams();
-    const chatbotId = params.chatbotId;
+export const useGetChatbotStyleFromStyling = (
+    fetchOptions?: ProfileOptions
+) => {
+    const { chatbotId } = useParams();
 
     const { data, isLoading } = useFetch<typeof loader>({
         ...fetchOptions,

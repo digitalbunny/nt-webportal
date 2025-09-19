@@ -5,7 +5,7 @@ import {
 import { type ActionFunctionArgs } from "react-router";
 import ChatPage from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/chat-page";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
-import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
+import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
@@ -23,7 +23,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 };
 
 const ConversationDetails = () => {
-    const { chatbotStyles } = useGetChatbotStyleFromCustomization();
+    const { chatbotStyles } = useGetChatbotStyleFromStyling();
 
     return (
         <div className={"flex h-full w-full flex-col overflow-hidden"}>

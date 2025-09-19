@@ -1,27 +1,32 @@
 import { PaintBoardIcon, RobotIcon } from "~/components/icons";
 import { CHATBOT_STATUS } from "~/constants";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
+import { GeneralErrorBoundary } from "~/components/error-boundary";
 import Hide from "~/components/hide";
 import LinkButton from "~/components/buttons/link-button";
+import { serializeQueryParams } from "r3-utils/utils";
 import { trainingMessages } from "~/routes/dashboard/ai-chatbot/new/awaiting-training/training-messages";
 import { useEffect } from "react";
-import { useSearchParams } from "react-router";
+import { useSearchParamsState } from "r3-utils/hooks";
 import { useTrainingProgressStatusContext } from "~/providers/progress-modal-provider";
 
 const AwaitingTraining = () => {
-    const [searchParams] = useSearchParams();
-    const chatbotId = searchParams.get("chatbot_id");
-    const knowledgeId = searchParams.get("knowledge_id");
+    const [searchParams] = useSearchParamsState<{
+        chatbotId: string;
+        knowledgeId: string;
+    }>();
 
     const { currentMessageIndex, showSuccess, trainingStatus, setKnowledgeId } =
         useTrainingProgressStatusContext();
 
     useEffect(() => {
-        if (knowledgeId) setKnowledgeId(knowledgeId);
-    }, [knowledgeId, setKnowledgeId]);
+        if (searchParams.knowledgeId) setKnowledgeId(searchParams.knowledgeId);
+    }, [searchParams]);
 
     const isFailed = trainingStatus === CHATBOT_STATUS.FAILED;
     const isTraining = !showSuccess && !isFailed;
+
+    const params = serializeQueryParams({ ...searchParams });
 
     return (
         <div className="flex justify-center">
@@ -75,7 +80,7 @@ const AwaitingTraining = () => {
 
                 <div className="flex items-center gap-2">
                     <LinkButton
-                        href={`/dashboard/ai-chatbot/new/customize-chatbot${chatbotId ? `?chatbot_id=${chatbotId}` : ""}`}
+                        href={`/dashboard/ai-chatbot/new/customize-chatbot?${params}`}
                         leftIcon={<PaintBoardIcon className="size-4" />}
                         intent="secondary"
                         className="bg-secondary-500 flex w-fit items-center border-none font-semibold text-black"
@@ -84,7 +89,7 @@ const AwaitingTraining = () => {
                     </LinkButton>
                     <Hide condition={!showSuccess}>
                         <LinkButton
-                            href={`/dashboard/ai-chatbot/${chatbotId}`}
+                            href={`/dashboard/ai-chatbot/${searchParams.chatbotId}`}
                             leftIcon={<RobotIcon className="size-4.5" />}
                             intent="secondary"
                             className="bg-secondary-500 flex w-fit items-center border-none font-semibold"
@@ -94,7 +99,7 @@ const AwaitingTraining = () => {
                     </Hide>
                     <Hide condition={!isFailed}>
                         <LinkButton
-                            href={`/dashboard/ai-chatbot/new/customize-chatbot${chatbotId ? `?chatbot_id=${chatbotId}` : ""}`}
+                            href={`/dashboard/ai-chatbot/new/customize-chatbot?${params}`}
                             leftIcon={
                                 <ExclamationCircleIcon className="size-4" />
                             }
@@ -111,3 +116,4 @@ const AwaitingTraining = () => {
 };
 
 export default AwaitingTraining;
+export const ErrorBoundary = () => <GeneralErrorBoundary />;

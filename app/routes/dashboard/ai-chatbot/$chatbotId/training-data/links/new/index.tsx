@@ -7,11 +7,12 @@ import {
     ApiRequest,
     HttpClientType,
 } from "~/utils/api-request/api-request.server";
-import { Fragment, useEffect } from "react";
+import React, { Fragment, useEffect } from "react";
 import useManageLinkForm, {
     type LinkFormType,
 } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/links/new/manage-new-url-form";
 import { useNavigationState, useSubmitData } from "r3-utils/hooks";
+import { ArrowTurnDownRightIcon } from "@heroicons/react/24/outline";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import Modal from "~/components/modal";
 import { ModalFormError } from "~/components/modal/modal-form-error";
@@ -25,6 +26,14 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const chatbotId = params.chatbotId;
     return await apiRequest.post(`/knowledge/website/${chatbotId}`);
 };
+
+const webToolTips = [
+    "The url should be written in the following format: https://www.example.com/page-name",
+    "The url should be a public website.",
+    "You can copy and paste the url of your preferred website.",
+    "The bot will read and understand only public content.",
+    "Any private content will not be read from the website.",
+];
 
 const ContactGroupForm = () => {
     const navigate = useNavigate();
@@ -78,6 +87,18 @@ const ContactGroupForm = () => {
                             <Fragment key={field.name}>
                                 {renderFormField(field)}
                             </Fragment>
+                        ))}
+                    </div>
+                    <div className={"space-y-2 text-[10px] text-zinc-400"}>
+                        {webToolTips.map((tip, i) => (
+                            <p key={i} className={"flex items-center gap-2"}>
+                                <span>
+                                    <ArrowTurnDownRightIcon
+                                        className={"size-3"}
+                                    />
+                                </span>
+                                {tip}
+                            </p>
                         ))}
                     </div>
                 </Modal.Content>
