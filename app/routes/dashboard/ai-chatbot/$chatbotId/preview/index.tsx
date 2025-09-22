@@ -7,7 +7,6 @@ import { type ActionFunctionArgs } from "react-router";
 import ChatbotPreviewHeader from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/chatbot-header";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
-import PageHeader from "~/components/page-header";
 import { parseSearchParams } from "r3-utils/utils";
 import PreviewChatbotMessagesSection from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/chatbot-messages";
 import PreviewChatbotPage from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/chatbot-background";
@@ -25,10 +24,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     const chatbotId = params.chatbotId;
     const { sessionId } = parseSearchParams(request.url);
 
-    const response = await apiRequest.post(
-        `/message/${chatbotId}/session/${sessionId}`
-    );
-    return response;
+    return await apiRequest.post(`/message/${chatbotId}/session/${sessionId}`);
 };
 
 const ChatbotPreviewPage = () => {
@@ -47,17 +43,18 @@ const ChatbotPreviewPage = () => {
         >
             {(theme) => (
                 <PreviewProvider chatbotCustomization={theme}>
-                    <div className={"px-8 pt-4"}>
-                        <PageHeader
-                            title={"Preview Chatbot"}
-                            description={"You can test out your chatbot here!"}
-                        />
-                    </div>
-                    <div className={"center mx-auto h-full w-[35vw]"}>
-                        <PreviewChatbotPage>
-                            <ChatbotPreviewHeader />
-                            <PreviewChatbotMessagesSection />
-                        </PreviewChatbotPage>
+                    <div className={"relative h-full"}>
+                        <div className="center absolute inset-0 z-0 flex size-full flex-col bg-gradient-to-b from-[#F3F6F8] via-[#F3F6F8]/40 to-[#F3F6F8]" />
+                        <div
+                            className={
+                                "center z-10 mx-auto h-full w-[35vw] flex-col overflow-hidden"
+                            }
+                        >
+                            <PreviewChatbotPage>
+                                <ChatbotPreviewHeader />
+                                <PreviewChatbotMessagesSection />
+                            </PreviewChatbotPage>
+                        </div>
                     </div>
                 </PreviewProvider>
             )}

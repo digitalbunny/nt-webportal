@@ -2,6 +2,7 @@ import {
     AnalysisIcon,
     IntegrationIcon,
     MessageIcon,
+    PreviewIcon,
     StylingIcon,
     TrainingDataIcon,
 } from "~/components/icons";
@@ -9,9 +10,9 @@ import type { Menu } from "~/routes/dashboard/bulk-sms/layouts/menu/common";
 
 export const aiMenu = (chatbotId: string): Menu[] => [
     {
-        icon: <MessageIcon className="size-5" />,
+        icon: <PreviewIcon className="size-5" />,
         link: `/dashboard/ai-chatbot/${chatbotId}/preview`,
-        name: "Preview Chatbot",
+        name: "Playground",
         pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/preview*"),
     },
     {

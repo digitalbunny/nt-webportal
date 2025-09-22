@@ -9,6 +9,8 @@ import {
     Geography,
     ZoomableGroup,
 } from "react-simple-maps";
+import { MinusIcon } from "@heroicons/react/24/outline";
+import { PlusIcon } from "~/components/icons";
 
 interface LocationData {
     country: string;
@@ -52,6 +54,11 @@ const countryToISO: Record<string, string> = {
     "United States": "US",
 };
 
+type Position = {
+    coordinates: [number, number];
+    zoom: number;
+};
+
 const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
     data,
     highlightColor = "#4ade80",
@@ -60,6 +67,10 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
     height = "h-96",
 }) => {
     const [tooltipContent, setTooltipContent] = useState("");
+    const [position, setPosition] = useState<Position>({
+        coordinates: [20, 0],
+        zoom: 1.2,
+    });
 
     const isoToDataMap = data.reduce(
         (acc, item) => {
@@ -71,6 +82,20 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
         },
         {} as Record<string, LocationData>
     );
+
+    function handleZoomIn() {
+        if (position.zoom >= 5) return;
+        setPosition((pos) => ({ ...pos, zoom: pos.zoom * 1.5 }));
+    }
+
+    function handleZoomOut() {
+        if (position.zoom <= 1) return;
+        setPosition((pos) => ({ ...pos, zoom: pos.zoom / 1.5 }));
+    }
+
+    function handleMoveEnd(position: Position) {
+        setPosition(position);
+    }
 
     return (
         <div
@@ -94,7 +119,11 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
                         width: "100%",
                     }}
                 >
-                    <ZoomableGroup zoom={1.2} center={[20, 0]}>
+                    <ZoomableGroup
+                        center={position.coordinates as [number, number]}
+                        zoom={position.zoom}
+                        onMoveEnd={handleMoveEnd}
+                    >
                         <Geographies geography={geoUrl}>
                             {({ geographies }) =>
                                 geographies.map((geo) => {
@@ -180,6 +209,25 @@ const VisitorLocationsMap: FC<VisitorLocationsMapProps> = ({
                         {tooltipContent}
                     </div>
                 )}
+
+                <div
+                    className={
+                        "center border-primary-50 divide-primary-50 absolute right-4 bottom-4 divide-x overflow-hidden rounded-lg border bg-white"
+                    }
+                >
+                    <button
+                        onClick={handleZoomIn}
+                        className={"hover:bg-primary-100 cursor-pointer p-1"}
+                    >
+                        <PlusIcon className={"size-5"} />
+                    </button>
+                    <button
+                        onClick={handleZoomOut}
+                        className={"hover:bg-primary-100 cursor-pointer p-1"}
+                    >
+                        <MinusIcon className={"size-5"} />
+                    </button>
+                </div>
             </div>
         </div>
     );

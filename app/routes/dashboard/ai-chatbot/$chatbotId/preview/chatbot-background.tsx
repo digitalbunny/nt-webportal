@@ -20,10 +20,14 @@ const PreviewChatbotPage: FC<{ children: ReactNode }> = ({ children }) => {
     const defaultMessageTextColor = getContrastingTextColor(actualBrandColor);
 
     return (
-        <div className={"w-full rounded-2xl bg-gray-50 p-2"}>
+        <div
+            className={
+                "my-2 flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/30 bg-white/20 p-3 backdrop-blur-sm"
+            }
+        >
             <div
                 className={
-                    "relative overflow-hidden rounded-2xl bg-[#21292F] px-1 pt-4 pb-1"
+                    "relative flex h-full flex-col overflow-hidden rounded-2xl bg-[#21292F] px-1 pt-4 pb-1"
                 }
             >
                 <figure

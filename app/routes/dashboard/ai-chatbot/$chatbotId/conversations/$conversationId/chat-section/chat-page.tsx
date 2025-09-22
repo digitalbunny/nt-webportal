@@ -3,13 +3,10 @@ import MessageContentCard from "~/routes/dashboard/ai-chatbot/$chatbotId/convers
 import { RingSpinnerIcon } from "~/components/icons";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useGetMessageList } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/resources";
-import { useParams } from "react-router";
 
 const ChatPage = () => {
-    const { conversationId } = useParams();
-    const { messageList, isLoadingMessages } = useGetMessageList({
-        conversationId: conversationId,
-    });
+    const { hasMore, loadMoreRef, messageList, isLoadingMessages } =
+        useGetMessageList();
 
     const messagesContainerRef = useRef<HTMLDivElement>(null);
 
@@ -25,12 +22,12 @@ const ChatPage = () => {
         illustrationClassName: "h-44 w-auto",
         noDataText: `There is no messages found in this session at the moment.`,
         noDataTitle: "No Messages Available!",
-        shouldShow: !messageList?.data.length && !isLoadingMessages,
+        shouldShow: !messageList.length && !isLoadingMessages,
     });
 
     useEffect(() => {
         scrollToBottom();
-    }, [messageList?.data]);
+    }, [messageList]);
 
     return (
         <div
@@ -49,9 +46,21 @@ const ChatPage = () => {
                         <RingSpinnerIcon className={"size-12"} />
                     </div>
                 ) : (
-                    messageList?.data.map((message) => (
+                    messageList.map((message) => (
                         <MessageContentCard {...message} key={message.id} />
                     ))
+                )}
+                {hasMore && (
+                    <div
+                        ref={loadMoreRef}
+                        style={{ background: "transparent", height: "20px" }}
+                    >
+                        {isLoadingMessages && (
+                            <div className={"center"}>
+                                <RingSpinnerIcon className={"size-4"} />
+                            </div>
+                        )}
+                    </div>
                 )}
                 <EmptyState />
             </div>

@@ -23,7 +23,7 @@ const PreviewChatbotMessagesSection = () => {
         playSound,
     } = usePreviewContext();
     const { chatbotId } = useParams();
-    const [sessionId, setSessionId] = useState<string | undefined>();
+    const [sessionId, setSessionId] = useState<string | undefined>(session);
     const { defaultQuestions } = chatbotCustomization || {};
     const { brandColor } = customThemes;
     const formMethods = useForm<{ message: string }>({
@@ -51,8 +51,6 @@ const PreviewChatbotMessagesSection = () => {
             timestamp: dayjs().format(),
         });
 
-        console.log(["Preview Message +=====>"], formValues, currentSessionId);
-
         formMethods.reset();
         await submit(formValues, {
             action: `/dashboard/ai-chatbot/${chatbotId}/preview?sessionId=${currentSessionId}`,
@@ -61,27 +59,26 @@ const PreviewChatbotMessagesSection = () => {
     };
 
     useEffect(() => {
-        if (session) {
-            setSessionId(session);
-        }
         if (actionData) {
             setSession(actionData.session_id);
         }
-    }, [session, actionData]);
+    }, [actionData]);
 
     return (
-        <FormProvider {...formMethods}>
-            <form
-                onSubmit={formMethods.handleSubmit(onSubmit)}
-                className={
-                    "relative z-10 flex h-[60vh] flex-col items-center justify-end rounded-2xl bg-white px-2 pb-4"
-                }
-            >
-                {session && <MessagesSection session={session} />}
+        <div className={"flex h-full flex-col overflow-hidden"}>
+            <FormProvider {...formMethods}>
+                <form
+                    onSubmit={formMethods.handleSubmit(onSubmit)}
+                    className={
+                        "relative z-10 flex h-full flex-col items-center justify-end overflow-hidden rounded-2xl bg-white px-2 pb-4"
+                    }
+                >
+                    <MessagesSection session={session} />
 
-                <div className={"mb-4 flex w-full justify-end"}>
                     <div
-                        className={"mb-4 flex w-full flex-col items-end gap-2"}
+                        className={
+                            "flex w-[34vw] items-end gap-2 overflow-x-scroll px-4 pt-4 pb-2"
+                        }
                     >
                         {defaultQuestions?.map((message, index) => (
                             <button
@@ -91,8 +88,8 @@ const PreviewChatbotMessagesSection = () => {
                                 }
                                 key={index}
                                 className={cn(
-                                    "max-w-[250px] cursor-pointer rounded-xl border p-2 text-xs opacity-70",
-                                    "hover:opacity-100"
+                                    "rounded-xl border p-2 text-xs opacity-70",
+                                    "cursor-pointer whitespace-nowrap hover:opacity-100"
                                 )}
                                 style={{
                                     borderColor: brandColor,
@@ -103,14 +100,16 @@ const PreviewChatbotMessagesSection = () => {
                             </button>
                         ))}
                     </div>
-                </div>
-                <ChatbotInput onSubmit={onSubmit} />
-                <div className={"flex items-center gap-2"}>
-                    <div className={"text-sm text-zinc-400"}>Powered By</div>
-                    <img src={"/images/notify-logo-0.svg"} width={50} />
-                </div>
-            </form>
-        </FormProvider>
+                    <ChatbotInput onSubmit={onSubmit} />
+                    <div className={"flex items-center gap-2"}>
+                        <div className={"text-sm text-zinc-400"}>
+                            Powered By
+                        </div>
+                        <img src={"/images/notify-logo-0.svg"} width={50} />
+                    </div>
+                </form>
+            </FormProvider>
+        </div>
     );
 };
 
