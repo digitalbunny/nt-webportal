@@ -3,6 +3,7 @@ import { Outlet, useParams } from "react-router";
 import Tabs, { type TabProps } from "~/components/tabs/link-tabs";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import PageHeader from "~/components/page-header";
+import { QuestionIcon } from "~/components/icons";
 
 const tabs = (chatbotId: string): TabProps[] => [
     {
@@ -29,12 +30,12 @@ const tabs = (chatbotId: string): TabProps[] => [
     //     ),
     //     url: `/dashboard/ai-chatbot/${chatbotId}/training-data/texts`,
     // },
-    // {
-    //     icon: <QuestionIcon className="h-4.5 w-4.5" />,
-    //     name: "FAQs",
-    //     pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/training-data/faqs*"),
-    //     url: `/dashboard/ai-chatbot/${chatbotId}/training-data/faqs`,
-    // },
+    {
+        icon: <QuestionIcon className="h-4.5 w-4.5" />,
+        name: "FAQs",
+        pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/training-data/faqs*"),
+        url: `/dashboard/ai-chatbot/${chatbotId}/training-data/faqs`,
+    },
 ];
 
 const TrainingDataLayout = () => {

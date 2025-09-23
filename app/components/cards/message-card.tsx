@@ -15,7 +15,7 @@ const MessageCard = (props: MessageCardProps) => {
     const { reverse, className, textClassName, text, children, style } = props;
 
     const bubbleClass = twMerge(
-        "rounded-xl border border-gray-200 p-3 font-sans text-sm text-gray-800",
+        "rounded-xl p-3 font-sans text-sm text-gray-800",
         reverse ? "rounded-br-none" : "rounded-bl-none",
         textClassName
     );

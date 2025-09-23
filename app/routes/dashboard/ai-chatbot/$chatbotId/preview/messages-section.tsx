@@ -30,7 +30,7 @@ const MessagesSection: FC<{ session?: string }> = ({ session }) => {
 
     useEffect(() => {
         scrollToBottom();
-    }, [messageList?.length, addedMessage]);
+    }, [messageList, isSubmitting]);
 
     useEffect(() => {
         setIsLoading(isLoadingMessages || false);
@@ -51,7 +51,7 @@ const MessagesSection: FC<{ session?: string }> = ({ session }) => {
                 brandColor={customThemes?.botMessageBackground}
             />
             {addedMessage && <MessageContentCard {...addedMessage} />}
-            {messageList.map((message) => (
+            {messageList?.map((message) => (
                 <MessageContentCard key={message.id} {...message} />
             ))}
             <div className={"flex h-fit w-full flex-col-reverse py-4"}>

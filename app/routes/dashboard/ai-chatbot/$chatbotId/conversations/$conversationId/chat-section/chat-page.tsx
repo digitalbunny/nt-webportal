@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { cn } from "~/utils";
 import MessageContentCard from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/message-card";
 import { RingSpinnerIcon } from "~/components/icons";
 import { useEmptyState } from "~/hooks/useEmptyState";
@@ -27,7 +28,7 @@ const ChatPage = () => {
 
     useEffect(() => {
         scrollToBottom();
-    }, [messageList]);
+    }, []);
 
     return (
         <div
@@ -41,27 +42,23 @@ const ChatPage = () => {
                     "no-scrollbar flex size-full flex-col-reverse gap-6 overflow-y-scroll p-4"
                 }
             >
-                {isLoadingMessages ? (
-                    <div className={"center h-full"}>
-                        <RingSpinnerIcon className={"size-12"} />
-                    </div>
-                ) : (
-                    messageList.map((message) => (
-                        <MessageContentCard {...message} key={message.id} />
-                    ))
-                )}
-                {hasMore && (
-                    <div
-                        ref={loadMoreRef}
-                        style={{ background: "transparent", height: "20px" }}
-                    >
-                        {isLoadingMessages && (
-                            <div className={"center"}>
-                                <RingSpinnerIcon className={"size-4"} />
-                            </div>
-                        )}
-                    </div>
-                )}
+                {messageList.map((message) => (
+                    <MessageContentCard {...message} key={message.id} />
+                ))}
+                <div
+                    ref={loadMoreRef}
+                    className={cn("h-6 shrink-0 bg-transparent", {
+                        hidden:
+                            (!hasMore && !isLoadingMessages) ||
+                            !messageList.length,
+                    })}
+                >
+                    {isLoadingMessages && (
+                        <div className={"center"}>
+                            <RingSpinnerIcon className={"size-4"} />
+                        </div>
+                    )}
+                </div>
                 <EmptyState />
             </div>
         </div>

@@ -1,5 +1,5 @@
-import VisitorLocations from "~/components/visitors-location";
-import VisitorLocationsMap from "~/components/world-map";
+import VisitorLocations from "~/routes/dashboard/ai-chatbot/$chatbotId/analysis/visitors-location";
+import VisitorLocationsMap from "~/routes/dashboard/ai-chatbot/$chatbotId/analysis/world-map";
 
 const ExampleVisitorLocations = () => {
     const visitorData = [

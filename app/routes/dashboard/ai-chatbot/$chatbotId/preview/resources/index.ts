@@ -30,11 +30,15 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
         TokenRequirement.NOT_REQUIRED
     );
     const chatbotId = params.chatbotId;
-    const { sessionId } = parseSearchParams(request.url);
+    const parsedParams = parseSearchParams(request.url);
+    const { sessionId } = parsedParams;
+
+    if (!sessionId) return;
 
     return await apiRequest.get<MessageListType>(
         `/sessions/${chatbotId}/${sessionId}/messages`,
-        MessageListSchema
+        MessageListSchema,
+        parsedParams
     );
 };
 
@@ -66,7 +70,7 @@ export const useGetPreviewMessageList = (
             const uniqueNewMessages = data.data.filter(
                 (msg) => !existingIds.has(msg.id)
             );
-            return [...uniqueNewMessages, ...prev];
+            return [...prev, ...uniqueNewMessages];
         });
 
         setHasMore(page < data.pagination.total);
@@ -104,6 +108,16 @@ export const useGetPreviewMessageList = (
             observer.disconnect();
         };
     }, [loadMore, hasMore, isLoading]);
+
+    if (!sessionId) {
+        return {
+            hasMore: false,
+            isLoadingMessages: false,
+            loadMoreRef: { current: null },
+            messageList: [],
+            ...rest,
+        };
+    }
 
     return {
         hasMore,

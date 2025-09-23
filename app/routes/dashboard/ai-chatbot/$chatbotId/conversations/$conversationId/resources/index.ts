@@ -68,7 +68,7 @@ export const useGetMessageList = (fetchOptions?: MessageOptions) => {
             const uniqueNewMessages = data.data.filter(
                 (msg) => !existingIds.has(msg.id)
             );
-            return [...uniqueNewMessages, ...prev];
+            return [...prev, ...uniqueNewMessages];
         });
 
         setHasMore(page < data.pagination.total);

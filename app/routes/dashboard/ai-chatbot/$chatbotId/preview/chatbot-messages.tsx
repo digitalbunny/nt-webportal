@@ -1,5 +1,5 @@
 import { FormProvider, useForm } from "react-hook-form";
-import { useActionData, useParams } from "react-router";
+import { Link, useActionData, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import ChatbotInput from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/chatbot-input";
 import { cn } from "~/utils/cn";
@@ -77,7 +77,7 @@ const PreviewChatbotMessagesSection = () => {
 
                     <div
                         className={
-                            "flex w-[34vw] items-end gap-2 overflow-x-scroll px-4 pt-4 pb-2"
+                            "flex w-full items-end gap-2 overflow-x-scroll pt-4 pb-2"
                         }
                     >
                         {defaultQuestions?.map((message, index) => (
@@ -101,11 +101,33 @@ const PreviewChatbotMessagesSection = () => {
                         ))}
                     </div>
                     <ChatbotInput onSubmit={onSubmit} />
-                    <div className={"flex items-center gap-2"}>
-                        <div className={"text-sm text-zinc-400"}>
-                            Powered By
+                    <div className={"flex items-center justify-center gap-1"}>
+                        <div
+                            className={
+                                "text-[13px] tracking-tight text-zinc-400"
+                            }
+                        >
+                            Powered by
                         </div>
-                        <img src={"/images/notify-logo-0.svg"} width={50} />
+                        <Link
+                            to={"https://notify.africa"}
+                            rel={"noreferrer"}
+                            target={"_blank"}
+                            className={
+                                "hover:text-primary-800 text-secondary-600 text-sm font-bold"
+                            }
+                        >
+                            notify.africa
+                        </Link>
+                        <div
+                            className={
+                                "bg-primary-100 ml-1 rounded-full px-2 py-1 text-[9px] tracking-widest"
+                            }
+                        >
+                            <span className={"text-primary-800 font-bold"}>
+                                BETA
+                            </span>
+                        </div>
                     </div>
                 </form>
             </FormProvider>

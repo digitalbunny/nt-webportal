@@ -17,7 +17,6 @@ import DefaultQuestions from "~/routes/dashboard/ai-chatbot/new/customize-chatbo
 import { Fragment } from "react";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
-import PageHeader from "~/components/page-header";
 import renderFormField from "~/utils/render-form-field";
 import { RingSpinnerIcon } from "~/components/icons";
 import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
@@ -84,13 +83,7 @@ const CustomizeChatbotForm = () => {
             }
         >
             <FormProvider {...formMethods}>
-                <PageHeader
-                    title={"Styling"}
-                    description={""}
-                    className={"px-8 pt-4 pb-2"}
-                    titleClassName={""}
-                />
-                <div className={"flex w-full justify-center"}>
+                <div className={"flex h-full w-full justify-center py-4"}>
                     <form
                         className="flex h-full w-full max-w-screen-xl gap-12 px-8"
                         onSubmit={formMethods.handleSubmit(onSubmit)}

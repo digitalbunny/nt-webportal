@@ -22,7 +22,7 @@ const VisitorLocations: FC<VisitorLocationsProps> = ({
     return (
         <div
             className={cn(
-                "w-full max-w-md rounded-2xl bg-white p-6 shadow-sm",
+                "w-full max-w-md rounded-2xl border border-gray-100 bg-white p-6",
                 wrapperClassName
             )}
         >
