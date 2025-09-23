@@ -2,9 +2,9 @@ name: Staging Deployment Workflow
 
 on:
   push:
-    branches: ["develop"]
+    branches: ["notify-v2.1"]
   pull_request:
-    branches: ["develop"]
+    branches: ["notify-v2.1"]
 
 
 env:
@@ -38,7 +38,7 @@ jobs:
 
   deploy-to-staging:
     needs: lint-and-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/notify-v2.1'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -71,8 +71,8 @@ jobs:
             cd ${{ env.PROJECT_PATH }}
             echo "Fetching latest code..."
             git fetch --all
-            git checkout develop
-            git reset --hard origin/develop
+            git checkout notify-v2.1
+            git reset --hard origin/notify-v2.1
             git pull --rebase --autostash
             echo "Installing dependencies..."
             pnpm install --frozen-lockfile
