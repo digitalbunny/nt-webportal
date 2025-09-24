@@ -46,25 +46,23 @@ const ConversationDetails = () => {
                             {chatbotStyles?.data.chatbotName || "Bot"} is Active
                         </h1>
                     </div>
-                    <div className={"flex gap-4"}>
-                        <Link
-                            to={"failed-queries"}
-                            className={"flex items-center gap-1"}
-                        >
-                            <IconButton
-                                icon={
-                                    <ExclamationTriangleIcon
-                                        className={
-                                            "!border-none !p-0 text-amber-500"
-                                        }
-                                    />
-                                }
-                            />
-                            <span className={"text-primary-400 text-sm"}>
-                                {failedQueriesList?.data.length}
-                            </span>
-                        </Link>
-                    </div>
+                    {failedQueriesList?.data?.length ? (
+                        <div className="flex gap-4">
+                            <Link
+                                to="failed-queries"
+                                className="flex items-center gap-1"
+                            >
+                                <IconButton
+                                    icon={
+                                        <ExclamationTriangleIcon className="!border-none !p-0 text-amber-500" />
+                                    }
+                                />
+                                <span className="text-primary-400 text-sm">
+                                    {failedQueriesList.data.length}
+                                </span>
+                            </Link>
+                        </div>
+                    ) : null}
                 </div>
                 <ChatPage />
             </div>
