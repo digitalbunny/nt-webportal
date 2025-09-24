@@ -15,22 +15,22 @@ export const useManageFAQForm = () => {
     const {
         handleSubmit,
         register,
-        control,
         formState: { errors },
+        reset,
     } = useForm<FAQFormType>({
         resolver: zodResolver(FAQFormSchema),
     });
 
+    console.log("errors", errors);
+
     const fields: FormField<FAQFormType>[] = [
         {
-            control,
             hasError: !!errors.answer?.message,
             name: "question",
             placeholder: "Enter your question",
             register,
         },
         {
-            control,
             hasError: !!errors.answer?.message,
             inputType: "textarea",
             name: "answer",
@@ -39,5 +39,5 @@ export const useManageFAQForm = () => {
         },
     ];
 
-    return { fields, handleSubmit };
+    return { fields, handleSubmit, reset };
 };
