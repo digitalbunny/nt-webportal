@@ -35,7 +35,7 @@ const FAQList = () => {
                         </div>
 
                         {faqs.map((faq) => (
-                            <FaqListCard key={faq.id} {...faq} />
+                            <FaqListCard key={faq.id} faq={faq} />
                         ))}
                     </div>
                 )}
