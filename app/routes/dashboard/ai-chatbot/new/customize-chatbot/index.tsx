@@ -1,4 +1,4 @@
-import { type ActionFunctionArgs, useSubmit } from "react-router";
+import { type ActionFunctionArgs, useNavigate } from "react-router";
 import {
     ApiRequest,
     HttpClientType,
@@ -8,24 +8,27 @@ import {
     useManageCustomizeChatBotForm,
 } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
 import { FormProvider, type SubmitHandler } from "react-hook-form";
-import React, { Fragment } from "react";
+import {
+    useNavigationState,
+    useSearchParamsState,
+    useSubmitData,
+} from "r3-utils/hooks";
 import { Accordion } from "~/components/accordion";
 import BasicButton from "~/components/buttons/basic-button";
 import ChatBehaviour from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-behaviour";
 import ChatUi from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/chat-ui";
 import ColoursTheme from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/colours-theme";
 import DefaultQuestions from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/default-questions";
-import LinkButton from "~/components/buttons/link-button";
+import { Fragment } from "react";
+import { GeneralErrorBoundary } from "~/components/error-boundary";
+import { parseSearchParams } from "r3-utils/utils";
 import renderFormField from "~/utils/render-form-field";
 import { useGetChatbotStyleFromCustomization } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/resources";
-import { useNavigationState } from "r3-utils/hooks";
 import WelcomeMessage from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/welcome-message";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
-
-    const url = new URL(request.url);
-    const chatbotId = url.searchParams.get("chatbot_id");
+    const { chatbotId } = parseSearchParams(request.url);
 
     if (!chatbotId) {
         throw new Error("Chatbot ID is required in search params");
@@ -39,13 +42,15 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 const CustomizeChatbotForm = () => {
-    const { chatbotStyles } = useGetChatbotStyleFromCustomization();
+    const [searchParams] = useSearchParamsState<{ chatbotId: string }>();
+    const { chatbotStyles } = useGetChatbotStyleFromCustomization(searchParams);
+    const navigate = useNavigate();
 
     const { chatbotStyle, fields, formMethods } = useManageCustomizeChatBotForm(
         { chatbotStyle: chatbotStyles?.data }
     );
 
-    const submit = useSubmit();
+    const submit = useSubmitData();
     const { isSubmitting } = useNavigationState();
 
     const onSubmit: SubmitHandler<CustomizeChatbotFormType> = async (
@@ -69,16 +74,13 @@ const CustomizeChatbotForm = () => {
                 values.welcomeMessage || `Welcome to ${values.chatbotName}`,
         };
 
-        await submit(JSON.stringify(transformedData), {
-            encType: "application/json",
-            method: "post",
-        });
+        await submit(transformedData);
     };
 
     return (
         <FormProvider {...formMethods}>
             <form
-                className="flex h-full items-stretch gap-4"
+                className="flex h-full w-[64rem] gap-4"
                 onSubmit={formMethods.handleSubmit(onSubmit)}
             >
                 <div className="flex flex-1 flex-col space-y-8 overflow-y-scroll">
@@ -117,13 +119,14 @@ const CustomizeChatbotForm = () => {
                         </div>
                     </div>
                     <div className="mt-auto flex justify-end gap-2 pb-0.5">
-                        <LinkButton
+                        <BasicButton
+                            type={"button"}
+                            onClick={() => navigate(-1)}
                             intent="ghost"
-                            href="/dashboard/ai-chatbot"
                             className="border-none text-sm font-semibold shadow-sm"
                         >
                             Cancel
-                        </LinkButton>
+                        </BasicButton>
                         <BasicButton
                             intent="primary"
                             className="border-none text-sm font-semibold"
@@ -143,3 +146,4 @@ const CustomizeChatbotForm = () => {
 };
 
 export default CustomizeChatbotForm;
+export const ErrorBoundary = () => <GeneralErrorBoundary />;

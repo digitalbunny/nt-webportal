@@ -37,7 +37,7 @@ const Profile = () => {
     };
 
     return (
-        <div className="space-y-8 p-8">
+        <div className="flex h-full flex-col space-y-8 p-8">
             <form
                 className="grid grid-cols-1 gap-5 lg:grid-cols-2"
                 onSubmit={handleSubmit(onSubmit)}

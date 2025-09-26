@@ -1,4 +1,4 @@
-import { type ActionFunctionArgs, useSubmit } from "react-router";
+import { type ActionFunctionArgs, useNavigate, useSubmit } from "react-router";
 import {
     ApiRequest,
     HttpClientType,
@@ -17,8 +17,6 @@ import DefaultQuestions from "~/routes/dashboard/ai-chatbot/new/customize-chatbo
 import { Fragment } from "react";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
-import LinkButton from "~/components/buttons/link-button";
-import PageHeader from "~/components/page-header";
 import renderFormField from "~/utils/render-form-field";
 import { RingSpinnerIcon } from "~/components/icons";
 import { useGetChatbotStyleFromStyling } from "~/routes/dashboard/ai-chatbot/$chatbotId/styling/resources";
@@ -40,6 +38,7 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 const CustomizeChatbotForm = () => {
     const { chatbotStyles, isLoadingChatbotStyles } =
         useGetChatbotStyleFromStyling();
+    const navigate = useNavigate();
 
     const { fields, formMethods, chatbotStyle } = useManageCustomizeChatBotForm(
         { chatbotStyle: chatbotStyles?.data }
@@ -84,13 +83,7 @@ const CustomizeChatbotForm = () => {
             }
         >
             <FormProvider {...formMethods}>
-                <PageHeader
-                    title={"Styling"}
-                    description={""}
-                    className={"px-8 pt-4 pb-2"}
-                    titleClassName={""}
-                />
-                <div className={"flex w-full justify-center"}>
+                <div className={"flex h-full w-full justify-center py-4"}>
                     <form
                         className="flex h-full w-full max-w-screen-xl gap-12 px-8"
                         onSubmit={formMethods.handleSubmit(onSubmit)}
@@ -133,13 +126,14 @@ const CustomizeChatbotForm = () => {
                                 </div>
                             </div>
                             <div className="flex justify-end gap-2 pb-2">
-                                <LinkButton
+                                <BasicButton
                                     intent="ghost"
-                                    href="/dashboard/ai-chatbot"
+                                    type={"button"}
+                                    onClick={() => navigate(-1)}
                                     className="border-none text-sm font-semibold shadow-sm"
                                 >
                                     Cancel
-                                </LinkButton>
+                                </BasicButton>
                                 <BasicButton
                                     intent="primary"
                                     className="border-none text-sm font-semibold"

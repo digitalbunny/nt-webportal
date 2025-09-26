@@ -45,6 +45,7 @@ export const useTrainingProgressStatusContext = () => {
 };
 
 const SUCCESS_SOUND = "/audio.mp3";
+const MESSAGE_INTERVAL = 3000;
 
 const TrainingProgressStatusProvider: FC<
     TrainingProgressStatusContextProps
@@ -64,6 +65,7 @@ const TrainingProgressStatusProvider: FC<
     );
 
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const messageIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
     const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
     const [showSuccess, setShowSuccess] = useState(false);
@@ -97,41 +99,35 @@ const TrainingProgressStatusProvider: FC<
             setShowSuccess(false);
             return;
         }
-
         setTrainingProgress(trainingStatus || undefined);
 
         if (trainingStatus === CHATBOT_STATUS.SUCCESS) {
             setShowSuccess(true);
             playSound(SUCCESS_SOUND);
-
-            if (knowledgeId) {
-                setKnowledgeId(null);
-            }
+            setTimeout(() => setKnowledgeId(null), 5000);
         } else if (trainingStatus === CHATBOT_STATUS.FAILED) {
             setShowSuccess(false);
+            setTrainingProgress(trainingStatus || CHATBOT_STATUS.FAILED);
+            setTimeout(() => setKnowledgeId(null), 5000);
         }
 
-        let messageInterval: NodeJS.Timeout | undefined;
-        if (
-            trainingStatus !== CHATBOT_STATUS.SUCCESS &&
-            trainingStatus !== CHATBOT_STATUS.FAILED
-        ) {
-            messageInterval = setInterval(() => {
-                setCurrentMessageIndex(
-                    (prevIndex) => (prevIndex + 1) % trainingMessages.length
-                );
-            }, 3000);
+        if (trainingStatus === CHATBOT_STATUS.PENDING && !sseError) {
+            if (!messageIntervalRef.current) {
+                messageIntervalRef.current = setInterval(() => {
+                    setCurrentMessageIndex(
+                        (prevIndex) => (prevIndex + 1) % trainingMessages.length
+                    );
+                }, MESSAGE_INTERVAL);
+            }
+        } else if (messageIntervalRef.current) {
+            clearInterval(messageIntervalRef.current);
+            messageIntervalRef.current = null;
         }
-
-        if (sseError) setKnowledgeId(null);
 
         return () => {
-            if (messageInterval) {
-                clearInterval(messageInterval);
-            }
-            if (audioRef.current) {
-                audioRef.current.pause();
-                audioRef.current = null;
+            if (messageIntervalRef.current) {
+                clearInterval(messageIntervalRef.current);
+                messageIntervalRef.current = null;
             }
         };
     }, [trainingStatus]);
@@ -152,6 +148,15 @@ const TrainingProgressStatusProvider: FC<
                 audioRef.current = null;
             }
         };
+    }, []);
+
+    useEffect(() => {
+        if (sseError) {
+            console.log(["!!!!!!"], sseError);
+            if (sseError == "Knowledge not found") {
+                setKnowledgeId(null);
+            }
+        }
     }, []);
 
     const value = useMemo<TrainingProgressStatusContextType>(

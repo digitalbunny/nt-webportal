@@ -8,15 +8,13 @@ import { useSubmitData } from "r3-utils/hooks";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
-    const { chatbotId } = params;
-    const url = new URL(request.url);
-    const knowledge_id = url.searchParams.get("knowledge_id");
+    const { chatbotId, linkId } = params;
 
-    if (!knowledge_id) {
+    if (!linkId) {
         throw new Error("Knowledge ID is required");
     }
 
-    return await apiRequest.remove(`/knowledge/${knowledge_id}`, {
+    return await apiRequest.remove(`/knowledge/${linkId}`, {
         onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links`,
         onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/links`,
         successMessage: "Successfully deleted training data!",
@@ -35,10 +33,9 @@ export function useDeleteTrainingData() {
             title: "Deletion",
             type: "danger",
         });
-
         if (confirmed) {
-            submit(null, {
-                action: `/dashboard/ai-chatbot/${chatbotId}/training-data/links/delete?knowledge_id=${knowledgeId}`,
+            await submit(null, {
+                action: `/dashboard/ai-chatbot/${chatbotId}/training-data/links/delete/${knowledgeId}`,
                 method: "DELETE",
             });
         }

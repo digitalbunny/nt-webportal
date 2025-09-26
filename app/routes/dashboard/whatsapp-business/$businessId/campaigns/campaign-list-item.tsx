@@ -8,7 +8,7 @@ import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/
 import type { WBCampaignType } from "~/routes/dashboard/whatsapp-business/$businessId/campaigns/resources";
 
 const CampaignListItem: FC<WBCampaignType> = (campaign) => {
-    const { handleDelete, isDeletingKnowledge } = useDeleteTrainingData();
+    const { handleDelete } = useDeleteTrainingData();
 
     return (
         <TableRow rowId={String(campaign.id)}>
@@ -22,7 +22,6 @@ const CampaignListItem: FC<WBCampaignType> = (campaign) => {
             <TableCell>
                 <div className={"flex gap-2"}>
                     <IconButton
-                        loading={isDeletingKnowledge}
                         title={"Delete"}
                         className={"bg-secondary-50 p-1 text-red-500"}
                         onClick={() => handleDelete(String(campaign.id))}

@@ -10,7 +10,7 @@ import { cn } from "~/utils";
 import ConversationListLoading from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/conversation-list-loading";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import InsureData from "~/components/insure-data";
-import { MessageIcon2 } from "~/components/icons";
+import Pagination from "~/components/pagination";
 import SearchBox from "~/components/search-box";
 import { serializeQueryParams } from "r3-utils/utils";
 import { useEmptyState } from "~/hooks/useEmptyState";
@@ -21,20 +21,22 @@ const ConversationList: FC<{ searchParams: ConversationOptions }> = ({
 }) => {
     const navigate = useNavigate();
     const { conversationId } = useParams();
+    const queryParams = serializeQueryParams({ ...searchParams });
 
     const { conversationList, isLoadingConversations } =
         useGetConversationList(searchParams);
 
     useEffect(() => {
         if (conversationList?.data.length && !conversationId) {
-            navigate(String(conversationList?.data[0].sessionId), {
+            navigate(`${conversationList?.data[0].sessionId}?${queryParams}`, {
                 replace: true,
             });
         }
     }, [conversationList?.data]);
 
     const EmptyState = useEmptyState({
-        illustration: MessageIcon2,
+        illustration: "/images/empty-chat.png",
+        illustrationClassName: "h-24 w-auto",
         noDataText: `There are no conversations at the moment.`,
         noDataTitle: "No Conversations Available!",
         shouldShow: !conversationList?.data.length && !isLoadingConversations,
@@ -50,19 +52,28 @@ const ConversationList: FC<{ searchParams: ConversationOptions }> = ({
                 loading={isLoadingConversations}
                 loadingElement={<ConversationListLoading />}
             >
-                {(conversationList) => (
+                {(conversations) => (
                     <div
                         className={
                             "flex h-full flex-col overflow-y-scroll pt-4"
                         }
                     >
-                        {conversationList.map((conversation) => (
+                        {conversations.map((conversation) => (
                             <ConversationCard
                                 key={conversation.sessionId}
                                 {...conversation}
                             />
                         ))}
                         <EmptyState className={"px-2"} />
+                        <div className={"p-4"}>
+                            <Pagination
+                                displaySize={2}
+                                currentPage={Number(searchParams.page) || 1}
+                                totalPages={
+                                    conversationList?.pagination.total || 1
+                                }
+                            />
+                        </div>
                     </div>
                 )}
             </InsureData>
@@ -95,7 +106,8 @@ export const ConversationCard: FC<ConversationType> = (conversation) => {
             <div className={"flex flex-col gap-2"}>
                 <div className={"flex flex-col"}>
                     <h1 className={"w-40 truncate text-sm font-bold"}>
-                        {conversation.sessionId}
+                        {conversation.title ||
+                            `New Chat - ${conversation.lastUpdate}`}
                     </h1>
                     <p className={"line-clamp-1 text-xs overflow-ellipsis"}>
                         {conversation.lastMessage}

@@ -18,14 +18,16 @@ const ProfileLayout = () => {
 
     return (
         <AuthLayout authUser={user}>
-            <InfoBanner />
-            <AlertContainer />
-            <Navbar user={user} />
+            <section className={"flex h-screen flex-col"}>
+                <InfoBanner />
+                <AlertContainer />
+                <Navbar user={user} />
 
-            <section className={"relative flex h-screen"}>
-                <Sidebar />
-                <section className="flex h-auto flex-1 flex-col overflow-y-scroll">
-                    <Outlet />
+                <section className={"relative flex h-full overflow-hidden"}>
+                    <Sidebar />
+                    <section className="flex h-full flex-1 flex-col overflow-y-scroll">
+                        <Outlet />
+                    </section>
                 </section>
             </section>
         </AuthLayout>

@@ -3,7 +3,7 @@ import { type ActionFunctionArgs } from "react-router";
 import { ApiRequest } from "~/utils/api-request/api-request.server";
 import ChatbotInput from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/chat-message-input";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
-import { MessageContentCard } from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/chat-page";
+import MessageContentCard from "~/routes/dashboard/ai-chatbot/$chatbotId/conversations/$conversationId/chat-section/message-card";
 import { RingSpinnerIcon } from "~/components/icons";
 import { useGetWBMessageList } from "~/routes/dashboard/whatsapp-business/$businessId/conversations/$conversationId/resources";
 

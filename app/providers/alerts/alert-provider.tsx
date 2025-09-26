@@ -7,10 +7,9 @@ import React, {
     useState,
 } from "react";
 import type { BadgeType } from "~/types";
-import { getIconAndColor } from "~/providers/alerts/modal-message-center";
-
 import BasicButton from "~/components/buttons/basic-button";
 import Hide from "~/components/hide";
+import { useNavigationState } from "r3-utils/hooks";
 
 export const randomId = () => Math.random().toString(36).slice(2);
 
@@ -52,6 +51,7 @@ const AlertContext = createContext<IAlertContext | null>(null);
 
 export const AlertProvider: FC<{ children: ReactNode }> = ({ children }) => {
     const [alerts, setAlerts] = useState<IAlert[]>([]);
+    const { isSubmitting } = useNavigationState();
 
     async function handleClose(al: IAlert, action: string) {
         const alertId = al.id;
@@ -75,7 +75,7 @@ export const AlertProvider: FC<{ children: ReactNode }> = ({ children }) => {
             hideCloseButton: false,
             id: randomId(),
             message: "The action cannot be undone",
-            okayText: "Yes, continue",
+            okayText: "Yes, continue.",
             open: true,
             size: "md",
             title: "Are you sure?",
@@ -95,30 +95,30 @@ export const AlertProvider: FC<{ children: ReactNode }> = ({ children }) => {
     };
 
     function renderActions(alert: IAlert): ReactElement {
-        const { buttonClass } = getIconAndColor(alert.type);
-
         return (
-            <div className="flex gap-4">
+            <>
                 <Hide condition={alert.hideCloseButton}>
                     <BasicButton
-                        intent="ghost"
+                        loading={isSubmitting}
                         onClick={() => handleClose(alert, alert.actions[0])}
                         type="button"
-                        className="focus:outline-none"
+                        intent={"secondary"}
+                        className="hover:text-primary-800 w-full rounded-full border border-gray-300 bg-white p-3 text-sm font-medium text-gray-900 shadow-sm hover:bg-gray-50"
                     >
                         {alert.cancelText}
                     </BasicButton>
                 </Hide>
 
                 <BasicButton
-                    intent="primary"
+                    loading={isSubmitting}
                     onClick={() => handleClose(alert, alert.actions[1])}
                     type="button"
-                    className={`inline-flex ${buttonClass}`}
+                    intent={"primary"}
+                    className={`bg-primary-900 w-full rounded-full p-3 text-sm font-medium text-white shadow-sm`}
                 >
                     {alert.okayText}
                 </BasicButton>
-            </div>
+            </>
         );
     }
 

@@ -5,6 +5,8 @@ import {
 import { DateTimeSchema, PaginatedListSchema } from "~/utils/zod-common";
 import { type FetchOptionsWithoutResource, useFetch } from "r3-utils/cache";
 import { type LoaderFunctionArgs, useParams } from "react-router";
+import { parseSearchParams, serializeQueryParams } from "r3-utils/utils";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
 import { z } from "zod";
 
@@ -28,10 +30,12 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
     const conversationId = params.conversationId;
     const chatbotId = params.chatbotId;
+    const parsedParams = parseSearchParams(request.url);
 
     return await apiRequest.get<ConversationMessageListType>(
         `/sessions/${chatbotId}/${conversationId}/messages`,
-        ConversationMessageListSchema
+        ConversationMessageListSchema,
+        parsedParams
     );
 };
 
@@ -39,19 +43,75 @@ export type MessageOptions = FetchOptionsWithoutResource & {
     conversationId: string | undefined;
 };
 
-export const useGetMessageList = (options?: MessageOptions) => {
-    const { conversationId, ...fetchOptions } = options ?? {};
+export const useGetMessageList = (fetchOptions?: MessageOptions) => {
+    const [messages, setMessages] = useState<ConversationMessageType[]>([]);
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
+    const observerRef = useRef<IntersectionObserver | null>(null);
+    const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
-    const { chatbotId } = useParams();
+    const { chatbotId, conversationId: sessionId } = useParams();
+
+    const queryParams = serializeQueryParams({ page, sessionId });
 
     const { data, isLoading, ...rest } = useFetch<typeof loader>({
         ...fetchOptions,
-        resource: `/dashboard/ai-chatbot/${chatbotId}/conversations/${conversationId}/resources`,
+        enabled: !!sessionId,
+        resource: `/dashboard/ai-chatbot/${chatbotId}/conversations/${sessionId}/resources?${queryParams}`,
     });
 
+    useEffect(() => {
+        if (!data) return;
+
+        setMessages((prev) => {
+            const existingIds = new Set(prev.map((msg) => msg.id));
+            const uniqueNewMessages = data.data.filter(
+                (msg) => !existingIds.has(msg.id)
+            );
+            return [...prev, ...uniqueNewMessages];
+        });
+
+        setHasMore(page < data.pagination.total);
+    }, [data, page]);
+
+    useEffect(() => {
+        if (!sessionId) return;
+        setMessages([]);
+        setPage(1);
+        setHasMore(false);
+    }, [sessionId]);
+
+    const loadMore = useCallback(() => {
+        if (!isLoading && hasMore) {
+            setPage((prev) => prev + 1);
+        }
+    }, [isLoading, hasMore]);
+
+    useEffect(() => {
+        if (!loadMoreRef.current) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting && hasMore && !isLoading) {
+                    loadMore();
+                }
+            },
+            { threshold: 0.1 }
+        );
+
+        observer.observe(loadMoreRef.current);
+        observerRef.current = observer;
+
+        return () => {
+            observer.disconnect();
+        };
+    }, [loadMore, hasMore, isLoading]);
+
     return {
+        hasMore,
         isLoadingMessages: isLoading,
-        messageList: data,
+        loadMoreRef,
+        messageList: messages,
         ...rest,
     };
 };

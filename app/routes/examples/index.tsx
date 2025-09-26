@@ -12,6 +12,7 @@ import ExampleInputs from "~/routes/examples/example-inputs";
 import ExampleMenus from "~/routes/examples/example-menus";
 import ExampleModals from "~/routes/examples/example-modals";
 import ExamplePagination from "~/routes/examples/example-pagination";
+import ExampleVisitorLocations from "./example-visitor-location";
 
 export type BlockProps = {
     title: string;
@@ -95,6 +96,9 @@ const Examples = () => {
 
                 <Block title="Charts">
                     <ExampleCharts />
+                </Block>
+                <Block title="Expandables">
+                    <ExampleVisitorLocations />
                 </Block>
             </div>
         </div>

@@ -1,14 +1,18 @@
-import { DownloadIcon, RetrainIcon, TrashIcon } from "~/components/icons";
+import { DownloadIcon, TrashIcon } from "~/components/icons";
 import React, { type FC } from "react";
 import { TableCell, TableRow } from "~/components/table-v2";
 import Badge from "~/components/badge";
 import type { DocumentType } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/resources";
 import IconButton from "~/components/buttons/icon-button";
-
 import { useDeleteTrainingData } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/documents/delete/$documentId";
+import { useNavigationState } from "r3-utils/hooks";
 
 const DocumentListItem: FC<DocumentType> = (document) => {
-    const { handleDelete, isDeletingKnowledge } = useDeleteTrainingData();
+    const { handleDelete } = useDeleteTrainingData();
+    const { isBusy, headingLocation } = useNavigationState();
+
+    const isDeletingKnowledge =
+        isBusy && headingLocation?.includes(document.id);
 
     return (
         <TableRow rowId={document.id}>
@@ -39,11 +43,6 @@ const DocumentListItem: FC<DocumentType> = (document) => {
                         title={"Download"}
                         className={"bg-secondary-50 p-1"}
                         icon={<DownloadIcon className={"size-5"} />}
-                    />
-                    <IconButton
-                        title={"Retrain"}
-                        className={"bg-secondary-50 p-1"}
-                        icon={<RetrainIcon className={"size-5"} />}
                     />
                 </div>
             </TableCell>

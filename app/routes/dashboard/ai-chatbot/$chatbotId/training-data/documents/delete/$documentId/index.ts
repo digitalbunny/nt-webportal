@@ -1,14 +1,10 @@
-import {
-    type ActionFunctionArgs,
-    useParams,
-    useResolvedPath,
-} from "react-router";
+import { type ActionFunctionArgs, useParams } from "react-router";
 import {
     ApiRequest,
     HttpClientType,
 } from "~/utils/api-request/api-request.server";
-import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import { useAlerts } from "~/providers/alerts";
+import { useSubmitData } from "r3-utils/hooks";
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
     const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
@@ -29,10 +25,6 @@ export function useDeleteTrainingData() {
     const { confirm } = useAlerts();
     const { chatbotId } = useParams();
     const submit = useSubmitData();
-    const { pathname } = useResolvedPath("");
-    const { isBusy, headingLocation } = useNavigationState();
-
-    const isDeletingKnowledge = isBusy && headingLocation === pathname;
 
     async function handleDelete(knowledgeId: string) {
         const confirmed = await confirm({
@@ -50,5 +42,5 @@ export function useDeleteTrainingData() {
         }
     }
 
-    return { handleDelete, isDeletingKnowledge };
+    return { handleDelete };
 }

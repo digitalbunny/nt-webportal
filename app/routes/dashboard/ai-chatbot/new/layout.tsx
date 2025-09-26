@@ -5,7 +5,7 @@ import React from "react";
 
 const NewChatbotLayout = () => {
     return (
-        <section>
+        <section className={"flex h-full flex-col"}>
             <div className="shrink-0 px-8 py-4">
                 <LinkButton
                     href="/dashboard/ai-chatbot"
@@ -16,7 +16,7 @@ const NewChatbotLayout = () => {
                     Back to AI Chatbots
                 </LinkButton>
             </div>
-            <div className="mx-auto max-w-4xl flex-1 overflow-y-auto">
+            <div className="center h-full w-full overflow-y-auto pb-12">
                 <Outlet />
             </div>
         </section>

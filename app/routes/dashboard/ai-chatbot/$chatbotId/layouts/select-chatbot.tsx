@@ -54,7 +54,7 @@ export const ChatbotSelection = () => {
                         "items-between w-full cursor-pointer rounded-lg py-1 hover:text-neutral-400"
                     }
                 >
-                    <p className={"font-medium"}>
+                    <p className={"line-clamp-1 font-medium"}>
                         {selectedChatbot?.label || "Select Chatbot"}
                     </p>
                     <ChevronUpDownIcon className={"size-4"} />

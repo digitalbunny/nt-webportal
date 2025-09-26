@@ -2,6 +2,7 @@ import {
     AnalysisIcon,
     IntegrationIcon,
     MessageIcon,
+    PreviewIcon,
     StylingIcon,
     TrainingDataIcon,
 } from "~/components/icons";
@@ -19,6 +20,12 @@ export const aiMenu = (chatbotId: string): Menu[] => [
         link: `/dashboard/ai-chatbot/${chatbotId}/analysis`,
         name: "Analysis",
         pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/analysis*"),
+    },
+    {
+        icon: <PreviewIcon className="size-5" />,
+        link: `/dashboard/ai-chatbot/${chatbotId}/preview`,
+        name: "Preview",
+        pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/preview*"),
     },
 ];
 

@@ -75,7 +75,7 @@ const Pagination = (props: PaginationProps) => {
     }, [props.totalPages, currentPage]);
 
     return (
-        <Hide condition={props.totalPages < 1}>
+        <Hide condition={props.totalPages <= 1}>
             <div
                 className={twMerge(
                     "flex items-center justify-center",

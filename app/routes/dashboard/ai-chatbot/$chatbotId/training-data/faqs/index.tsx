@@ -1,15 +1,45 @@
-import React, { Fragment } from "react";
+import { type ActionFunctionArgs, useNavigation } from "react-router";
+import {
+    ApiRequest,
+    HttpClientType,
+} from "~/utils/api-request/api-request.server";
+import {
+    type FAQFormType,
+    useManageFAQForm,
+} from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/faqs/manage-faq-form";
+import React, { Fragment, useEffect } from "react";
+import { useNavigationState, useSubmitData } from "r3-utils/hooks";
 import BasicButton from "~/components/buttons/basic-button";
-import { DocumentIcon } from "@heroicons/react/24/outline";
 import FAQList from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/faqs/faq-list";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
-import LinkButton from "~/components/buttons/link-button";
 import renderFormField from "~/utils/render-form-field";
-import { useManageFAQForm } from "~/routes/dashboard/ai-chatbot/$chatbotId/training-data/faqs/manage-faq-form";
+
+export const action = async ({ request, params }: ActionFunctionArgs) => {
+    const apiRequest = await ApiRequest.init(request, HttpClientType.AI);
+    const chatbotId = params.chatbotId;
+
+    return await apiRequest.post(`/faqs/${chatbotId}`, {
+        onErrorRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/faqs`,
+        onSuccessRedirectUrl: `/dashboard/ai-chatbot/${chatbotId}/training-data/faqs`,
+        successMessage: "Successfully created FAQ",
+    });
+};
 
 const FAQs = () => {
-    const { fields, handleSubmit } = useManageFAQForm();
-    const onSubmit = () => {};
+    const { fields, handleSubmit, reset } = useManageFAQForm();
+    const submit = useSubmitData();
+    const { isSubmitting } = useNavigationState();
+    const { state } = useNavigation();
+    const onSubmit = (values: FAQFormType) => {
+        submit(values);
+    };
+
+    useEffect(() => {
+        if (state === "idle" && !isSubmitting) {
+            reset();
+        }
+    }, [state, isSubmitting, reset]);
+
     return (
         <section
             className={"no-scrollbar h-[75vh] space-y-6 overflow-y-scroll"}
@@ -32,15 +62,9 @@ const FAQs = () => {
                         ))}
                     </div>
                     <div className={"flex gap-2"}>
-                        <BasicButton intent={"secondary"}>
+                        <BasicButton intent={"primary"} loading={isSubmitting}>
                             Add New FAQ
                         </BasicButton>
-                        <LinkButton
-                            leftIcon={<DocumentIcon className={"size-4"} />}
-                            intent={"ghost"}
-                        >
-                            Import
-                        </LinkButton>
                     </div>
                 </form>
             </div>

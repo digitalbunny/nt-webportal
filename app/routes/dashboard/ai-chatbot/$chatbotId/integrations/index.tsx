@@ -1,8 +1,8 @@
-import ChatbotIntegrations from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/chatbot-integrations";
+import ChatbotPlatforms from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/platforms/chatbot-platforms";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import IntegrateChatbotWidget from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/integrate-chatbot-widget";
-import OtherIntegrations from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/other-integrations";
 import { Outlet } from "react-router";
+import PlatformIntegrations from "~/routes/dashboard/ai-chatbot/$chatbotId/integrations/platforms/platform-integrations";
 
 const Integrations = () => {
     return (
@@ -10,12 +10,12 @@ const Integrations = () => {
             <Outlet />
             <div
                 className={
-                    "flex h-[82vh] flex-col space-y-8 overflow-y-scroll p-8"
+                    "flex h-full flex-col space-y-8 overflow-y-scroll p-8"
                 }
             >
                 <IntegrateChatbotWidget />
-                <ChatbotIntegrations />
-                <OtherIntegrations />
+                <ChatbotPlatforms />
+                <PlatformIntegrations />
             </div>
         </>
     );

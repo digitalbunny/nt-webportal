@@ -5,6 +5,7 @@ import {
     MinusIcon,
 } from "@heroicons/react/24/outline";
 import { ImageIcon, SendMessageIcon } from "~/components/icons";
+import { cn } from "~/utils/cn";
 import type { CustomizeChatbotFormType } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
 import { getContrastingTextColor } from "~/utils/color-util";
 import MessageCard from "~/components/cards/message-card";
@@ -57,7 +58,7 @@ const ChatUi = () => {
     const actualLogoUrl = logoUrl || defaultLogoUrl;
 
     return (
-        <div className={"rounded-2xl bg-gray-200 px-4 pt-8 pb-4"}>
+        <div className={"w-full rounded-2xl bg-gray-200 px-4 pt-8 pb-4"}>
             <div
                 className={
                     "relative overflow-hidden rounded-2xl bg-[#21292F] px-1 pt-4 pb-1"
@@ -137,7 +138,7 @@ const ChatUi = () => {
                     <div className={"z-10 mb-4 flex w-full justify-end"}>
                         <MessageCard
                             text={"Hello"}
-                            textClassName={`text-xs border bg-transparent `}
+                            textClassName={`text-xs bg-transparent`}
                             style={{
                                 backgroundColor:
                                     actualUserMessageBackgroundColor,
@@ -146,7 +147,7 @@ const ChatUi = () => {
                                 ),
                             }}
                             reverse
-                            className={"max-w-[250px]"}
+                            className={"max-w-[250px] border-none"}
                         >
                             <div className="flex items-center justify-end gap-2">
                                 <span className={"text-xs"}>09:28 AM</span>
@@ -154,27 +155,26 @@ const ChatUi = () => {
                         </MessageCard>
                     </div>
 
-                    <div className={"mb-4 flex w-full justify-end"}>
-                        <div
-                            className={
-                                "mb-4 flex w-full flex-col items-end gap-2"
-                            }
-                        >
-                            {actualDefaultQuestions.map((message, index) => (
-                                <div
-                                    key={index}
-                                    className={
-                                        "max-w-[250px] rounded-xl border p-2 text-xs"
-                                    }
-                                    style={{
-                                        borderColor: actualBrandColor,
-                                        color: actualBrandColor,
-                                    }}
-                                >
-                                    {message}
-                                </div>
-                            ))}
-                        </div>
+                    <div
+                        className={
+                            "mb-4 flex w-full items-end gap-2 overflow-x-scroll pt-4 pb-2"
+                        }
+                    >
+                        {actualDefaultQuestions?.map((message, index) => (
+                            <div
+                                key={index}
+                                className={cn(
+                                    "rounded-xl border p-2 text-xs opacity-70",
+                                    "cursor-pointer whitespace-nowrap hover:opacity-100"
+                                )}
+                                style={{
+                                    borderColor: brandColor,
+                                    color: brandColor,
+                                }}
+                            >
+                                {message}
+                            </div>
+                        ))}
                     </div>
                     <div
                         className={
@@ -191,10 +191,15 @@ const ChatUi = () => {
                                 </p>
                             </div>
                             <div
-                                style={{ backgroundColor: brandColor }}
+                                style={{
+                                    backgroundColor: brandColor,
+                                    color: getContrastingTextColor(
+                                        actualBrandColor
+                                    ),
+                                }}
                                 className={"bg-primary-200 rounded-full p-2"}
                             >
-                                <SendMessageIcon className={"text-white"} />
+                                <SendMessageIcon />
                             </div>
                         </div>
                         <div className={"flex items-center gap-2"}>
@@ -216,11 +221,30 @@ const ChatUi = () => {
                             </div>
                         </div>
                     </div>
-                    <div className={"flex items-center gap-2"}>
-                        <div className={"text-sm text-zinc-400"}>
-                            Powered By
+                    <div className={"flex items-center justify-center gap-1"}>
+                        <div
+                            className={
+                                "text-[13px] tracking-tight text-zinc-400"
+                            }
+                        >
+                            Powered by
                         </div>
-                        <img src={"/images/notify-logo-0.svg"} width={50} />
+                        <div
+                            className={
+                                "hover:text-primary-800 text-secondary-600 text-sm font-bold"
+                            }
+                        >
+                            notify.africa
+                        </div>
+                        <div
+                            className={
+                                "bg-primary-100 ml-1 rounded-full px-2 py-1 text-[9px] tracking-widest"
+                            }
+                        >
+                            <span className={"text-primary-800 font-bold"}>
+                                BETA
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>

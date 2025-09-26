@@ -1,36 +1,20 @@
-import { Link, type LoaderFunctionArgs, useLoaderData } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AddIcon } from "~/components/icons";
-import { auth } from "~/utils/singletons";
 import Card from "~/components/card";
 import CardListItem from "~/routes/dashboard/ai-chatbot/index/card-list-item";
 import ChatbotListLoading from "~/routes/dashboard/ai-chatbot/index/chatbot-list-loading";
 import InsureData from "~/components/insure-data";
 import Navbar from "~/routes/dashboard/ai-chatbot/layouts/navbar";
 import PageHeader from "~/components/page-header";
-import React from "react";
+import { useAppContext } from "~/providers/app-provider";
+import { useEffect } from "react";
 import { useEmptyState } from "~/hooks/useEmptyState";
 import { useGetChatbotList } from "~/routes/dashboard/ai-chatbot/resources";
 
-export const loader = async ({ request }: LoaderFunctionArgs) => {
-    const user = await auth.requireUserOrRedirect(request);
-    return { request, user };
-};
-
 const AIChatbots = () => {
+    const navigate = useNavigate();
     const { chatbotList, isLoadingChatbots } = useGetChatbotList();
-    //
-    // useEffect(() => {
-    //     // const hasSeen = localStorage.getItem("hasSeenAIChatbotsIntro");
-    //     // if (!hasSeen) {
-    //     //   setShowModal(true);
-    //     // }
-    //     setShowModal(true);
-    // }, []);
-    //
-    // const handleCloseModal = () => {
-    //     // localStorage.setItem("hasSeenAIChatbotsIntro", "true");
-    //     setShowModal(false);
-    // };
+    const { authUser } = useAppContext();
 
     const EmptyState = useEmptyState({
         ctaLabel: "Create a Chatbot",
@@ -41,12 +25,16 @@ const AIChatbots = () => {
         shouldShow: !chatbotList?.data?.length && !isLoadingChatbots,
     });
 
-    const { user } = useLoaderData<typeof loader>();
+    useEffect(() => {
+        if (chatbotList && chatbotList.data.length == 0) {
+            navigate("/dashboard/ai-chatbot/landing", { replace: true });
+        }
+    }, [chatbotList]);
 
     return (
         <>
             {/*<OnboardingModal isOpen={showModal} onClose={handleCloseModal} />*/}
-            <Navbar user={user} />
+            {authUser && <Navbar user={authUser} />}
             <section className={"px-8 py-4"}>
                 <PageHeader title={"AI ChatBot Assistants"} description={""} />
                 <div

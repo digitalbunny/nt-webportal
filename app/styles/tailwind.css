@@ -37,8 +37,26 @@
     --color-secondary-800: #13681b;
     --color-secondary-900: #12551a;
     --color-secondary-950: #033009;
-    /*endregion */
 
+    /* status colors */
+    --color-status-red-bg: #FEE2E2;
+    --color-status-red-pc: #C40F0F;
+    --color-status-red: #D51E1E;
+    --color-status-green-bg: #D0FBE0;
+    --color-status-green-pc: #057A49;
+    --color-status-green: #009959;
+    --color-status-blue-: #63bbff;
+    --color-status-blue-bg: #DAEDFF;
+    --color-status-blue-pc: #05347A;
+    --color-status-primary-bg: #dcfce1;
+    --color-status-primary-pc: #18A130;
+    --color-status-yellow-bg: #F9F4C8;
+    --color-status-yellow-pc: #BA930D;
+    --color-status-yellow: #E5BA23;
+    --color-status-grey-bg: #E7E7E7;
+    --color-status-grey-pc: #7A7A7A;
+
+    /*endregion */
 }
 
 

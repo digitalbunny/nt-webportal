@@ -2,7 +2,7 @@ import { AlertContainer } from "~/providers/alerts";
 import { GeneralErrorBoundary } from "~/components/error-boundary";
 import { Outlet } from "react-router";
 
-const DashboardLayout = () => {
+const AIChatbotLayout = () => {
     return (
         <>
             <AlertContainer />
@@ -13,6 +13,6 @@ const DashboardLayout = () => {
     );
 };
 
-export default DashboardLayout;
+export default AIChatbotLayout;
 
 export const ErrorBoundary = () => <GeneralErrorBoundary />;

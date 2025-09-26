@@ -18,6 +18,7 @@ export const ConversationSchema = z.object({
     lastMessage: NoneEmptyStringSchema("last message").optional(),
     lastUpdate: DateTimeSchema("lastUpdate"),
     sessionId: NoneEmptyStringSchema("sessionId"),
+    title: NoneEmptyStringSchema("title").optional(),
 });
 
 export type ConversationType = z.infer<typeof ConversationSchema>;

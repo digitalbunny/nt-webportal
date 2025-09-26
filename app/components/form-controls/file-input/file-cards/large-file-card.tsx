@@ -30,7 +30,6 @@ const LargeFileCard = (props: FileCardProps) => {
                     <span className={"pr-1 font-semibold text-gray-800"}>
                         Drag and Drop a file here
                     </span>
-                    <span>or drag and drop</span>
                 </p>
                 <p>
                     {props.placeholder ??
