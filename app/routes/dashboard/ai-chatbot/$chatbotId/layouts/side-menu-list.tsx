@@ -1,5 +1,5 @@
 import {
-    AnalysisIcon,
+    //AnalysisIcon,
     IntegrationIcon,
     MessageIcon,
     PreviewIcon,
@@ -15,12 +15,12 @@ export const aiMenu = (chatbotId: string): Menu[] => [
         name: "Conversations",
         pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/conversations*"),
     },
-    {
-        icon: <AnalysisIcon className="size-5" />,
-        link: `/dashboard/ai-chatbot/${chatbotId}/analysis`,
-        name: "Analysis",
-        pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/analysis*"),
-    },
+    // {
+    //     icon: <AnalysisIcon className="size-5" />,
+    //     link: `/dashboard/ai-chatbot/${chatbotId}/analysis`,
+    //     name: "Analysis",
+    //     pattern: new RegExp("^/dashboard/ai-chatbot/[^/]+/analysis*"),
+    // },
     {
         icon: <PreviewIcon className="size-5" />,
         link: `/dashboard/ai-chatbot/${chatbotId}/preview`,

@@ -39,7 +39,7 @@ const CardListItem: FC<ChatbotType> = (chatbot) => {
                 to={`/dashboard/ai-chatbot/${chatbot.chatbotId}`}
                 className={"block"}
             >
-                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex h-32 transform flex-col justify-around space-y-4 rounded-lg p-4 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
+                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex aspect-video transform flex-col justify-around space-y-4 rounded-lg p-4 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
                     <Avatar
                         name={chatbot.chatbotName}
                         url={chatbot.logoUrl}

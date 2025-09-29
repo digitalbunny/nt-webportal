@@ -2,6 +2,8 @@ import { type ChangeEvent, useState } from "react";
 import { toast } from "sonner";
 
 const MAX_SIZE_IN_MB = 1;
+const REQUIRED_WIDTH = 800;
+const REQUIRED_HEIGHT = 800;
 
 /**
  * Calculates the file size in either Megabytes (MB) or Kilobytes (KB).
@@ -46,15 +48,46 @@ interface UseFileUpload {
 export const useHandleFileInput = ({ onChange }: UseFileUpload) => {
     const [selectedFile, setSelectedFile] = useState<File | undefined>();
 
-    const updateSelectedFile = (file: File) => {
-        const isValidFileSize = fileSizeValidator(file);
+    const validateImageDimensions = (file: File): Promise<boolean> => {
+        return new Promise((resolve) => {
+            const img = new Image();
+            const objectUrl = URL.createObjectURL(file);
 
-        if (!isValidFileSize) {
-            setSelectedFile(file);
-            onChange?.(file);
+            img.onload = () => {
+                const isValid =
+                    img.width === REQUIRED_WIDTH &&
+                    img.height === REQUIRED_HEIGHT;
+
+                URL.revokeObjectURL(objectUrl);
+                resolve(isValid);
+            };
+
+            img.onerror = () => {
+                URL.revokeObjectURL(objectUrl);
+                resolve(false);
+            };
+
+            img.src = objectUrl;
+        });
+    };
+
+    const updateSelectedFile = async (file: File) => {
+        const sizeError = fileSizeValidator(file);
+        if (sizeError) {
+            toast.error(sizeError.message);
             return;
         }
-        toast.error(`file size it too big max ${MAX_SIZE_IN_MB}`);
+
+        const isValidDimensions = await validateImageDimensions(file);
+        if (!isValidDimensions) {
+            toast.error(
+                `Image must be exactly ${REQUIRED_WIDTH}x${REQUIRED_HEIGHT} pixels`
+            );
+            return;
+        }
+
+        setSelectedFile(file);
+        onChange?.(file);
     };
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {

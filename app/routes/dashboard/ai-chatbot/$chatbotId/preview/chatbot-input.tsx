@@ -1,6 +1,6 @@
 import { RingSpinnerIcon, SendMessageIcon } from "~/components/icons";
 import { cn } from "~/utils/cn";
-import { FaceSmileIcon } from "@heroicons/react/24/outline";
+//import { FaceSmileIcon } from "@heroicons/react/24/outline";
 import type { FC } from "react";
 import { getContrastingTextColor } from "~/utils/color-util";
 import { useFormContext } from "react-hook-form";
@@ -54,9 +54,9 @@ const ChatbotInput: FC<{
                 </button>
             </div>
             <div className={"flex items-center gap-2"}>
-                <div className={"rounded-lg border border-gray-200 p-1"}>
-                    <FaceSmileIcon className={"size-4 text-gray-500"} />
-                </div>
+                {/*<div className={"rounded-lg border border-gray-200 p-1"}>*/}
+                {/*    <FaceSmileIcon className={"size-4 text-gray-500"} />*/}
+                {/*</div>*/}
             </div>
         </div>
     );

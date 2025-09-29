@@ -46,7 +46,7 @@ const AIChatbots = () => {
                         chatbotList?.data &&
                         chatbotList?.data?.length > 0 && (
                             <Link to={"new"}>
-                                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex h-32 transform flex-col items-center justify-around space-y-4 rounded-lg p-4 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
+                                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex aspect-video transform flex-col items-center justify-around space-y-4 rounded-lg p-4 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
                                     <AddIcon />
                                     <h1 className="text-sm font-light">
                                         Create New AI Chatbot

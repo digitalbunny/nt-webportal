@@ -1,13 +1,17 @@
 import {
-    ArrowPathIcon,
     ChevronDownIcon,
     FaceSmileIcon,
     MinusIcon,
 } from "@heroicons/react/24/outline";
-import { ImageIcon, SendMessageIcon } from "~/components/icons";
+import {
+    ImageIcon,
+    NotifySingleLogo,
+    SendMessageIcon,
+} from "~/components/icons";
 import { cn } from "~/utils/cn";
 import type { CustomizeChatbotFormType } from "~/routes/dashboard/ai-chatbot/new/customize-chatbot/manage-customize-chatbot-form";
 import { getContrastingTextColor } from "~/utils/color-util";
+import { Link } from "react-router";
 import MessageCard from "~/components/cards/message-card";
 import { useFormContext } from "react-hook-form";
 
@@ -84,29 +88,16 @@ const ChatUi = () => {
                             src={actualLogoUrl}
                             alt={"notify-logo"}
                             className={
-                                "max-h-12 w-16 object-contain object-center"
+                                "h-12 w-12 rounded-full bg-white object-contain object-center"
                             }
                         />
                         <div className={"flex flex-col text-white"}>
                             <h1 className={"font-semibold"}>
                                 {chatbotName ?? "AI Chatbot"}
                             </h1>
-                            <p className={"flex items-center gap-2 text-xs"}>
-                                <span>
-                                    <div
-                                        className={
-                                            "bg-secondary-600 size-2 rounded-full"
-                                        }
-                                    />
-                                </span>{" "}
-                                Online
-                            </p>
                         </div>
                     </div>
                     <div className={"flex items-center gap-2"}>
-                        <div className={"rounded-full bg-white/30 p-2"}>
-                            <ArrowPathIcon className={"size-5"} />
-                        </div>
                         <div className={"rounded-full bg-white/30 p-2"}>
                             <MinusIcon className={"size-5"} />
                         </div>
@@ -157,7 +148,7 @@ const ChatUi = () => {
 
                     <div
                         className={
-                            "mb-4 flex w-full items-end gap-2 overflow-x-scroll pt-4 pb-2"
+                            "no-scrollbar mb-4 flex w-full items-end gap-2 overflow-x-scroll pt-4 pb-2"
                         }
                     >
                         {actualDefaultQuestions?.map((message, index) => (
@@ -224,18 +215,24 @@ const ChatUi = () => {
                     <div className={"flex items-center justify-center gap-1"}>
                         <div
                             className={
-                                "text-[13px] tracking-tight text-zinc-400"
+                                "text-[12px] tracking-tight text-zinc-400"
                             }
                         >
                             Powered by
                         </div>
-                        <div
-                            className={
-                                "hover:text-primary-800 text-secondary-600 text-sm font-bold"
-                            }
+                        <span>
+                            <NotifySingleLogo
+                                className={"text-secondary-600 h-4 w-4"}
+                            />
+                        </span>
+                        <Link
+                            to={"https://notify.africa"}
+                            rel={"noreferrer"}
+                            target={"_blank"}
+                            className={"text-primary-800 text-xs font-bold"}
                         >
                             notify.africa
-                        </div>
+                        </Link>
                         <div
                             className={
                                 "bg-primary-100 ml-1 rounded-full px-2 py-1 text-[9px] tracking-widest"

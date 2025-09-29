@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import { generateSessionId } from "~/utils/generate-session";
 import MessagesSection from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/messages-section";
 import { NoneEmptyStringSchema } from "r3-utils/zod-common";
+import { NotifySingleLogo } from "~/components/icons";
 import { usePreviewContext } from "~/routes/dashboard/ai-chatbot/$chatbotId/preview/preview-context";
 import { useSubmitData } from "r3-utils/hooks";
 import { z } from "zod";
@@ -77,15 +78,16 @@ const PreviewChatbotMessagesSection = () => {
 
                     <div
                         className={
-                            "flex w-full items-end gap-2 overflow-x-scroll pt-4 pb-2"
+                            "no-scrollbar flex w-full items-end gap-2 overflow-x-scroll pt-4 pb-2"
                         }
                     >
                         {defaultQuestions?.map((message, index) => (
                             <button
                                 type={"button"}
-                                onClick={() =>
-                                    formMethods.setValue("message", message)
-                                }
+                                onClick={() => {
+                                    formMethods.setValue("message", message);
+                                    void onSubmit({ message });
+                                }}
                                 key={index}
                                 className={cn(
                                     "rounded-xl border p-2 text-xs opacity-70",
@@ -104,18 +106,21 @@ const PreviewChatbotMessagesSection = () => {
                     <div className={"flex items-center justify-center gap-1"}>
                         <div
                             className={
-                                "text-[13px] tracking-tight text-zinc-400"
+                                "text-[12px] tracking-tight text-zinc-400"
                             }
                         >
                             Powered by
                         </div>
+                        <span>
+                            <NotifySingleLogo
+                                className={"text-secondary-600 h-4 w-4"}
+                            />
+                        </span>
                         <Link
                             to={"https://notify.africa"}
                             rel={"noreferrer"}
                             target={"_blank"}
-                            className={
-                                "hover:text-primary-800 text-secondary-600 text-sm font-bold"
-                            }
+                            className={"text-primary-800 text-xs font-bold"}
                         >
                             notify.africa
                         </Link>
