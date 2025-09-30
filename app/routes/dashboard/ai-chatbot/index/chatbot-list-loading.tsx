@@ -7,9 +7,9 @@ const ChatbotListLoading = () => {
             {[...Array(4)].map((_, index) => (
                 <Card
                     key={index}
-                    className="flex aspect-video flex-col justify-around space-y-4 rounded-lg p-4"
+                    className="flex aspect-video flex-col justify-around space-y-4 rounded-lg px-4 py-2"
                 >
-                    <SkeletonLoader className="size-12 rounded-full" />
+                    <SkeletonLoader className="size-16 rounded-full" />
                     <SkeletonLoader className="h-6 w-32" />
                 </Card>
             ))}

@@ -1,5 +1,4 @@
 import { RingSpinnerIcon, ShareIcon2, TrashIcon } from "~/components/icons";
-import Avatar from "~/components/avatar";
 import Card from "~/components/card";
 import type { ChatbotType } from "~/routes/dashboard/ai-chatbot/resources";
 import type { FC } from "react";
@@ -39,14 +38,18 @@ const CardListItem: FC<ChatbotType> = (chatbot) => {
                 to={`/dashboard/ai-chatbot/${chatbot.chatbotId}`}
                 className={"block"}
             >
-                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex aspect-video transform flex-col justify-around space-y-4 rounded-lg p-4 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
-                    <Avatar
-                        name={chatbot.chatbotName}
-                        url={chatbot.logoUrl}
-                        size={48}
-                        avatarClassName={"object-center object-contain"}
-                        className="rounded-full"
-                    />
+                <Card className="hover:shadow-secondary-400/50 hover:border-secondary-500 relative flex aspect-video transform flex-col justify-around space-y-4 rounded-lg px-4 py-2 transition-all duration-300 ease-in-out hover:scale-[1] hover:shadow-md">
+                    <div
+                        className={
+                            "flex h-16 w-16 items-center justify-center overflow-clip rounded-full bg-white p-2"
+                        }
+                    >
+                        <img
+                            alt={chatbot.chatbotName}
+                            src={chatbot.logoUrl}
+                            className={"object-contain object-center"}
+                        />
+                    </div>
                     <h1 className="text-lg font-semibold">
                         {chatbot.chatbotName}
                     </h1>

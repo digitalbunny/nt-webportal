@@ -55,8 +55,8 @@ export const useHandleFileInput = ({ onChange }: UseFileUpload) => {
 
             img.onload = () => {
                 const isValid =
-                    img.width === REQUIRED_WIDTH &&
-                    img.height === REQUIRED_HEIGHT;
+                    img.width <= REQUIRED_WIDTH &&
+                    img.height <= REQUIRED_HEIGHT;
 
                 URL.revokeObjectURL(objectUrl);
                 resolve(isValid);
@@ -81,7 +81,7 @@ export const useHandleFileInput = ({ onChange }: UseFileUpload) => {
         const isValidDimensions = await validateImageDimensions(file);
         if (!isValidDimensions) {
             toast.error(
-                `Image must be exactly ${REQUIRED_WIDTH}x${REQUIRED_HEIGHT} pixels`
+                `Image must be at most ${REQUIRED_WIDTH}x${REQUIRED_HEIGHT} pixels`
             );
             return;
         }

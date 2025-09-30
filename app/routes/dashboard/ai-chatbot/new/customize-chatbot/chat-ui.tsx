@@ -84,13 +84,17 @@ const ChatUi = () => {
                     }
                 >
                     <div className={"flex items-center gap-2"}>
-                        <img
-                            src={actualLogoUrl}
-                            alt={"notify-logo"}
+                        <div
                             className={
-                                "h-12 w-12 rounded-full bg-white object-contain object-center"
+                                "flex h-12 w-12 items-center justify-center overflow-clip rounded-full bg-white p-2"
                             }
-                        />
+                        >
+                            <img
+                                src={actualLogoUrl}
+                                alt={"notify-logo"}
+                                className={"object-contain object-center"}
+                            />
+                        </div>
                         <div className={"flex flex-col text-white"}>
                             <h1 className={"font-semibold"}>
                                 {chatbotName ?? "AI Chatbot"}
