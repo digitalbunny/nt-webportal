@@ -15,7 +15,7 @@ export const PaymentSchema = TimestampSchema.extend({
     id: z.coerce.number({
         message: "id must be a number",
     }),
-    referenceNumber: NoneEmptyStringSchema("reference"),
+    reference: NoneEmptyStringSchema("reference"),
     smsQuantity: z.coerce.number({ message: "quantity must be a number" }),
     status: PaymentStatusSchema,
     userId: z.coerce.number({ message: "user_id must be a string" }).optional(),
