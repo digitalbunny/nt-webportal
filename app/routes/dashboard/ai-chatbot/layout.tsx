@@ -6,7 +6,7 @@ const AIChatbotLayout = () => {
     return (
         <>
             <AlertContainer />
-            <section className={"relative h-full w-full overflow-hidden"}>
+            <section className={"relative h-full w-full overflow-x-hidden"}>
                 <Outlet />
             </section>
         </>
