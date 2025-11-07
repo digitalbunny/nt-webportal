@@ -1,5 +1,6 @@
 import {
     AiChatIcon,
+    GoogleDocIcon,
     TablerMessageChatbotIcon,
     WhatsappBusinessIcon,
 } from "~/components/icons";
@@ -16,6 +17,11 @@ export const menu: Menu[] = [
         icon: <AiChatIcon className="size-6" />,
         link: "/dashboard/ai-chatbot",
         pattern: new RegExp("^/dashboard/ai-chatbot*"),
+    },
+    {
+        icon: <GoogleDocIcon className="size-6" />,
+        link: "/dashboard/forms",
+        pattern: new RegExp("^/dashboard/forms*"),
     },
     {
         icon: <CRMIcon className="size-6" />,

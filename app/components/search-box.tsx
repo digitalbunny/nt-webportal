@@ -56,7 +56,7 @@ const SearchBox: FC<SearchBoxProps> = ({
     );
 
     return (
-        <div className={cn("relative w-80", wrapperClass)}>
+        <div className={cn("relative", wrapperClass)}>
             <input
                 {...rest}
                 onChange={handleChange}

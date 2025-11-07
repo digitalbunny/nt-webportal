@@ -25,7 +25,7 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
             return Math.random().toString(36).slice(2);
         }, []);
 
-        const { field, fieldState } = useController({ name, control });
+        const { field, fieldState } = useController({ control, name });
 
         return (
             <FieldContainer>
